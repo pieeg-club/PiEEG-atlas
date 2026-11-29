@@ -33,6 +33,7 @@ interface PublishedVersions {
   dataBase?: string;
   files: Record<string, string>;
   gunzipped: Record<string, string>;
+  buildAssets?: string[];
 }
 
 declare const __PUBLISHED_VERSIONS__: PublishedVersions;
@@ -40,6 +41,8 @@ declare const __PUBLISHED_VERSIONS__: PublishedVersions;
 const PUBLISHED = __PUBLISHED_VERSIONS__;
 const CACHE = 'planum-models';
 const ASSETS = 'planum-assets';
+const SHELL = 'planum-shell';
+const SHELL_FILES = ['manifest.webmanifest', 'favicon.svg', 'apple-touch-icon.png', 'references.json'];
 // A build is about 22 files and 4 MB, and a visit loads most of them: about four deploys' worth.
 const ASSET_LIMIT = 100;
 // When the worker stored an asset, in milliseconds since the epoch; the oldest are dropped first.
@@ -86,6 +89,66 @@ async function versionOf(buffer: ArrayBuffer): Promise<string> {
   return [...digest.subarray(0, 8)].map((value) => value.toString(16).padStart(2, '0')).join('');
 }
 
+/** Whether a same-origin URL is one of the shell support files (manifest, icons, references). */
+function isShellFile(url: URL): boolean {
+  if (url.origin !== worker.location.origin) return false;
+  return SHELL_FILES.some((file) => url.pathname === `${PUBLISHED.base}${file}`);
+}
+
+/** Network-first with `SHELL` cache fallback when offline caching has been enabled. */
+async function networkFirstShell(event: FetchEvent, key: string, requestUrl: string): Promise<Response> {
+  try {
+    const response = await fetch(requestUrl, { cache: 'no-cache', credentials: 'same-origin' });
+    const final = response.redirected ? await fetch(event.request) : response;
+    if (final.ok && final.status === 200 && (await caches.has(SHELL))) {
+      const shell = await caches.open(SHELL);
+      event.waitUntil(shell.put(key, final.clone()));
+    }
+    return final;
+  } catch {
+    if (await caches.has(SHELL)) {
+      const shell = await caches.open(SHELL);
+      const cached = await shell.match(key);
+      if (cached) return cached;
+    }
+    return fetch(event.request);
+  }
+}
+
+/** Eagerly caches the HTML shell, shell files, and all build assets for offline use. */
+async function cacheShellAndAssets(): Promise<void> {
+  const shell = await caches.open(SHELL);
+  const shellUrls = [PUBLISHED.base, ...SHELL_FILES.map((file) => `${PUBLISHED.base}${file}`)];
+  await Promise.all(
+    shellUrls.map(async (path) => {
+      try {
+        const res = await fetch(path, { cache: 'no-cache', credentials: 'same-origin' });
+        if (res.ok && res.status === 200) await shell.put(path, res);
+      } catch {
+        // Best-effort for optional shell files (e.g. references.json).
+      }
+    }),
+  );
+  const buildAssets = PUBLISHED.buildAssets ?? [];
+  if (buildAssets.length === 0) return;
+  const assets = await caches.open(ASSETS);
+  await Promise.all(
+    buildAssets.map(async (rel) => {
+      const key = `${PUBLISHED.base}${rel}`;
+      if (await assets.match(key)) return;
+      try {
+        const res = await fetch(key, { credentials: 'same-origin' });
+        if (res.ok && res.status === 200 && !res.redirected) {
+          const headers = new Headers(res.headers);
+          headers.set(STORED_AT, String(Date.now()));
+          await assets.put(key, new Response(res.body, { status: 200, headers }));
+        }
+      } catch {
+        // Ignore individual failures; normal fetch will retry if needed.
+      }
+    }),
+  );
+}
 /** Whether a same-origin URL is one of the build's hashed files. */
 function isBuildAsset(url: URL): boolean {
   return (
@@ -154,17 +217,17 @@ worker.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   // The page carries the versions its requests ask for, and GitHub Pages lets
-  // the browser keep it ten minutes, so it is always revalidated.
+  // the browser keep it ten minutes, so it is always revalidated, with offline fallback.
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' })
-        .then((response) => (response.redirected ? fetch(request) : response))
-        .catch(() => fetch(request)),
-    );
+    event.respondWith(networkFirstShell(event, PUBLISHED.base, request.url));
     event.waitUntil(pruneAssets());
     return;
   }
   const url = new URL(request.url);
+  if (isShellFile(url)) {
+    event.respondWith(networkFirstShell(event, url.pathname, request.url));
+    return;
+  }
   if (isBuildAsset(url)) {
     event.respondWith(buildAsset(event, url.pathname));
     return;
@@ -194,9 +257,20 @@ worker.addEventListener('fetch', (event) => {
   );
 });
 
-// A file the page downloaded before this worker controlled it (asset-cache.ts `handOverUnseen`).
+// Control messages and files the page downloaded before this worker controlled it (`handOverUnseen`).
 worker.addEventListener('message', (event) => {
-  const { url, headers, body } = event.data as {
+  const payload = event.data as
+    | { type: 'cache-shell' }
+    | { url: string; headers: [string, string][]; body: Blob };
+  if ('type' in payload && payload.type === 'cache-shell') {
+    event.waitUntil(
+      cacheShellAndAssets().then(() => {
+        event.ports?.[0]?.postMessage({ ok: true });
+      }),
+    );
+    return;
+  }
+  const { url, headers, body } = payload as {
     url: string;
     headers: [string, string][];
     body: Blob;

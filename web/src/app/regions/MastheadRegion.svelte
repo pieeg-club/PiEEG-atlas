@@ -19,6 +19,7 @@
   import type { View } from '../../lib/state/view.svelte.ts';
   import { visualFieldMapOpen } from '../../lib/state/visual-field-map.svelte.ts';
   import { bodyMapOpen } from '../../lib/state/body-map.svelte.ts';
+  import { createOfflineCacheStore } from '../../lib/state/offline-cache.svelte.ts';
   import { modelUsable } from '../../lib/core/state/session.ts';
   import type { Explorer, Language, ViewName } from '../../lib/types/index.ts';
   import { isKeyboardActivation } from '../../lib/ui/instant.ts';
@@ -52,6 +53,10 @@
 
   const app = getApp();
   const world = $derived(app.world);
+  const offlineStore = createOfflineCacheStore(() => world?.view.current.anatomy ?? 'cdmd');
+  const anatomyLabel = $derived(
+    world ? subjectName(world.engine.model.manifest.anatomy) : 'CDMD',
+  );
   /** The atlases whose borders each atlas's cortex can draw (`manifest.atlas_borders`). */
   const bordersOver = $derived(
     new Map(
@@ -274,6 +279,8 @@
   ready={modelUsable(status)}
   fullscreen={isFullscreen()}
   provenanceReady={world !== null}
+  {offlineStore}
+  {anatomyLabel}
   settingsDisabled={app.failure !== undefined}
   bind:settingsOpen
   onSkipToModel={skipToModel}

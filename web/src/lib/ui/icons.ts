@@ -53,6 +53,13 @@ export const ICONS = {
   reset: { shapes: [path('M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5')] },
   // A table saved as a file.
   download: { shapes: [path('M12 4v11m-5-5 5 5 5-5M5 20h14')] },
+  // Offline cache (cloud with downward arrow).
+  offline: {
+    shapes: [
+      path('M7 18a4.5 4.5 0 0 1-.8-8.9A5.5 5.5 0 0 1 17 7.5a4 4 0 0 1 .5 7.9'),
+      path('M12 11v8m-3-3 3 3 3-3'),
+    ],
+  },
 
   // The circuit stepper.
   previous: { shapes: [path('m15 6-6 6 6 6')] },

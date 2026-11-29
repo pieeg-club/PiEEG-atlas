@@ -17,7 +17,9 @@
   import { CONTACT_ADDRESS, SOURCE_HREF, UPSTREAM_PLANUM_HREF } from '../../lib/core/methods.ts';
   import Popover from '../../lib/ui/Popover.svelte';
   import ContactMenu from './ContactMenu.svelte';
+  import OfflineMenu from './OfflineMenu.svelte';
   import SettingsMenu from './SettingsMenu.svelte';
+  import type { OfflineCacheStore } from '../../lib/state/offline-cache.svelte.ts';
 
   interface Props {
     lang: Language;
@@ -28,6 +30,8 @@
     /** The stage is fullscreen, from `fullscreenchange`: the labels become "Exit full screen". */
     fullscreen: boolean;
     provenanceReady: boolean;
+    offlineStore?: OfflineCacheStore;
+    anatomyLabel?: string;
     /** The settings panel; H3's data popover closes it by setting this false. */
     settingsOpen?: boolean;
     /** The start failed: ⋯ is disabled, as legacy leaves it (app.js:183-189). */
@@ -62,6 +66,8 @@
     ready,
     fullscreen,
     provenanceReady,
+    offlineStore,
+    anatomyLabel = 'CDMD',
     settingsOpen = $bindable(false),
     settingsDisabled = false,
     data,
@@ -232,6 +238,9 @@
         </button>
       {/snippet}
     </Popover>
+    {#if offlineStore}
+      <OfflineMenu {lang} store={offlineStore} {anatomyLabel} />
+    {/if}
     <a
       class="source-link"
       href={SOURCE_HREF}

@@ -388,4 +388,72 @@ describe('the service worker', () => {
     await worker.activate();
     expect([...(worker.storage.get('planum-models')?.keys() ?? [])]).toEqual([url]);
   });
+
+  it('caches the shell on cache-shell message and serves navigation offline', async () => {
+    const published = {
+      ...deploy(DEFAULT_FILES),
+      buildAssets: ['assets/index-abc.js'],
+    };
+    const worker = await bootWorker(published);
+    const lifetime: Promise<unknown>[] = [];
+    let replied = false;
+    worker.listeners.get('message')!({
+      data: { type: 'cache-shell' },
+      ports: [{ postMessage: () => (replied = true) }],
+      waitUntil: (promise: Promise<unknown>) => lifetime.push(promise),
+    });
+    await Promise.all(lifetime);
+    expect(replied).toBe(true);
+    expect(worker.storage.has('planum-shell')).toBe(true);
+    expect(worker.storage.get('planum-assets')?.has('/neuroatlas/assets/index-abc.js')).toBe(true);
+
+    // Simulate going offline by making the stub fetch reject.
+    const origFetch = worker.listeners.get('fetch')!;
+    const offlineSelf: Record<string, unknown> = {};
+    expect(origFetch).toBeDefined();
+    expect(offlineSelf).toBeDefined();
+    // Replace response with a network failure via a fresh worker sharing storage.
+    const offlineWorker = await bootWorker(published);
+    offlineWorker.storage.set('planum-shell', worker.storage.get('planum-shell')!);
+    offlineWorker.responses.set('', { status: 200, body: 'unreachable' });
+    // Trigger offline by throwing in fetch:
+    let answered: Promise<Response> | undefined;
+    const swScope: Record<string, Handler> = {};
+    new Function('self', 'caches', 'fetch', await serviceWorkerCode(published))(
+      {
+        location: { origin: ORIGIN },
+        addEventListener: (type: string, handler: Handler) => (swScope[type] = handler),
+        skipWaiting: () => {},
+        clients: { claim: async () => {} },
+      },
+      {
+        open: async (name: string) => ({
+          match: async (key: string | { key: string }) =>
+            worker.storage
+              .get(name)
+              ?.get(typeof key === 'string' ? key : key.key)
+              ?.clone(),
+          put: async (key: string, value: Response) => {
+            worker.storage.get(name)?.set(String(key), value);
+          },
+          keys: async () => [],
+          delete: async () => false,
+        }),
+        has: async (name: string) => worker.storage.has(name),
+        keys: async () => [...worker.storage.keys()],
+        delete: async (name: string) => worker.storage.delete(name),
+      },
+      async () => {
+        throw new TypeError('Failed to fetch');
+      },
+    );
+    swScope['fetch']!({
+      request: { method: 'GET', url: `${ORIGIN}/neuroatlas/`, mode: 'navigate' },
+      respondWith: (p: Promise<Response>) => (answered = p),
+      waitUntil: () => {},
+    });
+    const res = await answered!;
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe(bodyOf(''));
+  });
 });

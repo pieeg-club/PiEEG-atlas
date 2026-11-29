@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transformWithOxc, type Plugin, type ResolvedConfig } from 'vite';
@@ -54,10 +54,15 @@ export interface WorkerVersions {
   dataBase?: string;
   files: Record<string, string>;
   gunzipped: Record<string, string>;
+  buildAssets?: string[];
 }
 
 /** The map the service worker is built with: every file's version, and the contents' version of each `.gz`. */
-export function workerVersions(published: Published, dataBase = DATA_BASE): WorkerVersions {
+export function workerVersions(
+  published: Published,
+  dataBase = DATA_BASE,
+  buildAssets?: string[],
+): WorkerVersions {
   return {
     base: ASSET_BASE,
     dataBase,
@@ -69,6 +74,7 @@ export function workerVersions(published: Published, dataBase = DATA_BASE): Work
         gunzipped ? [[path, gunzipped.sha256.slice(0, 16)]] : [],
       ),
     ),
+    ...(buildAssets ? { buildAssets } : {}),
   };
 }
 
@@ -202,8 +208,25 @@ export function publishedAssets(options?: { publicDir?: string; dataBase?: strin
       }
       writeFileSync(
         resolve(outDir, 'sw.js'),
-        await serviceWorkerCode(workerVersions(published, activeDataBase)),
+        await serviceWorkerCode(
+          workerVersions(published, activeDataBase, collectBuildAssets(outDir)),
+        ),
       );
     },
   };
+}
+
+function collectBuildAssets(outDir: string): string[] {
+  const assetsDir = resolve(outDir, 'assets');
+  if (!existsSync(assetsDir)) return [];
+  const results: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = resolve(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else results.push(relative(outDir, full).split(sep).join('/'));
+    }
+  };
+  walk(assetsDir);
+  return results;
 }
