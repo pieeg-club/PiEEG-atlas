@@ -225,6 +225,15 @@ export function createFakeEngine(options: FakeEngineOptions): FakeEngine {
       createFakeUserMap(Boolean(options.manifest.coordinate_spaces)),
       calls,
     ),
+    liveEeg: recorded(
+      'liveEeg',
+      {
+        update() {},
+        setMarkersVisible() {},
+        clear() {},
+      },
+      calls,
+    ),
     calls,
     get highlighted() {
       return overlayVisible ? highlighted : null;

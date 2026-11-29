@@ -24,6 +24,8 @@
   import CoordinatePopover from '../../features/lesion/CoordinatePopover.svelte';
   import { mapCaptions, mapKey, mapKeys } from '../../features/user-map/key.ts';
   import LesionPopover from '../../features/lesion/LesionPopover.svelte';
+  import LiveEegPill from '../../features/eeg/LiveEegPill.svelte';
+  import LiveEegPopover from '../../features/eeg/LiveEegPopover.svelte';
   import Dock from '../../features/stage/Dock.svelte';
   import type { DockCommands } from '../../features/stage/dock-commands.ts';
   import { createFullscreen } from '../../features/stage/fullscreen.ts';
@@ -426,6 +428,7 @@
         overlayPopover={world.userMap.available && model.manifest.coordinate_spaces
           ? overlayPopover
           : undefined}
+        liveEegActive={world.liveEeg.status === 'connected'}
       >
         {#snippet sectionPopover({ close })}
           <SectionPopover
@@ -455,7 +458,15 @@
             onReport={() => showReport(close)}
           />
         {/snippet}
+        {#snippet liveEegPopover()}
+          <LiveEegPopover eeg={world.liveEeg} lang={current.lang} />
+        {/snippet}
       </Dock>
+      <LiveEegPill
+        eeg={world.liveEeg}
+        lang={current.lang}
+        onOpen={() => dock?.openLiveEeg()}
+      />
     {/if}
     <RegionNames
       engine={world.engine}

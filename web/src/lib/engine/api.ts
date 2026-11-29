@@ -11,6 +11,7 @@
  * Ownership: F2 writes it, E7 implements it, and changes after merge go through
  * the serial engine-contract queue on the tracking issue.
  */
+import type { ElectrodeSite } from '../core/eeg/montage.ts';
 import type { VisualFieldTerritories } from '../core/learning/visual-field.ts';
 import type { Cluster } from '../core/user-map/clusters.ts';
 import type { MapCourse } from '../core/user-map/course.ts';
@@ -722,6 +723,13 @@ export interface EngineMapSlot {
   clear(): void;
 }
 
+/** Live EEG cortical heatmap and 3D electrode markers. */
+export interface EngineLiveEeg {
+  update(sites: readonly ElectrodeSite[], values: readonly number[], display: MapDisplay): void;
+  setMarkersVisible(visible: boolean): void;
+  clear(): void;
+}
+
 // ---------------------------------------------------------------------------
 // The engine
 // ---------------------------------------------------------------------------
@@ -739,6 +747,7 @@ export interface Engine extends Emitter<EngineEvents> {
   readonly bodyMap: EngineBodyMap;
   readonly strokeCases: EngineStrokeCases;
   readonly userMap: EngineUserMap;
+  readonly liveEeg: EngineLiveEeg;
 
   /** Re-read the colours from the token layer after a theme change (app.js:131, 2106). */
   applyTheme(theme: Theme): void;

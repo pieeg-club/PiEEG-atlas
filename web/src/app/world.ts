@@ -40,6 +40,7 @@ import { createStrokeCasesStore } from '../lib/state/stroke-cases.svelte.ts';
 import { createCorticalLayersStore } from '../lib/state/cortical-layers.svelte.ts';
 import { createRegionThicknessStore } from '../lib/state/cortical-thickness.svelte.ts';
 import { createUserMapStore } from '../lib/state/user-map.svelte.ts';
+import { createLiveEegStore } from '../lib/state/live-eeg.svelte.ts';
 import { createHighlights, showOverLift } from '../lib/state/highlights.svelte.ts';
 import { highlightStatus } from '../lib/core/state/paint.ts';
 import { createLink } from '../lib/state/link.svelte.ts';
@@ -143,6 +144,18 @@ export async function composeWorld(
     });
     const userMap = createUserMapStore({
       engine: engine.userMap,
+      display: {
+        get color() {
+          return engine.model.settings.surfaceColor;
+        },
+        setColor: (color) =>
+          void engine.sections
+            .setSurfaceColor(color)
+            .catch((error: unknown) => console.error(error)),
+      },
+    });
+    const liveEeg = createLiveEegStore({
+      engine: engine.liveEeg,
       display: {
         get color() {
           return engine.model.settings.surfaceColor;
@@ -320,6 +333,7 @@ export async function composeWorld(
       lesion,
       strokeCases,
       userMap,
+      liveEeg,
       highlights,
       corticalLayers,
       regionThickness,

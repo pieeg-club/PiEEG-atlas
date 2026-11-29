@@ -32,6 +32,7 @@ import { createHeldView } from './held-view.ts';
 import { createLesion } from './lesion/lesion.ts';
 import { createStrokeCaseSolids } from './lesion/stroke-cases.ts';
 import { createUserMap } from './user-map/user-map.ts';
+import { createLiveEeg } from './eeg/live-eeg.ts';
 import { createVisualAreas } from './visual-areas.ts';
 import { BrainAtlas } from './model/brain-atlas.ts';
 import { seenAt } from './model/picking.ts';
@@ -368,6 +369,8 @@ export const createEngine: CreateEngine = async (options: EngineOptions): Promis
       invalidate: scene.invalidate,
     });
     cleanups.push(() => userMap.dispose());
+    const liveEeg = createLiveEeg(atlas, scene.invalidate);
+    cleanups.push(() => liveEeg.dispose());
     const visualAreas = createVisualAreas({
       atlas,
       camera: scene.camera,
@@ -620,6 +623,7 @@ export const createEngine: CreateEngine = async (options: EngineOptions): Promis
         setSurface: userMap.setSurface,
         setOverlap: userMap.setOverlap,
       },
+      liveEeg,
 
       applyTheme() {
         scene.applyTheme();

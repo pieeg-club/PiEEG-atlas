@@ -1,5 +1,6 @@
 import type { StrokeCasesStore } from '../lib/state/stroke-cases.svelte.ts';
 import type { UserMapStore } from '../lib/state/user-map.svelte.ts';
+import type { LiveEegStore } from '../lib/state/live-eeg.svelte.ts';
 import type { HighlightsStore } from '../lib/state/highlights.svelte.ts';
 import type { CorticalLayersStore } from '../lib/state/cortical-layers.svelte.ts';
 import type { RegionThicknessStore } from '../lib/state/cortical-thickness.svelte.ts';
@@ -70,6 +71,8 @@ export interface World extends AppContext {
   strokeCases: StrokeCasesStore;
   /** The reader's own map, read from a file on their machine. */
   userMap: UserMapStore;
+  /** Live EEG streaming and cortical heatmap state. */
+  liveEeg: LiveEegStore;
   /** The regions the reader highlighted, in their own colours. */
   highlights: HighlightsStore;
   /** BigBrain's cortical layers, downloaded when a cortical region's sheet first asks. */

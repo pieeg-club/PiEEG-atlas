@@ -26,6 +26,7 @@ export const en = {
   // Add's one line on a phone, whose stage is too narrow for Overlay's controls beside the brain.
   overlayNarrow: 'Overlay, for your own brain map, needs a wider screen.',
   displayTool: 'Display',
+  liveEegTool: 'Live EEG',
   // The stage dock and the orientation gizmo's turn buttons.
   dockLabel: '3D viewer tools',
   orbitGroup: 'Turn the model',
@@ -90,6 +91,7 @@ export const fr: typeof en = {
   overlayNarrow:
     'La superposition, pour votre propre carte cérébrale, demande un écran plus large.',
   displayTool: 'Affichage',
+  liveEegTool: 'EEG en direct',
   dockLabel: 'Outils du visualiseur 3D',
   orbitGroup: 'Faire pivoter le modèle',
   orbitLeft: 'Tourner à gauche',

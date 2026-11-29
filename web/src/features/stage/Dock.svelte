@@ -74,6 +74,10 @@
     coordinatePopover?: Snippet<[{ close: () => void }]>;
     /** The Overlay popover's body, the reader's own map; without one the tool is not offered. */
     overlayPopover?: Snippet<[{ close: () => void }]>;
+    /** Optional Live EEG popover body. */
+    liveEegPopover?: Snippet<[{ close: () => void }]>;
+    /** Whether Live EEG is currently streaming (highlights the dock tool). */
+    liveEegActive?: boolean;
     onLesionPlacing: (placing: boolean) => void;
     /** On a phone, the open popover's top edge on the stage host, or null once it closes (`camera.clearPlate`). */
     onPlate: (top: number | null, options: { immediate: boolean }) => void;
@@ -98,6 +102,8 @@
     lesionPopover,
     coordinatePopover,
     overlayPopover,
+    liveEegPopover,
+    liveEegActive = false,
     onLesionPlacing,
     onPlate,
     onRoom,
@@ -110,6 +116,7 @@
   // A stage this narrow, a phone's, has no room to read a map's controls beside the brain.
   const narrow = $derived((stage.visibleRect?.width ?? Infinity) < NARROW_STAGE_PX);
   const displayLabelId = `display-tool-${uid}`;
+  const liveEegLabelId = `live-eeg-tool-${uid}`;
 
   const copy = $derived(t(lang, 'viewport'));
   const changes = $derived(displayChanges({ ...view, lang }, prepared, cortexSurface));
@@ -124,6 +131,7 @@
   let sectionOpen = $state(false);
   let displayOpen = $state(false);
   let placeOpen = $state(false);
+  let liveEegOpen = $state(false);
   // What Add brings onto the brain: the reader's last choice, while it is still offered.
   let placeChoice = $state<PlaceTool>('lesion');
   const placeOptions = $derived([
@@ -146,9 +154,9 @@
     if (hadFocus) rescueFocus();
   });
   const lesionOpen = $derived(placeOpen && placeTool === 'lesion');
-  const anyOpen = $derived(sectionOpen || displayOpen || placeOpen);
+  const anyOpen = $derived(sectionOpen || displayOpen || placeOpen || liveEegOpen);
   // Which one, so a swap from one tool to another measures the plate that opened.
-  const openTool = $derived([sectionOpen, displayOpen, placeOpen].findIndex(Boolean));
+  const openTool = $derived([sectionOpen, displayOpen, placeOpen, liveEegOpen].findIndex(Boolean));
   // Once per opening, not per tool: a sheet the reader raises beside an open popover stays where they put it.
   $effect(() => {
     if (anyOpen && media.phone) untrack(() => onRoom?.());
@@ -169,7 +177,7 @@
   // no `hashchange`): a popover still open would act on the scene it was opened for.
   $effect(() => {
     const closeAll = () => {
-      sectionOpen = displayOpen = placeOpen = false;
+      sectionOpen = displayOpen = placeOpen = liveEegOpen = false;
     };
     addEventListener('hashchange', closeAll);
     return () => removeEventListener('hashchange', closeAll);
@@ -202,6 +210,10 @@
     // "Simulate a lesion" asks to place one: the next click on the brain does, once the choice is open.
     await tick();
     placing = true;
+  }
+
+  export function openLiveEeg() {
+    liveEegOpen = true;
   }
 
   /** The first tool left, or the model once the tract reference takes them all; runs before they hide. */
@@ -444,6 +456,23 @@
         </div>
       {/snippet}
     </StagePopover>
+    {#if liveEegPopover}
+      <StagePopover
+        bind:open={liveEegOpen}
+        tool="live-eeg"
+        hidden={tractReference}
+        {covered}
+        style={popoverStyle}
+        dialogLabelledby={liveEegLabelId}
+        {rescueFocus}
+      >
+        {#snippet name()}
+          <span id={liveEegLabelId}>{copy.liveEegTool}</span>
+          {#if liveEegActive}<span class="changed-mark" aria-hidden="true"></span>{/if}
+        {/snippet}
+        {#snippet body({ close })}{@render liveEegPopover({ close })}{/snippet}
+      </StagePopover>
+    {/if}
   </div>
   {@render sectionBar?.()}
 </div>
