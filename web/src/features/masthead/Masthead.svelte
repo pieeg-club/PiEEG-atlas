@@ -135,7 +135,7 @@
   <a class="skip-link" href="#viewport" onclick={skip}>{header.skipToModel}</a>
   <div class="identity">
     <span class="brand-mark" aria-hidden="true">{@render iconGraphic('brand')}</span>
-    <h1 class="brand">PiEEG Atlas</h1>
+    <h1 class="brand">PiEEG Atlas (Modified from Planum)</h1>
   </div>
   {@render data?.()}
   <div class="masthead-end">
