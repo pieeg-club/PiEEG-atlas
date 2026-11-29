@@ -96,8 +96,8 @@ export function selectionName({ label = '', side, sideWord }: ContextSelection):
  * With none it is index.html's own title, which BUILD-09 holds equal.
  */
 export function documentTitle({ label, sideWord }: ContextSelection): string {
-  if (!label) return 'PiEEG Atlas · Interactive 3D Human Brain Atlas';
-  return `${sideWord ? `${label}, ${sideWord}` : label} · PiEEG Atlas`;
+  if (!label) return 'Atlas · Interactive 3D Human Brain Atlas';
+  return `${sideWord ? `${label}, ${sideWord}` : label} · Atlas`;
 }
 
 /** The modes whose list already shows a selection of each kind. */

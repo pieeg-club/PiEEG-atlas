@@ -30,6 +30,13 @@ export const ICONS = {
   'cut-oblique': { shapes: [path('M4 18 9 6h11l-5 12Z')] },
 
   fullscreen: { shapes: [path('M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5')] },
+  ar: {
+    shapes: [
+      path('M7 3H3v4m14-4h4v4M3 17v4h4m14-4v4h-4'),
+      path('M12 7l5 3v4l-5 3-5-3v-4l5-3Z'),
+      path('M12 12v5m0-5 5-2m-5 2-5-2'),
+    ],
+  },
   camera: { shapes: [path('M8 5l2-2h4l2 2h4v15H4V5h4Z'), circle(12, 12, 4)] },
   // Copying: the view's link, a value, and the check that confirms either.
   link: {

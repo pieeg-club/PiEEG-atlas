@@ -6,7 +6,7 @@ export const en = {
   methodsPage: 'Method and limits',
   // The disclosure that says what a tab or tool shows, where its data come from and its caution.
   aboutData: 'About this data',
-  source: 'PiEEG Atlas on GitHub',
+  source: 'Atlas on GitHub',
   upstreamSource: 'Planum (upstream) on GitHub',
   notApplied: (fields: string) => `Not applied from this link: ${fields}.`,
   fields: {
@@ -63,7 +63,7 @@ export const fr: typeof en = {
   methods: 'Méthodes (en anglais)',
   methodsPage: 'Méthode et limites (en anglais)',
   aboutData: 'À propos de ces données',
-  source: 'PiEEG Atlas sur GitHub',
+  source: 'Atlas sur GitHub',
   upstreamSource: 'Planum (projet d’origine) sur GitHub',
   notApplied: (fields: string) => `Éléments du lien non appliqués : ${fields}.`,
   fields: {

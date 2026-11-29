@@ -130,6 +130,8 @@ export interface EngineScene {
     options?: SnapshotOptions,
   ): { canvas: HTMLCanvasElement; ratio: number };
   setMriAppearance(active: boolean): void;
+  setArBackground(transparent: boolean): void;
+  startXrSession(overlayRoot: HTMLElement, onEnd?: () => void): Promise<(() => Promise<void>) | null>;
   dispose(): void;
 }
 
@@ -159,6 +161,8 @@ export function createScene(
   let lighting: ReturnType<typeof createAnatomicalLighting> | null = null;
   let appearance: Appearance | null = null;
   let mriAppearance = false;
+  let arTransparent = false;
+  let xrActive = false;
 
   let dirty = true;
   let looping = false;
@@ -201,7 +205,13 @@ export function createScene(
   }
 
   function applyTheme() {
-    scene.background = new Color(token('--scene-background'));
+    if (arTransparent) {
+      scene.background = null;
+      renderer.setClearColor(0x000000, 0);
+    } else {
+      scene.background = new Color(token('--scene-background'));
+      renderer.setClearAlpha(1);
+    }
     const raw = token('--scene-exposure');
     const exposure = Number(raw);
     if (raw === '' || !Number.isFinite(exposure))
@@ -209,6 +219,70 @@ export function createScene(
     renderer.toneMappingExposure = exposure;
     themeOutlines(pipelines);
     invalidate();
+  }
+
+  function setArBackground(transparent: boolean) {
+    arTransparent = transparent;
+    applyTheme();
+  }
+
+  async function startXrSession(
+    overlayRoot: HTMLElement,
+    onEnd?: () => void,
+  ): Promise<(() => Promise<void>) | null> {
+    const xr = (navigator as Navigator & { xr?: XRSystem }).xr;
+    if (!xr) return null;
+    const supported = await xr.isSessionSupported('immersive-ar').catch(() => false);
+    if (!supported) return null;
+
+    let session: XRSession;
+    try {
+      session = await xr.requestSession('immersive-ar', {
+        optionalFeatures: ['local', 'dom-overlay'],
+        domOverlay: { root: overlayRoot },
+      });
+    } catch {
+      session = await xr.requestSession('immersive-ar', {
+        optionalFeatures: ['local'],
+      });
+    }
+
+    const shifted = scene.children.filter((child) => child !== camera);
+    const savedZ = shifted.map((child) => child.position.z);
+    for (const child of shifted) child.position.z -= 0.5;
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      for (let i = 0; i < shifted.length; i++) {
+        shifted[i]!.position.z = savedZ[i]!;
+      }
+      renderer.xr.enabled = false;
+      xrActive = false;
+      controls.enabled = true;
+      setArBackground(false);
+      renderer.setAnimationLoop(null);
+      looping = false;
+      invalidate();
+      onEnd?.();
+    };
+
+    session.addEventListener('end', cleanup, { once: true });
+    xrActive = true;
+    controls.enabled = false;
+    setArBackground(true);
+    renderer.xr.enabled = true;
+    renderer.xr.setReferenceSpaceType('local');
+    await renderer.xr.setSession(session);
+    renderer.setAnimationLoop(() => {
+      renderer.render(scene, camera);
+    });
+
+    return async () => {
+      if (!cleaned) await session.end().catch(() => {});
+      cleanup();
+    };
   }
 
   function setMriAppearance(active: boolean) {
@@ -284,6 +358,7 @@ export function createScene(
   }
 
   function tick(now: number) {
+    if (xrActive) return;
     const placing = onFrame?.(now) ?? false;
     if (placing) {
       lastMotion = now;
@@ -410,6 +485,8 @@ export function createScene(
     },
 
     setMriAppearance,
+    setArBackground,
+    startXrSession,
 
     dispose() {
       renderer.setAnimationLoop(null);

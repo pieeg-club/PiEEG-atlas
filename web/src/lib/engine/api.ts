@@ -763,6 +763,10 @@ export interface Engine extends Emitter<EngineEvents> {
   present(presentation: Presentation): void;
   /** Ask for a redraw, e.g. when a hidden panel is shown (app.js:1494). */
   invalidate(): void;
+  /** Toggle transparent canvas background for camera-passthrough AR. */
+  setArBackground(transparent: boolean): void;
+  /** Start a WebXR immersive-ar session if supported; returns a stop callback or null. */
+  startXrSession(overlayRoot: HTMLElement, onEnd?: () => void): Promise<(() => Promise<void>) | null>;
   /**
    * The settled frame, `crop` in CSS pixels of the stage (scene.js:555), drawn once at `scale`. A frame
    * wider or taller than the device can render throws an `EngineError` with code `snapshot-too-large`,

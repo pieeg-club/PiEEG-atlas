@@ -666,6 +666,8 @@ export const createEngine: CreateEngine = async (options: EngineOptions): Promis
         refresh();
       },
       invalidate: scene.invalidate,
+      setArBackground: scene.setArBackground,
+      startXrSession: scene.startXrSession,
       captureSnapshot: (crop, options) => scene.captureSnapshot(crop, options),
       dispose() {
         if (disposed) return;

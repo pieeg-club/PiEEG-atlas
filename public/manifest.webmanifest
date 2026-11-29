@@ -1,6 +1,6 @@
 {
-  "name": "PiEEG Atlas",
-  "short_name": "PiEEG Atlas",
+  "name": "Atlas",
+  "short_name": "Atlas",
   "description": "Interactive 3D Human Brain Atlas with cortical and deep parcellations, tractography, and published findings.",
   "start_url": "./",
   "scope": "./",

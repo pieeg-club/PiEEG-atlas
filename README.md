@@ -1,16 +1,16 @@
-# PiEEG Atlas
+# Atlas
 <img width="3826" height="1978" alt="image" src="https://github.com/user-attachments/assets/d82173e5-5f91-4a63-88f2-4ea58a790331" />
 
 
 
-> **Open-Source Attribution**: PiEEG Atlas is built upon **[Planum](https://github.com/JoshuaDuq/planumatlas)** by **Joshua Duquette** ([DOI: 10.5281/zenodo.24428325](https://doi.org/10.5281/zenodo.24428325), `RRID:SCR_029332`), distributed under the **[GNU AGPL-3.0-or-later](LICENSE)**. All underlying neuroimaging datasets retain their original scientific licenses as documented in [`NOTICE`](NOTICE) and the in-app **Provenance** dialog.
+> **Open-Source Attribution**: Atlas is built upon **[Planum](https://github.com/JoshuaDuq/planumatlas)** by **Joshua Duquette** ([DOI: 10.5281/zenodo.24428325](https://doi.org/10.5281/zenodo.24428325), `RRID:SCR_029332`), distributed under the **[GNU AGPL-3.0-or-later](LICENSE)**. All underlying neuroimaging datasets retain their original scientific licenses as documented in [`NOTICE`](NOTICE) and the in-app **Provenance** dialog.
 
 ## About
 
 An interactive 3D human brain atlas for neuroanatomy education, research, and live browser-based EEG brainwave visualization, forked from **[Planum](https://github.com/JoshuaDuq/planumatlas)**. It combines cortical and deep parcellations, white-matter tractography, linked MRI sections, published functional and clinical findings, and real-time scalp-projected EEG heatmaps on the same 3D anatomy.
 
 > [!IMPORTANT]
-> PiEEG Atlas is for research and education. It is not a medical device and must not inform diagnosis, treatment, or any other clinical decision.
+> Atlas is for research and education. It is not a medical device and must not inform diagnosis, treatment, or any other clinical decision.
 
 ## Quick Start (S3 / CDN Backed, Zero Local Blobs)
 
@@ -47,6 +47,13 @@ Open **Live EEG** from the bottom stage dock to stream real-time scalp-projected
 - **Researcher Workbench**: live multi-channel µV waveforms, FFT PSD spectrum (`0-60 Hz`), per-channel signal quality and enable/disable toggles, live DSP filter controls (Hampel, Butterworth bandpass, 50/60 Hz notch), event markers, and CSV export.
 
 > **Note:** The cortical heatmap is a scalp-projected topographic interpolation for visualization and education, not inverse source localization.
+
+## AR View
+
+Click the **AR view** button beside **Save image** in the top masthead to place the 3D brain in augmented reality:
+
+- **WebXR (`immersive-ar`)**: on supported browsers and headsets, launches a spatial WebXR AR session with the live 3D anatomy positioned in front of the viewer.
+- **Camera passthrough fallback**: on iOS Safari, desktop webcams, and other browsers without WebXR `immersive-ar`, streams the rear/default camera behind a transparent 3D stage while keeping full interactive orbit, zoom, cuts, region inspection, and live EEG overlays.
 
 ## Citation
 

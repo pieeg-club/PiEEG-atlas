@@ -29,6 +29,8 @@
     ready: boolean;
     /** The stage is fullscreen, from `fullscreenchange`: the labels become "Exit full screen". */
     fullscreen: boolean;
+    /** Whether AR view (WebXR or camera passthrough) is active. */
+    arActive?: boolean;
     provenanceReady: boolean;
     offlineStore?: OfflineCacheStore;
     anatomyLabel?: string;
@@ -43,6 +45,7 @@
     onTheme: (choice: ThemeChoice) => void;
     onSingleKeys: (on: boolean) => void;
     onFullscreen: () => void;
+    onArView?: () => void;
     /** Save image at `scale` image pixels per CSS pixel of the stage. */
     onSnapshot: (scale: number) => void;
     /** The stage as a captioned PNG, for Copy image; without it Copy image is not offered. */
@@ -65,6 +68,7 @@
     singleKeys,
     ready,
     fullscreen,
+    arActive = false,
     provenanceReady,
     offlineStore,
     anatomyLabel = 'CDMD',
@@ -76,6 +80,7 @@
     onTheme,
     onSingleKeys,
     onFullscreen,
+    onArView,
     onSnapshot,
     onCopyImage,
     currentLink,
@@ -107,6 +112,7 @@
   const header = $derived(t(lang, 'header'));
   const link = $derived(t(lang, 'link'));
   const fullscreenLabel = $derived(fullscreen ? viewport.exitFullscreen : viewport.fullscreen);
+  const arLabel = $derived(arActive ? viewport.exitArView : viewport.arView);
 
   $effect(() => {
     document.documentElement.dataset.singleKeys = singleKeys ? 'on' : 'off';
@@ -140,7 +146,7 @@
 <header id="masthead" {...{ [OWN_KEYS_ATTRIBUTE]: '' }}>
   <a class="skip-link" href="#viewport" onclick={skip}>{header.skipToModel}</a>
   <div class="identity">
-    <h1 class="brand">PiEEG Atlas</h1>
+    <h1 class="brand">Atlas</h1>
   </div>
   {@render data?.()}
   <div class="masthead-end">
@@ -200,6 +206,16 @@
         {/if}
       {/snippet}
     </Popover>
+    <IconButton
+      class="ar-button"
+      icon="ar"
+      label={arLabel}
+      data-tooltip={arLabel}
+      aria-pressed={arActive}
+      disabled={!ready}
+      {...{ [OWN_KEYS_ATTRIBUTE]: '' }}
+      onclick={onArView}
+    />
     <Popover bind:open={shareOpen} class="masthead-menu">
       {#snippet trigger({ props })}
         <IconButton

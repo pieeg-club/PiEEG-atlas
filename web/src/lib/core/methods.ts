@@ -24,7 +24,7 @@ export function methodsHref(page?: MethodsPage): string {
 /** Upstream Planum open-source project credited under AGPL-3.0-or-later. */
 export const UPSTREAM_PLANUM_HREF = 'https://github.com/JoshuaDuq/planumatlas';
 
-/** Source repository link (configurable via VITE_SOURCE_REPO_URL, defaults to PiEEG Atlas fork). */
+/** Source repository link (configurable via VITE_SOURCE_REPO_URL, defaults to Atlas fork). */
 export const SOURCE_HREF =
   (import.meta as { env?: Record<string, string | undefined> }).env?.['VITE_SOURCE_REPO_URL'] ||
   'https://github.com/pieeg-club/PiEEG-atlas';

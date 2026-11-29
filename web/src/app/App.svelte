@@ -139,6 +139,8 @@
     {lang}
     isFullscreen={() => stage?.isFullscreen() ?? false}
     onFullscreen={() => stage!.toggleFullscreen()}
+    isArActive={() => stage?.isArActive() ?? false}
+    onArView={() => void stage!.toggleArView()}
     onSnapshot={(scale) => void stage!.saveImage(scale)}
     onCopyImage={() => stage!.imagePng()}
   />

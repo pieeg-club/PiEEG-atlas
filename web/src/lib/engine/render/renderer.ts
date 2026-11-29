@@ -123,6 +123,7 @@ export function createRenderer(
   // framebuffer cannot do both, so it stays single-sampled and unused for drawing:
   // only the output pass's quad reaches it, which needs no depth buffer.
   const renderer = new WebGLRenderer({
+    alpha: true,
     antialias: false,
     depth: false,
     powerPreference: 'high-performance',

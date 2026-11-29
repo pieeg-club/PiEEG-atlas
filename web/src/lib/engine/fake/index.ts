@@ -253,6 +253,13 @@ export function createFakeEngine(options: FakeEngineOptions): FakeEngine {
     invalidate() {
       calls.push({ domain: 'engine', method: 'invalidate', args: [] });
     },
+    setArBackground(transparent) {
+      calls.push({ domain: 'engine', method: 'setArBackground', args: [transparent] });
+    },
+    async startXrSession() {
+      calls.push({ domain: 'engine', method: 'startXrSession', args: [] });
+      return null;
+    },
     captureSnapshot(crop?: Rect, snapshot?: SnapshotOptions) {
       calls.push({ domain: 'engine', method: 'captureSnapshot', args: [crop, snapshot] });
       // As the real engine: the whole stage is drawn at the scale, then cropped.

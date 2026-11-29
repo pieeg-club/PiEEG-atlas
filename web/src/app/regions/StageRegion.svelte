@@ -31,6 +31,8 @@
   import type { DockCommands } from '../../features/stage/dock-commands.ts';
   import { createFullscreen } from '../../features/stage/fullscreen.ts';
   import type { Fullscreen } from '../../features/stage/fullscreen.ts';
+  import { createArView } from '../../features/stage/ar.ts';
+  import type { ArView } from '../../features/stage/ar.ts';
   import type { HoverSources } from '../../features/stage/hover-text.ts';
   import OrientationGizmo from '../../features/stage/OrientationGizmo.svelte';
   import RouteMarks from '../../features/stage/RouteMarks.svelte';
@@ -107,6 +109,32 @@
   /** Something is full screen (follows `fullscreenchange`). */
   export function isFullscreen() {
     return fullscreen?.active ?? false;
+  }
+
+  const ar = $derived<ArView | null>(
+    host && app
+      ? untrack(() =>
+          createArView({
+            host: host!,
+            engine: () => app.world?.engine ?? null,
+            lang: () => app.language.current,
+            notify: app.session.notify,
+          }),
+        )
+      : null,
+  );
+  $effect(() => {
+    const current = ar;
+    return () => current?.dispose();
+  });
+
+  /** The masthead's AR view. */
+  export function toggleArView() {
+    return ar?.toggle();
+  }
+  /** Whether AR view (WebXR or camera passthrough) is active. */
+  export function isArActive() {
+    return ar?.active ?? false;
   }
 
   /** Image pixels per CSS pixel of a save that names no size, and of Copy image. */

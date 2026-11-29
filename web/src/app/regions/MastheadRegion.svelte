@@ -36,6 +36,8 @@
     choosing = $bindable(false),
     isFullscreen,
     onFullscreen,
+    isArActive,
+    onArView,
     onSnapshot,
     onCopyImage,
   }: {
@@ -45,6 +47,8 @@
     /** The stage region's, which owns the full-screen state (REGION-12). */
     isFullscreen: () => boolean;
     onFullscreen: () => void;
+    isArActive?: () => boolean;
+    onArView?: () => void;
     /** Save image at `scale` image pixels per CSS pixel of the stage. */
     onSnapshot: (scale: number) => void;
     /** The stage as a captioned PNG, for Copy image; without it Copy image is not offered. */
@@ -278,6 +282,7 @@
   {singleKeys}
   ready={modelUsable(status)}
   fullscreen={isFullscreen()}
+  arActive={isArActive?.() ?? false}
   provenanceReady={world !== null}
   {offlineStore}
   {anatomyLabel}
@@ -291,6 +296,7 @@
     singleKeys = on;
   }}
   {onFullscreen}
+  {onArView}
   {onSnapshot}
   {onCopyImage}
   {currentLink}
