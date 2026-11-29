@@ -24,10 +24,10 @@ export function methodsHref(page?: MethodsPage): string {
 /** Upstream Planum open-source project credited under AGPL-3.0-or-later. */
 export const UPSTREAM_PLANUM_HREF = 'https://github.com/JoshuaDuq/planumatlas';
 
-/** Source repository link (configurable via VITE_SOURCE_REPO_URL, defaults to upstream Planum until published). */
+/** Source repository link (configurable via VITE_SOURCE_REPO_URL, defaults to PiEEG Atlas fork). */
 export const SOURCE_HREF =
   (import.meta as { env?: Record<string, string | undefined> }).env?.['VITE_SOURCE_REPO_URL'] ||
-  UPSTREAM_PLANUM_HREF;
+  'https://github.com/pieeg-club/PiEEG-atlas';
 
 /** Contact address (optional override via VITE_CONTACT_EMAIL). */
 export const CONTACT_ADDRESS =

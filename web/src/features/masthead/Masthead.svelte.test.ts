@@ -455,7 +455,7 @@ describe('Masthead', () => {
     await render(Fixture);
     const source = page.getByRole('link', { name: SOURCE }).element() as HTMLAnchorElement;
     expect(source.closest('.masthead-end')).not.toBeNull();
-    expect(source.href).toBe('https://github.com/JoshuaDuq/planumatlas');
+    expect(source.href).toBe('https://github.com/pieeg-club/PiEEG-atlas');
     expect(source.target).toBe('_blank');
     expect(source.rel).toBe('noreferrer');
     expect(source.dataset.tooltip).toBe('Source code on GitHub');

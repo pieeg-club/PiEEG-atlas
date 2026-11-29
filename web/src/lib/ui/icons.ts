@@ -84,6 +84,16 @@ export const ICONS = {
     filled: true,
   },
 
+  // Git-fork mark for upstream Planum attribution.
+  fork: {
+    shapes: [
+      { circle: [12, 18, 2.2] },
+      { circle: [6.5, 6, 2.2] },
+      { circle: [17.5, 6, 2.2] },
+      path('M17.5 8.2v1.3a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3V8.2M12 12.5v3.3'),
+    ],
+  },
+
   // The wordmark's left hemisphere (SNAIL subj_1): solid behind a coronal cut, outlined in front.
   brand: {
     shapes: [

@@ -14,7 +14,7 @@
   import { createCopier } from '../../lib/ui/clipboard.svelte.ts';
   import IconButton, { iconGraphic } from '../../lib/ui/IconButton.svelte';
   import { OWN_KEYS_ATTRIBUTE } from '../../lib/core/keyboard.ts';
-  import { CONTACT_ADDRESS, SOURCE_HREF } from '../../lib/core/methods.ts';
+  import { CONTACT_ADDRESS, SOURCE_HREF, UPSTREAM_PLANUM_HREF } from '../../lib/core/methods.ts';
   import Popover from '../../lib/ui/Popover.svelte';
   import ContactMenu from './ContactMenu.svelte';
   import SettingsMenu from './SettingsMenu.svelte';
@@ -243,6 +243,17 @@
       {...{ [OWN_KEYS_ATTRIBUTE]: '' }}
     >
       {@render iconGraphic('github')}
+    </a>
+    <a
+      class="source-link"
+      href={UPSTREAM_PLANUM_HREF}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="{link.upstreamSource} {link.newTab}"
+      data-tooltip={link.upstreamSource}
+      {...{ [OWN_KEYS_ATTRIBUTE]: '' }}
+    >
+      {@render iconGraphic('fork')}
     </a>
     {#if CONTACT_ADDRESS}
       <ContactMenu {lang} />
