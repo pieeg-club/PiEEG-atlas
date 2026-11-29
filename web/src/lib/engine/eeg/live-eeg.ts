@@ -17,7 +17,7 @@ import {
   SphereGeometry,
   Vector3,
 } from 'three';
-import { normalizeVec3, projectSiteToBrain } from '../../core/eeg/montage.ts';
+import { normalizeVec3 } from '../../core/eeg/montage.ts';
 import type { ElectrodeSite } from '../../core/eeg/montage.ts';
 import { MAP_SLOTS } from '../../core/user-map/display.ts';
 import type { EngineLiveEeg, LiveEegUpdateOptions } from '../api.ts';
@@ -126,7 +126,7 @@ export function createLiveEeg(atlas: BrainAtlas, invalidate: () => void): Intern
   markerGroup.visible = false;
   atlas.group.add(markerGroup);
 
-  const markerGeom = new SphereGeometry(0.0036, 16, 12);
+  const markerGeom = new SphereGeometry(0.0021, 16, 12);
   let markerMeshes: Mesh[] = [];
   let markerMaterials: MeshStandardMaterial[] = [];
   let lastMarkerCount = -1;
@@ -188,7 +188,19 @@ export function createLiveEeg(atlas: BrainAtlas, invalidate: () => void): Intern
     volumeCoordsCache = null;
   }
 
-  function projectToCortexSurface(dir: Vec3): Vec3 {
+  function ellipsoidRadiusAlong(dir: Vec3): number {
+    const denom = Math.hypot(
+      dir[0] / radiiRas[0],
+      dir[1] / radiiRas[1],
+      dir[2] / radiiRas[2],
+    );
+    return denom > 1e-6 ? 1 / denom : radiiRas[0];
+  }
+
+  function projectToCortexSurface(dir: Vec3, outsetMm = 3.5): Vec3 {
+    const rEllipsoid = ellipsoidRadiusAlong(dir);
+    let rFinal = rEllipsoid;
+
     const meshes = corticalMeshes();
     if (meshes.length > 0) {
       const farRas: Vec3 = [
@@ -203,14 +215,20 @@ export function createLiveEeg(atlas: BrainAtlas, invalidate: () => void): Intern
       const hits = raycaster.intersectObjects(meshes as Mesh[], false);
       if (hits.length > 0) {
         const hitRas = worldToRas(hits[0]!.point);
-        return [
-          hitRas[0] + dir[0] * 2.5,
-          hitRas[1] + dir[1] * 2.5,
-          hitRas[2] + dir[2] * 2.5,
-        ];
+        const rHit =
+          (hitRas[0] - centerRas[0]) * dir[0] +
+          (hitRas[1] - centerRas[1]) * dir[1] +
+          (hitRas[2] - centerRas[2]) * dir[2];
+        // Clamp to the outer cortical hull so electrodes never drop into sulci or the interhemispheric fissure.
+        rFinal = Math.max(rHit, rEllipsoid * 0.96);
       }
     }
-    return projectSiteToBrain(dir, centerRas, radiiRas, 3);
+
+    return [
+      centerRas[0] + dir[0] * (rFinal + outsetMm),
+      centerRas[1] + dir[1] * (rFinal + outsetMm),
+      centerRas[2] + dir[2] * (rFinal + outsetMm),
+    ];
   }
 
   function getMeshRasCoords(mesh: Mesh): Float32Array | null {
@@ -239,7 +257,37 @@ export function createLiveEeg(atlas: BrainAtlas, invalidate: () => void): Intern
     lastGeometrySig = sig;
     lastSigma = sigmaMm;
 
-    cachedPositionsRas = sites.map((site) => projectToCortexSurface(site.dir));
+    const isTightPatch = Boolean(sites[0]?.pad);
+    if (isTightPatch) {
+      // Keep all 16 Octopus-16 pogo-pins on a smooth outer cap so none sink into sulci.
+      const basePositions = sites.map((site) => projectToCortexSurface(site.dir, 4.0));
+      let maxR = 0;
+      for (let i = 0; i < basePositions.length; i++) {
+        const p = basePositions[i]!;
+        const d = sites[i]!.dir;
+        const r =
+          (p[0] - centerRas[0]) * d[0] +
+          (p[1] - centerRas[1]) * d[1] +
+          (p[2] - centerRas[2]) * d[2];
+        if (r > maxR) maxR = r;
+      }
+      cachedPositionsRas = sites.map((site, i) => {
+        const p = basePositions[i]!;
+        const d = site.dir;
+        const r =
+          (p[0] - centerRas[0]) * d[0] +
+          (p[1] - centerRas[1]) * d[1] +
+          (p[2] - centerRas[2]) * d[2];
+        const targetR = Math.max(r, maxR * 0.96);
+        return [
+          centerRas[0] + d[0] * targetR,
+          centerRas[1] + d[1] * targetR,
+          centerRas[2] + d[2] * targetR,
+        ];
+      });
+    } else {
+      cachedPositionsRas = sites.map((site) => projectToCortexSurface(site.dir, 3.5));
+    }
     const enabledMask = sites.map((s) => s.enabled);
 
     for (const mesh of corticalMeshes()) {
@@ -335,7 +383,8 @@ export function createLiveEeg(atlas: BrainAtlas, invalidate: () => void): Intern
       }
 
       const norm = Math.min(1, Math.max(0, ((values[i] ?? 0) - minVal) / span));
-      const scale = (0.75 + norm * 0.65) * (isSelected ? 1.35 : 1.0);
+      const baseScale = site.pad ? 0.78 : 0.92;
+      const scale = (baseScale + norm * 0.38) * (isSelected ? 1.35 : 1.0);
       mesh.scale.setScalar(scale);
       if (isSelected) {
         mat.color.setHex(0x38bdf8);

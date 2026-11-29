@@ -244,7 +244,7 @@ export function createLiveEegStore({
       smoothedPeak = smoothedPeak * 0.75 + targetPeak * 0.25;
       currentMax = smoothedPeak;
       const span = Math.max(0.5, currentMax - smoothedMin);
-      threshold = smoothedMin + span * 0.22;
+      threshold = smoothedMin + span * 0.08;
     } else {
       currentMax = Math.max(1, manualMax);
       threshold = currentMax * 0.15;
