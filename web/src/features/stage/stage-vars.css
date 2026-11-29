@@ -1,0 +1,189 @@
+/*
+ * The overlay palette the dock and keys read, and the model's focus ring (stage.css:22-65, a11y.css:85).
+ * Anything drawn on the stage is lit by the stage, in both themes: the ground under it is near-black
+ * either way. The host's own variables (--vis-*, --key-*, --dock-height, --stage-edge) are declared in
+ * StageOverlay.svelte, where the stylesheet test can see them.
+ */
+@layer features {
+  /* The legend leaves room for the orientation controls, including their touch targets. */
+  #viewport {
+    --gizmo-span: 60px;
+    --gizmo-target: 24px;
+    --gizmo-ring: calc(var(--gizmo-span) / 2 + 3px);
+    --gizmo-spill: min(var(--gizmo-target) - 24px, var(--stage-gutter));
+    --gizmo-size: calc(2 * (var(--gizmo-ring) + var(--gizmo-target)));
+  }
+
+  @media (max-width: 800px), (max-height: 480px) and (orientation: landscape) {
+    #viewport {
+      --gizmo-span: 56px;
+    }
+  }
+
+  @media (pointer: coarse) {
+    #viewport {
+      --gizmo-target: 44px;
+    }
+  }
+
+  /* A top-band key shares the row with the gizmo on upright phones. Keep its width bound the same
+     on either side so reflow cannot make the fitter switch bands back and forth. */
+  @media (max-width: 800px), (max-height: 480px) and (orientation: landscape) {
+    @media (orientation: portrait) {
+      #viewport:not(:fullscreen, [data-sheet-full='true']) .stage-keys {
+        max-width: calc(
+          100% - var(--vis-left) - var(--vis-right) - 2 * var(--stage-gutter) - var(--gizmo-size) +
+            var(--gizmo-spill) - var(--space-2)
+        );
+      }
+      #viewport[data-key-top]:not(:fullscreen, [data-sheet-full='true']) {
+        --gizmo-drop: 0px;
+      }
+      #viewport[data-key-top]:not(:fullscreen, [data-sheet-full='true']) .stage-keys {
+        left: calc(var(--vis-left) + var(--stage-gutter));
+        right: auto;
+        align-items: flex-start;
+      }
+    }
+  }
+
+  /* Controls on the stage read the overlay palette through the panel's token names. */
+  .stage-dock,
+  .stage-keys,
+  .stage {
+    color-scheme: dark;
+    --text-primary: var(--overlay-ink);
+    --text-secondary: var(--overlay-ink-muted);
+    --text-tertiary: var(--overlay-ink-faint);
+    --accent: var(--overlay-accent);
+    --accent-hover: var(--overlay-accent-hover);
+    --accent-wash: var(--overlay-accent-wash);
+    --primary-fill: var(--overlay-primary-fill);
+    --primary-fill-hover: var(--overlay-primary-fill-hover);
+    --surface-base: var(--overlay-plate);
+    --surface-navigation: var(--overlay-track);
+    --surface-sunken: var(--scene-background);
+    --surface-hover: var(--overlay-plate-hover);
+    --surface-tonal: var(--overlay-track);
+    --surface-tonal-hover: var(--overlay-track-hover);
+    --surface-raised: var(--overlay-raised);
+    --border-subtle: var(--overlay-border);
+    --border-control: var(--overlay-control-border);
+    /* 3.7:1 on the raised fill and 5.2:1 on the track, so the selected thumb keeps an edge without its shadow. */
+    --thumb-ring: var(--overlay-ink-faint);
+    color: var(--overlay-ink);
+  }
+
+  /* A route landmark's number or a region's name: haloed type like the orientation letters, never a plate. */
+  .stage-label {
+    --label-dot: var(--overlay-ink);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 var(--space-1);
+    color: var(--overlay-ink);
+    font-size: var(--text-stage);
+    font-weight: 500;
+    line-height: var(--lh-caption);
+    text-align: left;
+    white-space: nowrap;
+  }
+  /* Stacked shadows, not the letters' text stroke, which axe reads as the text's own colour. */
+  .stage-label-text {
+    flex: none;
+    text-shadow:
+      0 0 1px var(--overlay-halo-core),
+      0 0 1px var(--overlay-halo-core),
+      0 0 2px var(--overlay-halo-core),
+      0 0 2px var(--overlay-halo-core),
+      0 0 4px var(--overlay-halo-core),
+      0 0 8px var(--overlay-halo);
+  }
+  .stage-label-number {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The Complete Name Rule: a long name wraps rather than truncates. */
+  .stage-label-name {
+    max-width: 20em;
+    white-space: normal;
+  }
+  .stage-label-dot,
+  .stage-label-leader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .stage-label-dot {
+    width: 5px;
+    height: 5px;
+    margin: -2.5px;
+    border-radius: 50%;
+    background: var(--label-dot);
+    box-shadow: 0 0 0 1.5px var(--overlay-halo-core);
+  }
+  .stage-label-leader {
+    display: none;
+    height: 1px;
+    margin-top: -0.5px;
+    transform-origin: 0 50%;
+    background: var(--overlay-ink-muted);
+    box-shadow: 0 0 0 1px var(--overlay-halo-core);
+  }
+  .stage-label[data-leader='true'] .stage-label-leader {
+    display: block;
+  }
+  /* Phone markings are 13px; a raised sheet or an open popover leaves them nothing to label. */
+  @media (max-width: 800px), (max-height: 480px) and (orientation: landscape) {
+    .stage-label {
+      font-size: var(--text-caption);
+    }
+    #viewport:has(.stage-popover:not([hidden])) .stage-label {
+      visibility: hidden;
+    }
+  }
+  #viewport[data-sheet-full='true'] .stage-label {
+    visibility: hidden;
+  }
+
+  /* --accent is measured against a rail; on the stage it is the overlay's teal. */
+  #viewport :focus-visible {
+    outline-color: var(--overlay-accent);
+  }
+
+  /*
+   * The model's keyboard focus: a teal ring round the visible stage, kept off the anatomy by a dark
+   * hairline, with the keys named at the top left. The canvas's own ring would run under the dock and,
+   * on a phone, under the sheet.
+   */
+  #viewport canvas:focus-visible {
+    outline: none;
+  }
+  #viewport:has(> canvas:focus-visible)::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: var(--vis-top) var(--vis-right) var(--vis-bottom) var(--vis-left);
+    border: 2px solid var(--overlay-accent);
+    box-shadow: inset 0 0 0 1px var(--overlay-halo-core);
+    pointer-events: none;
+  }
+}
+
+@layer a11y {
+  @media (forced-colors: active) {
+    #viewport:has(> canvas:focus-visible)::after {
+      border-color: Highlight;
+    }
+    /* The stage stays dark in every mode, so its labels keep the overlay ink and halo. */
+    .stage-label {
+      forced-color-adjust: none;
+    }
+  }
+}

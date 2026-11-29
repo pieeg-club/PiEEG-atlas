@@ -1,0 +1,600 @@
+/*
+ * The region inspector (detail.css:1-127, 204-234, 266-281; layout.css:161-164; components.css:387-407).
+ * Every rule hangs on `.region-detail`, so the panel's other sections keep their own.
+ */
+@layer features {
+  .region-detail {
+    padding: var(--panel-inset);
+  }
+  /* The research index has its own separation below this body. */
+  .region-detail:not(:last-child) {
+    padding-bottom: 0;
+  }
+
+  /* Region ------------------------------------------------------------- */
+  .region-detail .selection-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--space-3);
+  }
+  .region-detail .selection-head > h2 {
+    flex: 1;
+    min-width: 0;
+  }
+  /* The × sits on the title's first line; its box reaches past the panel's inset. */
+  .region-detail .selection-clear {
+    flex: none;
+    margin: -4px calc(-1 * var(--space-2)) -4px 0;
+    color: var(--text-tertiary);
+  }
+  .region-detail .selection-clear:focus-visible,
+  .region-detail .region-name:focus-visible {
+    outline-offset: -2px;
+  }
+  .region-detail .region-name {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-headline);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: var(--lh-title);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .region-detail .region-title-text {
+    min-width: 0;
+  }
+  .region-detail .region-name .network-swatch {
+    flex: none;
+    margin-block-start: calc((var(--lh-title) - 10px) / 2);
+    outline: 1px solid var(--border-subtle);
+  }
+  .region-detail .selection-context {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    margin-top: var(--space-1);
+    color: var(--text-secondary);
+    font-size: var(--text-ui);
+    line-height: var(--lh-ui);
+  }
+  .region-detail .selection-context dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  /* Side · group, with the separator the panel uses elsewhere (Destrieux · 53). */
+  .region-detail .selection-context .context-group::before {
+    content: '·' / '';
+    margin-inline-end: var(--space-2);
+    color: var(--text-tertiary);
+  }
+  /* What the region is, at a glance: labelled rows, the first thing read under its name. */
+  .region-detail .region-lead {
+    display: grid;
+    /* The labels take what the longest needs, so every value starts on one line. */
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    align-items: baseline;
+    margin-top: var(--space-4);
+    font-size: var(--text-ui);
+    line-height: var(--lh-ui);
+  }
+  .region-detail .region-lead dt {
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+  }
+  .region-detail .region-lead dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .region-detail .selected-hint {
+    margin-top: var(--space-2);
+    font-size: var(--text-ui);
+    color: var(--text-secondary);
+    line-height: var(--lh-prose);
+  }
+  /* With nothing selected: a title and one line, set like the panel's other empty states. */
+  .region-detail .selection-empty {
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: var(--lh-title);
+    overflow-wrap: anywhere;
+  }
+  .region-detail .selection-empty + .selected-hint {
+    margin-top: var(--space-1);
+    line-height: var(--lh-ui);
+  }
+
+  /* Under a lesson the landmark is already the headline above; any other selection is a smaller second subject. */
+  /* X3's profile already prints the landmark's hemisphere and group. */
+  .region-detail[data-landmark-selected='true'] .selection-head,
+  .region-detail[data-landmark-selected='true'] .selection-context {
+    display: none;
+  }
+  .region-detail[data-landmark-selected='true'] {
+    padding-top: 0;
+  }
+  .region-detail[data-landmark-selected='false'],
+  .region-detail[data-under-profile]:has(.selection-head) {
+    border-top: 1px solid var(--border-subtle);
+  }
+  .region-detail[data-landmark-selected] .region-name,
+  .region-detail[data-under-profile] .region-name {
+    font-size: var(--text-title);
+  }
+
+  /* Actions ------------------------------------------------------------ */
+  /* One left-aligned row of tonal commands; Linked MRI is told apart by its accent ink. */
+  .region-detail .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  .region-detail .actions button {
+    flex: none;
+    max-width: 100%;
+    min-height: var(--control-height);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background: var(--surface-tonal);
+    color: var(--text-primary);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    line-height: var(--lh-ui);
+    white-space: normal;
+    overflow-wrap: normal;
+    cursor: pointer;
+    transition:
+      background-color var(--ui-transition) var(--ease-ui),
+      color var(--ui-transition) var(--ease-ui),
+      border-color var(--ui-transition) var(--ease-ui),
+      transform var(--press-transition) var(--ease-ui);
+  }
+  /* A pointer press answers; a key press does not animate. */
+  .region-detail .actions button:active:not(:disabled, :focus-visible) {
+    transform: scale(var(--press-scale));
+  }
+  .region-detail .actions .linked-mri {
+    color: var(--accent);
+  }
+  /* More is a quiet word with the one chevron; the dissection commands it opens take their own line. */
+  .region-detail .actions .more-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-2);
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  .region-detail .actions .more-chevron {
+    width: 6px;
+    height: 6px;
+    margin: 0 3px;
+    color: var(--text-tertiary);
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-1.6px) rotate(45deg);
+    transition: transform var(--ui-transition) var(--ease-ui);
+  }
+  .region-detail .actions .more-actions[aria-expanded='true'] .more-chevron {
+    transform: translateY(1.6px) rotate(-135deg);
+  }
+  .region-detail .actions .more-row {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .region-detail .actions .more-row[hidden] {
+    display: none;
+  }
+  /* A latched Focus or Isolate is drawn as a selection, teal wash and edge, so it never reads as the MRI command. */
+  .region-detail .actions [data-active='true'] {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+    color: var(--accent);
+  }
+  /* Highlight with the set full stays in reach to say why, drawn as unavailable. */
+  .region-detail .actions button[aria-disabled='true'],
+  .region-detail .actions button[aria-disabled='true']:hover {
+    background: var(--surface-sunken);
+    color: var(--text-tertiary);
+    cursor: default;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .region-detail .actions button:hover {
+      background: var(--surface-tonal-hover);
+    }
+    .region-detail .actions .linked-mri:hover {
+      color: var(--accent-hover);
+    }
+  }
+  @media (pointer: coarse) {
+    .region-detail .actions button {
+      min-height: 44px;
+    }
+  }
+
+  /* Facts -------------------------------------------------------------- */
+  /* One closed row under the commands, ruled like the sections; the ledger opens inside it.
+     Qualified past `.evidence-section`, whose zero margin follows below. */
+  .region-detail .evidence-section.measurements {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--border-subtle);
+  }
+  /* A quiet ledger at the same 16px; labels recede while measured values align right. */
+  .region-detail .facts {
+    display: grid;
+    /* The values take what they need, up to 60%, so a label wraps only when it must. */
+    grid-template-columns: minmax(0, 1fr) fit-content(60%);
+    column-gap: var(--space-3);
+    align-items: baseline;
+    line-height: var(--lh-ui);
+  }
+  .region-detail .facts dt,
+  .region-detail .facts dd {
+    min-width: 0;
+    padding: max(0px, (var(--row-height) - var(--lh-ui)) / 2) 0;
+    overflow-wrap: anywhere;
+  }
+  .region-detail .facts dt {
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+  }
+  .region-detail .facts dd {
+    font-size: var(--text-ui);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .region-detail .facts .fact-metric {
+    font-weight: 600;
+  }
+  .region-detail .facts .fact-source {
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    line-height: var(--lh-caption);
+  }
+  /* A copyable value ends flush with the column, as the plain ones do. */
+  .region-detail .facts dd:not(.stacked) .copy-value {
+    margin-inline-end: 0;
+    padding-inline-end: 0;
+  }
+  /* A value too long to share its label's line (a list of source ids, a reference's full name) takes the line under it. */
+  .region-detail .facts .stacked {
+    grid-column: 1 / -1;
+  }
+  .region-detail .facts dt.stacked {
+    padding-bottom: 0;
+  }
+  .region-detail .facts dd.stacked {
+    padding: 0 0 var(--space-2);
+    text-align: left;
+  }
+  /* Long source lists are readable and selectable by keyboard and touch, without a tooltip. */
+  .region-detail .source-labels summary {
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+  }
+  .region-detail .source-labels .code {
+    padding: var(--space-1) 0 var(--space-2);
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  /* Sections ----------------------------------------------------------- */
+  .region-detail .detail-note {
+    margin-top: var(--space-2);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    color: var(--text-secondary);
+  }
+  /*
+   * Two captioned indexes, the tree's caption idiom: 13px/600 over a rule that
+   * opens the index. A caption with no section under it for this region is not drawn.
+   */
+  .region-detail .region-index:not(:has(details)) {
+    display: none;
+  }
+  /* The research data is one closed row holding its sections; with none for this region it is not drawn. */
+  .region-detail
+    .region-index[data-index='research']:not(:has(.evidence-section:not([hidden]) details)) {
+    display: none;
+  }
+  .region-detail .region-index[data-index='research'] {
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .region-detail .region-index[data-index='research'] > details {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .region-detail .region-index[data-index='research'] > details > summary {
+    min-height: var(--row-height);
+  }
+  /* Its sections are its rows: set in from the row that holds them, the last one closing on its rule. */
+  .region-detail .region-index[data-index='research'] > details > .evidence-section {
+    margin-left: var(--space-3);
+  }
+  .region-detail .region-index[data-index='research'] > details[open] {
+    border-bottom: 0;
+  }
+  .region-detail .index-caption {
+    margin: var(--space-6) 0 0;
+    padding-bottom: var(--space-1);
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--lh-caption);
+  }
+  /*
+   * The research index closes the detail with its own top margin and the panel's bottom inset.
+   */
+  .region-detail.region-research {
+    padding-top: 0;
+  }
+  /* Evidence and constituents read as one compact ruled index under the facts. */
+  .region-detail .evidence-section,
+  .region-detail .constituents {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .region-detail .evidence-section details {
+    margin-top: 0;
+  }
+  .region-detail .evidence-section > details > summary,
+  .region-detail .constituents > summary {
+    min-height: var(--row-height);
+    padding-block: var(--space-2);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .region-detail .evidence-section > details[open],
+  .region-detail .constituents[open] {
+    padding-bottom: var(--space-4);
+  }
+  .region-detail .evidence-section .network-list {
+    padding-top: var(--space-1);
+  }
+  .region-detail .network-map {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    line-height: var(--lh-caption);
+    color: var(--text-secondary);
+  }
+  .region-detail .detail-note + .network-map {
+    margin-top: var(--space-4);
+  }
+
+  /* The swatch names the network, the bar measures it. */
+  .region-detail .network-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .region-detail .network-row {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) minmax(32px, 56px) 3rem;
+    align-items: start;
+    gap: var(--space-2);
+    min-height: var(--row-height);
+    padding: max(0px, (var(--row-height) - var(--lh-ui)) / 2) 0;
+    font-size: var(--text-ui);
+    line-height: var(--lh-ui);
+  }
+  .region-detail .network-row-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  /* A row with no share: the name takes the bar's and the share's columns too. */
+  .region-detail .network-row-name.unshared {
+    grid-column: 2 / -1;
+  }
+  .region-detail .network-share {
+    text-align: right;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  /* No swatch: the receptor's symbol, the bar, and a value wide enough for "3545 ± 913". */
+  .region-detail .receptor-row {
+    grid-template-columns: minmax(0, 1fr) minmax(32px, 56px) 6.5rem;
+  }
+  /* The other label, the bar and a rate or "no rate", with the counts across the full width beneath. */
+  .region-detail .stimulation-row {
+    grid-template-columns: minmax(0, 1fr) minmax(32px, 56px) 4.5rem;
+    row-gap: 0;
+  }
+  /* No swatch: the partner's name, the bar and r. */
+  .region-detail .connectivity-row {
+    grid-template-columns: minmax(0, 1fr) minmax(32px, 56px) 3rem;
+  }
+  .region-detail .stimulation-counts {
+    grid-column: 1 / -1;
+  }
+  .region-detail .stimulation-choice {
+    margin-top: var(--space-2);
+  }
+  .region-detail .stimulation-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    padding-top: var(--space-2);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+  }
+  .region-detail .stimulation-sources a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 24px;
+  }
+  .region-detail .functional-row {
+    grid-template-columns: 10px minmax(0, 1fr);
+  }
+  .region-detail .functional-row .network-row-name > span {
+    display: block;
+  }
+  .region-detail .functional-row-meta {
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    color: var(--text-secondary);
+  }
+
+  /* Constituent regions ------------------------------------------------ */
+  /* The summary reads as the other sections' (U4 Disclosure): the heading and its count, the chevron at the right end. */
+  .region-detail .constituents > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    list-style: none;
+    cursor: pointer;
+    font-size: var(--text-ui);
+    line-height: var(--lh-ui);
+    color: var(--text-primary);
+  }
+  .region-detail .constituents > summary::-webkit-details-marker {
+    display: none;
+  }
+  .region-detail .constituents > summary::after {
+    content: '';
+    order: 1;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin: 0 3px;
+    color: var(--text-tertiary);
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(var(--chevron-turn, 90deg)) translateX(-1.6px) rotate(-45deg);
+    transition: transform var(--ui-transition) var(--ease-ui);
+  }
+  .region-detail .constituents[open] > summary::after {
+    --chevron-turn: -90deg;
+  }
+  .region-detail .constituents > summary:focus-visible {
+    outline-offset: -2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .region-detail .constituents > summary:hover {
+      color: var(--accent);
+    }
+  }
+  .region-detail .disclosure-count {
+    margin-right: auto;
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    font-weight: 400;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+  .region-detail .constituents-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .region-detail .constituents-list li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    min-width: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+  .region-detail .constituents-list li > :first-child {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-2) 0;
+    overflow-wrap: anywhere;
+  }
+  /* The tail names the internal-anatomy set the constituent opens in, or that it exists on cuts only. */
+  .region-detail .constituent-set {
+    flex: none;
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+  /* The side glyph is the tree's .row-side (navigator.css:61-72). */
+  .region-detail .constituent-side {
+    flex: none;
+    min-width: 2ch;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--lh-caption);
+    color: var(--text-secondary);
+    text-align: right;
+    white-space: nowrap;
+  }
+  /* A link in a button's body: 24 px with a fine pointer (WCAG 2.5.8), 44 with a coarse one. */
+  .region-detail .constituents-list button {
+    min-height: 24px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font: inherit;
+    font-weight: 400;
+    text-align: left;
+    white-space: normal;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .region-detail .constituents-list button:focus-visible {
+    outline-offset: -2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .region-detail .constituents-list button:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  @media (pointer: coarse), (max-width: 800px), (max-height: 480px) and (orientation: landscape) {
+    .region-detail .evidence-section > details > summary,
+    .region-detail .constituents > summary,
+    .region-detail .constituents-list button {
+      min-height: 44px;
+    }
+  }
+}
+
+@layer a11y {
+  /* Tonal fills alone are too faint to find a button by (a11y.css:39-42). */
+  @media (prefers-contrast: more) {
+    .region-detail .actions button:not([data-active='true']) {
+      border-color: var(--border-control);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .region-detail .constituents > summary::after,
+    .region-detail .actions button {
+      transition: none;
+    }
+    .region-detail .actions button:active {
+      transform: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .region-detail .actions button {
+      border-color: ButtonText;
+    }
+    .region-detail .actions [data-active='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

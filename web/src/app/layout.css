@@ -1,0 +1,223 @@
+@layer features {
+  /* One task panel beside the anatomy; content changes without resizing the scene. */
+  #app {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+    grid-template-rows: var(--header-height) minmax(0, 1fr) var(--footer-height);
+    height: 100dvh;
+    min-height: 0;
+  }
+  /*
+   * Before the scripts run the mount point is empty, for seconds on a slow connection. It paints
+   * the frame the app will fill, so the page opens on the workspace and not on a blank sheet:
+   * the masthead, the tabs' band, the panel and the status bar on their grounds, each with its
+   * rule, around the stage. Flat fills only, listed front to back. The stage takes the loading
+   * screen's ground (StageStatus), so the page turns dark once, when the anatomy is drawn.
+   */
+  #app:empty {
+    --shell-ground: linear-gradient(var(--surface-base), var(--surface-base));
+    --shell-band: linear-gradient(var(--surface-navigation), var(--surface-navigation));
+    --shell-rule: linear-gradient(var(--border-subtle), var(--border-subtle));
+    background:
+      var(--shell-rule) left 0 top calc(var(--header-height) - 1px) / 100% 1px no-repeat,
+      var(--shell-ground) left top / 100% var(--header-height) no-repeat,
+      var(--shell-rule) left 0 bottom calc(var(--footer-height) - 1px) / 100% 1px no-repeat,
+      var(--shell-ground) left bottom / 100% var(--footer-height) no-repeat,
+      var(--shell-rule) left calc(var(--rail-width) - 1px) top 0 / 1px 100% no-repeat,
+      var(--shell-rule) left 0 top calc(var(--header-height) + var(--tab-height)) /
+        var(--rail-width) 1px no-repeat,
+      var(--shell-band) left 0 top var(--header-height) / var(--rail-width) var(--tab-height)
+        no-repeat,
+      var(--shell-ground) left top / var(--rail-width) 100% no-repeat,
+      var(--surface-base);
+  }
+  /* A frame in a course page is the stage alone (the head script reads `embed=1` before the app does). */
+  :root[data-embed] #app:empty {
+    background: var(--scene-background);
+  }
+  /* Pinned to their rows, so an empty slot cannot shift the grid. */
+  #app > header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  #app > footer {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  /* The status bar holds the Provenance button, 44px on a coarse pointer (H4, deviations/h4-coarse-target.md). */
+  @media (pointer: coarse) {
+    #app {
+      --footer-height: 45px; /* 44px target below the bar's 1px rule */
+    }
+  }
+  #workspace-panel {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* Stage */
+  #viewport {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--scene-background);
+  }
+  #viewport canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  /* A frame in a course page (embed=1): the stage, and its one line under it, at any width. */
+  #app[data-embed] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  #app[data-embed] > #viewport {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #app[data-embed] > footer {
+    grid-row: 2;
+  }
+  /* The linked MRI docks beside the stage, as it does beside the panel's. */
+  #app[data-embed]:has(> .mpr-dock) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #app[data-embed] > .mpr-dock {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /*
+   * Until the anatomy arrives there is nothing to inspect, cut or set. The panel
+   * shows the explorer alone over a skeleton list, under a band the tabs will
+   * fill, so nothing jumps when they arrive.
+   */
+  #app:is([data-status='loading'], [data-status='error']) #inspector {
+    display: none;
+  }
+  #app[data-status='loading'] #tree:empty {
+    height: calc(10 * var(--row-height));
+    margin: var(--space-3) var(--panel-inset) 0 var(--indent);
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--surface-tonal) 0 10px,
+        transparent 10px var(--row-height)
+      )
+      0 11px / 55% 100% no-repeat;
+  }
+
+  @media (min-width: 801px) and (min-height: 481px),
+    (min-width: 801px) and (orientation: portrait) {
+    #app:is([data-status='loading'], [data-status='error']) #workspace-panel {
+      padding-top: 0;
+    }
+    /* The tabs' band and its rule, as the empty mount point paints them, so the tabs land on it. */
+    #app:is([data-status='loading'], [data-status='error']) #workspace-panel:has(> #tree) {
+      padding-top: calc(var(--tab-height) + 1px);
+      background:
+        linear-gradient(var(--border-subtle), var(--border-subtle)) left 0 top var(--tab-height) /
+          100% 1px no-repeat,
+        linear-gradient(var(--surface-navigation), var(--surface-navigation)) left top / 100%
+          var(--tab-height) no-repeat,
+        var(--surface-base);
+    }
+  }
+
+  /* The linked MRI in a column beside the live stage, so the anatomy it selects stays in view; the
+     stage re-frames for what is left. */
+  @media (min-width: 801px) and (min-height: 481px),
+    (min-width: 801px) and (orientation: portrait) {
+    /* The dock's own width sizes its column, so a width the reader drags it to needs no layout of its own. */
+    #app:has(> .mpr-dock) {
+      grid-template-columns: var(--rail-width) minmax(0, 1fr) auto;
+    }
+    #app > .mpr-dock {
+      grid-column: 3;
+      grid-row: 2;
+      border-left: 1px solid var(--border-subtle);
+      /* Below 1280 px a narrow column of stacked slices; a rail widened by reader text leaves the stage
+         at least the dock's width. */
+      width: clamp(240px, (100vw - var(--rail-width)) * 0.45, 400px);
+    }
+    /* Dragged wider or narrower; a window made smaller later still leaves the stage 360 px (MprDialog). */
+    #app > .mpr-dock.sized {
+      width: var(--mpr-dock-width);
+      max-width: max(240px, 100vw - var(--rail-width) - 360px);
+    }
+  }
+  @media (min-width: 1280px) and (min-height: 481px) {
+    /* A 2 × 2 of slices as tall as the stage allows, at most half the stage's width. */
+    #app > .mpr-dock:not(.sized) {
+      width: clamp(
+        min(400px, (100vw - var(--rail-width)) / 2),
+        min(
+          100dvh - var(--header-height) - var(--footer-height) - 236px,
+          (100vw - var(--rail-width)) / 2
+        ),
+        600px
+      );
+    }
+  }
+
+  @media (min-width: 801px) and (max-width: 1000px) {
+    :root {
+      --rail-width: clamp(320px, 20rem, 40vw);
+      --panel-inset: var(--space-5);
+    }
+  }
+
+  /* Phone, and a landscape phone: the twin of PHONE_QUERY. */
+  @media (max-width: 800px), (max-height: 480px) and (orientation: landscape) {
+    /* After the tablet rule above, as phone.css followed layout.css: a landscape phone is 801-1000 px wide too. */
+    :root {
+      --panel-inset: var(--space-4);
+    }
+    /* The sheet arrives with the app; before it, the masthead over the stage. */
+    :root:not([data-embed]) #app:empty {
+      background:
+        var(--shell-rule) left 0 top calc(var(--header-height) + env(safe-area-inset-top) - 1px) /
+          100% 1px no-repeat,
+        var(--shell-ground) left top / 100% calc(var(--header-height) + env(safe-area-inset-top))
+          no-repeat,
+        var(--scene-background);
+    }
+    #app {
+      padding: 0;
+      gap: 0;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100dvh;
+      min-height: 0;
+      /*
+       * The shell is a fixed frame: nothing scrolls but the panel inside the
+       * sheet, so the canvas never fights a document scroll and the URL bar
+       * never collapses mid-gesture.
+       */
+      overflow: hidden;
+    }
+    #workspace-panel {
+      display: contents;
+    }
+    /* Before the engine the panel holds only the list's skeleton, which here would be a row of the frame. */
+    #workspace-panel > #tree {
+      display: none;
+    }
+    /* The colophon's disclaimer moves into the sheet, where it stays visible. */
+    #colophon {
+      display: none;
+    }
+    /* The sheet overlays the stage, so the canvas keeps the whole cell. */
+    #viewport {
+      grid-column: 1;
+      grid-row: 2;
+      margin: 0;
+      border-radius: 0;
+    }
+  }
+}

@@ -1,0 +1,1911 @@
+{
+  "anatomies": {
+    "default": "cdmd",
+    "anatomies": [
+      {
+        "id": "cdmd",
+        "display_name": "MGH CDMD “sub_013”",
+        "label": "MGH CDMD single-subject reconstruction",
+        "individual": true
+      },
+      {
+        "id": "mni152",
+        "display_name": "MNI template (ICBM 152 2009c)",
+        "label": "ICBM 152 2009c averaged template at mean adult size",
+        "individual": false
+      }
+    ]
+  },
+  "manifestCitations": [
+    "https://doi.org/10.1016/j.neuroimage.2017.10.041",
+    "https://doi.org/10.1016/j.neuroimage.2015.06.040",
+    "https://doi.org/10.1016/j.media.2025.103473",
+    "https://doi.org/10.1016/j.neuroimage.2016.10.009",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.1097/NEN.0b013e3182588293",
+    "https://doi.org/10.1126/scitranslmed.adj4303",
+    "https://doi.org/10.1002/hbm.70357",
+    "https://doi.org/10.6084/m9.figshare.c.5315474.v1",
+    "https://doi.org/10.1016/j.neuroimage.2010.06.010",
+    "https://doi.org/10.1038/nature18933",
+    "https://doi.org/10.1126/science.abb4588",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2006.01.021",
+    "https://doi.org/10.1152/jn.00338.2011",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2018.10.006",
+    "https://doi.org/10.1038/nature18933",
+    "https://doi.org/10.1093/cercor/bhac070",
+    "https://doi.org/10.1002/hbm.26089",
+    "https://doi.org/10.1038/nmeth.1635",
+    "https://doi.org/10.1002/hbm.24213",
+    "https://doi.org/10.1073/pnas.2216399120",
+    "https://doi.org/10.1038/nmeth.1635",
+    "https://doi.org/10.1016/j.cortex.2014.07.007",
+    "https://doi.org/10.1016/B978-0-444-63639-3.00024-4",
+    "https://doi.org/10.1038/s41593-025-02009-x",
+    "https://doi.org/10.5281/zenodo.16939708",
+    "https://doi.org/10.25493/3PMM-FPW",
+    "https://pubmed.ncbi.nlm.nih.gov/34746628/",
+    "https://doi.org/10.25493/3PMM-FPW",
+    "https://pubmed.ncbi.nlm.nih.gov/34746628/",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://github.com/MICA-MNI/ENIGMA/tree/b08974b55243060cbc1fad12c87048037446e8f7/enigmatoolbox/datasets/summary_statistics",
+    "https://pubmed.ncbi.nlm.nih.gov/34194050/",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "Fonov VS, Evans AC, McKinstry RC, Almli CR, Collins DL (2009) Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage 47:S102",
+    "https://doi.org/10.1016/S1053-8119(09)70884-5",
+    "Ashburner J, Friston KJ (2005) Unified segmentation. NeuroImage 26:839–851",
+    "https://doi.org/10.1016/j.neuroimage.2005.02.018",
+    "https://doi.org/10.1167/18.13.23",
+    "https://doi.org/10.1371/journal.pcbi.1003538",
+    "https://doi.org/10.1093/cercor/bhu277",
+    "https://doi.org/10.1371/journal.pbio.3000678",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.1126/science.1235381",
+    "https://doi.org/10.1016/j.media.2022.102371",
+    "https://doi.org/10.25493/the9-vqu",
+    "https://doi.org/10.25493/yfg8-3r7",
+    "https://doi.org/10.25493/pv5q-sfr",
+    "https://doi.org/10.25493/35k1-btx",
+    "https://doi.org/10.25493/e1fy-2c4",
+    "https://doi.org/10.25493/da0m-gm",
+    "https://doi.org/10.25493/yvwp-9aq",
+    "https://doi.org/10.25493/evpc-mvh",
+    "https://doi.org/10.25493/tmfg-6fq",
+    "https://doi.org/10.25493/f781-v5j",
+    "https://doi.org/10.25493/zxqx-jkp",
+    "https://doi.org/10.25493/j4hz-14x",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.041",
+    "https://doi.org/10.1002/hbm.24213",
+    "https://doi.org/10.1016/j.neuroimage.2010.06.010",
+    "https://doi.org/10.1038/nature18933",
+    "https://doi.org/10.1126/science.abb4588",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2006.01.021",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.6084/m9.figshare.3498446.v2",
+    "https://doi.org/10.6084/m9.figshare.3498446.v2",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2018.10.006",
+    "https://doi.org/10.1016/j.neuroimage.2018.10.006",
+    "https://doi.org/10.1016/j.neuroimage.2022.119703",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1016/j.neuroimage.2017.10.041",
+    "https://doi.org/10.1016/j.neuroimage.2015.06.040",
+    "https://doi.org/10.1016/j.media.2025.103473",
+    "https://doi.org/10.1016/j.neuroimage.2016.10.009",
+    "https://doi.org/10.1016/j.neuroimage.2017.10.041",
+    "https://doi.org/10.1016/j.neuroimage.2015.06.040",
+    "https://doi.org/10.1016/j.media.2025.103473",
+    "https://doi.org/10.1016/j.neuroimage.2016.10.009",
+    "https://doi.org/10.1016/j.neuroimage.2017.10.041",
+    "https://doi.org/10.1016/j.neuroimage.2015.06.040",
+    "https://doi.org/10.1016/j.media.2025.103473",
+    "https://doi.org/10.1016/j.neuroimage.2016.10.009",
+    "https://doi.org/10.1016/j.cortex.2014.07.007, https://doi.org/10.1016/B978-0-444-63639-3.00024-4",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1016/S1053-8119(09)70884-5; https://doi.org/10.1016/j.neuroimage.2005.02.018",
+    "https://doi.org/10.1016/S1053-8119(09)70884-5; https://doi.org/10.1016/j.neuroimage.2005.02.018",
+    "https://doi.org/10.1016/S1053-8119(09)70884-5; https://doi.org/10.1016/j.neuroimage.2005.02.018",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1038/s41593-025-02009-x, https://doi.org/10.5281/zenodo.16939708",
+    "https://doi.org/10.1038/s41597-024-03819-7",
+    "https://doi.org/10.1038/s41597-024-03819-7",
+    "https://doi.org/10.1038/s41597-024-03819-7",
+    "https://doi.org/10.25493/JYVR-WJ7, https://doi.org/10.1016/j.neuroimage.2018.07.039",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://pubmed.ncbi.nlm.nih.gov/34194050/",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.25493/the9-vqu",
+    "https://doi.org/10.25493/yfg8-3r7",
+    "https://doi.org/10.25493/pv5q-sfr",
+    "https://doi.org/10.25493/35k1-btx",
+    "https://doi.org/10.25493/e1fy-2c4",
+    "https://doi.org/10.25493/da0m-gm",
+    "https://doi.org/10.25493/yvwp-9aq",
+    "https://doi.org/10.25493/evpc-mvh",
+    "https://doi.org/10.25493/tmfg-6fq",
+    "https://doi.org/10.25493/f781-v5j",
+    "https://doi.org/10.25493/zxqx-jkp",
+    "https://doi.org/10.25493/j4hz-14x",
+    "https://doi.org/10.25493/the9-vqu, https://doi.org/10.25493/yfg8-3r7, https://doi.org/10.25493/pv5q-sfr, https://doi.org/10.25493/35k1-btx, https://doi.org/10.25493/e1fy-2c4, https://doi.org/10.25493/da0m-gm, https://doi.org/10.25493/yvwp-9aq, https://doi.org/10.25493/evpc-mvh, https://doi.org/10.25493/tmfg-6fq, https://doi.org/10.25493/f781-v5j, https://doi.org/10.25493/zxqx-jkp, https://doi.org/10.25493/j4hz-14x",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://doi.org/10.25493/JYVR-WJ7",
+    "https://doi.org/10.1016/j.neuroimage.2018.07.039",
+    "https://doi.org/10.1038/s41597-024-03819-7",
+    "https://doi.org/10.18112/openneuro.ds004884.v1.0.2",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.1097/NEN.0b013e3182588293",
+    "https://doi.org/10.1126/scitranslmed.adj4303",
+    "https://doi.org/10.1002/hbm.70357",
+    "https://www.bic.mni.mcgill.ca/ServicesAtlases/ICBM152NLin2009",
+    "https://doi.org/10.1016/j.neuroimage.2010.06.010",
+    "https://doi.org/10.1038/nature18933",
+    "https://doi.org/10.1126/science.abb4588",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2006.01.021",
+    "https://doi.org/10.1152/jn.00338.2011",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2018.10.006",
+    "https://doi.org/10.1038/nature18933",
+    "https://doi.org/10.1093/cercor/bhac070",
+    "https://doi.org/10.1002/hbm.26089",
+    "https://doi.org/10.1038/nmeth.1635",
+    "https://doi.org/10.1002/hbm.24213",
+    "https://doi.org/10.1073/pnas.2216399120",
+    "https://doi.org/10.1038/nmeth.1635",
+    "https://doi.org/10.1016/j.cortex.2014.07.007",
+    "https://doi.org/10.1016/B978-0-444-63639-3.00024-4",
+    "https://doi.org/10.1038/s41593-025-02009-x",
+    "https://doi.org/10.5281/zenodo.16939708",
+    "https://doi.org/10.25493/3PMM-FPW",
+    "https://pubmed.ncbi.nlm.nih.gov/34746628/",
+    "https://doi.org/10.25493/3PMM-FPW",
+    "https://pubmed.ncbi.nlm.nih.gov/34746628/",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://github.com/MICA-MNI/ENIGMA/tree/b08974b55243060cbc1fad12c87048037446e8f7/enigmatoolbox/datasets/summary_statistics",
+    "https://pubmed.ncbi.nlm.nih.gov/34194050/",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "Fonov VS, Evans AC, McKinstry RC, Almli CR, Collins DL (2009) Unbiased nonlinear average age-appropriate brain templates from birth to adulthood. NeuroImage 47:S102",
+    "https://doi.org/10.1016/S1053-8119(09)70884-5",
+    "Ashburner J, Friston KJ (2005) Unified segmentation. NeuroImage 26:839–851",
+    "https://doi.org/10.1016/j.neuroimage.2005.02.018",
+    "https://doi.org/10.1371/journal.pbio.3000678",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.1126/science.1235381",
+    "https://doi.org/10.1016/j.media.2022.102371",
+    "https://doi.org/10.25493/the9-vqu",
+    "https://doi.org/10.25493/yfg8-3r7",
+    "https://doi.org/10.25493/pv5q-sfr",
+    "https://doi.org/10.25493/35k1-btx",
+    "https://doi.org/10.25493/e1fy-2c4",
+    "https://doi.org/10.25493/da0m-gm",
+    "https://doi.org/10.25493/yvwp-9aq",
+    "https://doi.org/10.25493/evpc-mvh",
+    "https://doi.org/10.25493/tmfg-6fq",
+    "https://doi.org/10.25493/f781-v5j",
+    "https://doi.org/10.25493/zxqx-jkp",
+    "https://doi.org/10.25493/j4hz-14x",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.041",
+    "https://doi.org/10.1002/hbm.24213",
+    "https://doi.org/10.1016/j.neuroimage.2010.06.010",
+    "https://doi.org/10.1038/nature18933",
+    "https://doi.org/10.1126/science.abb4588",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2006.01.021",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.6084/m9.figshare.3498446.v2",
+    "https://doi.org/10.6084/m9.figshare.3498446.v2",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1016/j.neuroimage.2018.10.006",
+    "https://doi.org/10.1016/j.neuroimage.2018.10.006",
+    "https://doi.org/10.1016/j.cortex.2014.07.007, https://doi.org/10.1016/B978-0-444-63639-3.00024-4",
+    "https://doi.org/10.1038/s41593-025-02009-x, https://doi.org/10.5281/zenodo.16939708",
+    "https://doi.org/10.25493/JYVR-WJ7, https://doi.org/10.1016/j.neuroimage.2018.07.039",
+    "https://pubmed.ncbi.nlm.nih.gov/34194050/",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.7554/eLife.70119",
+    "https://doi.org/10.25493/the9-vqu",
+    "https://doi.org/10.25493/yfg8-3r7",
+    "https://doi.org/10.25493/pv5q-sfr",
+    "https://doi.org/10.25493/35k1-btx",
+    "https://doi.org/10.25493/e1fy-2c4",
+    "https://doi.org/10.25493/da0m-gm",
+    "https://doi.org/10.25493/yvwp-9aq",
+    "https://doi.org/10.25493/evpc-mvh",
+    "https://doi.org/10.25493/tmfg-6fq",
+    "https://doi.org/10.25493/f781-v5j",
+    "https://doi.org/10.25493/zxqx-jkp",
+    "https://doi.org/10.25493/j4hz-14x",
+    "https://doi.org/10.25493/the9-vqu, https://doi.org/10.25493/yfg8-3r7, https://doi.org/10.25493/pv5q-sfr, https://doi.org/10.25493/35k1-btx, https://doi.org/10.25493/e1fy-2c4, https://doi.org/10.25493/da0m-gm, https://doi.org/10.25493/yvwp-9aq, https://doi.org/10.25493/evpc-mvh, https://doi.org/10.25493/tmfg-6fq, https://doi.org/10.25493/f781-v5j, https://doi.org/10.25493/zxqx-jkp, https://doi.org/10.25493/j4hz-14x",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/mri_surf2surf",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1038/s41586-025-09708-2; https://doi.org/10.1162/imag.a.1244",
+    "https://doi.org/10.1016/j.neuroimage.2022.119703",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1152/jn.00270.2012",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1038/s41467-024-52371-w",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://doi.org/10.1093/cercor/bhx179",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1038/s41597-022-01923-0",
+    "https://doi.org/10.1016/S1053-8119(09)70884-5; https://doi.org/10.1016/j.neuroimage.2005.02.018",
+    "https://doi.org/10.1016/S1053-8119(09)70884-5; https://doi.org/10.1016/j.neuroimage.2005.02.018",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.5061/dryad.zw3r228d2",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://doi.org/10.1016/j.neuroimage.2013.05.033",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://surfer.nmr.mgh.harvard.edu/fswiki/recon-all",
+    "https://doi.org/10.25493/JYVR-WJ7",
+    "https://doi.org/10.1016/j.neuroimage.2018.07.039"
+  ],
+  "files": {
+    "models/anatomies.json": {
+      "version": "5f7c307f3ad6c578",
+      "sha256": "5f7c307f3ad6c578567e0ca1297ded03c038918595a56b80475d4f71a13123c9",
+      "size": 400
+    },
+    "models/cdmd/arousal-nuclei.glb": {
+      "version": "d42ab805190fabd0",
+      "sha256": "d42ab805190fabd0895eea1561df6f36bf49aa8f91fb834f03ae6eda30153d60",
+      "size": 672844
+    },
+    "models/cdmd/aseg.volume": {
+      "version": "b254d029e4852ba9",
+      "sha256": "b254d029e4852ba92cf4a18c9d336bf544bafd4dd9aad8af8648930f9dd62939",
+      "size": 228257
+    },
+    "models/cdmd/atlas-comparison-destrieux-julich.json": {
+      "version": "f0636f081a8d798c",
+      "sha256": "f0636f081a8d798c2b7badbc87f59a1b0f0cdcbea9021e95f5240cb8406f14c3",
+      "size": 206261
+    },
+    "models/cdmd/atlas-comparison-destrieux-schaefer.json": {
+      "version": "590da83a87a89438",
+      "sha256": "590da83a87a894383176eac0eb0c8cfe1e1868d89f585aa9ba2110dd9359c4b4",
+      "size": 243443
+    },
+    "models/cdmd/atlas-comparison-hcp-mmp-julich.json": {
+      "version": "eb730ef245be6416",
+      "sha256": "eb730ef245be64162c2414f15fbdc84233835ecdfdb2187c8277df9948f481ff",
+      "size": 297915
+    },
+    "models/cdmd/atlas-comparison-hcp-mmp-schaefer.json": {
+      "version": "c967732c23108208",
+      "sha256": "c967732c231082082a80c7f105aa3fb6b2b5cbb965c885d75163c08dd08ef86e",
+      "size": 347233
+    },
+    "models/cdmd/atlas-comparison-julich-schaefer.json": {
+      "version": "fbb71d44a7217e23",
+      "sha256": "fbb71d44a7217e231ff63b8fa515cccbf03ceecf7f4db68006f106f3ce3ff9ff",
+      "size": 305095
+    },
+    "models/cdmd/atlas-comparison.json": {
+      "version": "5eaa6722700f1a03",
+      "sha256": "5eaa6722700f1a038a7c18b8e02c1d773cd03a02356fac4a99144380a3d3b06e",
+      "size": 236385
+    },
+    "models/cdmd/atlas-overlaps-destrieux-julich.glb": {
+      "version": "3ae93ce209ec1e84",
+      "sha256": "3ae93ce209ec1e84f74bbdb3343af726910007e13b104489fb0cfda7a71d1e41",
+      "size": 12210064
+    },
+    "models/cdmd/atlas-overlaps-destrieux-schaefer.glb": {
+      "version": "393d21f3cba122fc",
+      "sha256": "393d21f3cba122fc406847c65952d2c2176b2e2703ec521c7c41a6e43a0aba91",
+      "size": 12573564
+    },
+    "models/cdmd/atlas-overlaps-hcp-mmp-julich.glb": {
+      "version": "9e4df2c8b0a0ec0c",
+      "sha256": "9e4df2c8b0a0ec0cc7c805128fd3d6d8aaf6c9a910bb1cfd5f45ba7f8550b864",
+      "size": 14129560
+    },
+    "models/cdmd/atlas-overlaps-hcp-mmp-schaefer.glb": {
+      "version": "20f7d376080e7565",
+      "sha256": "20f7d376080e75659b37d3a43c925d6edae6c31955f684fd017b8d2d075e97ff",
+      "size": 14525824
+    },
+    "models/cdmd/atlas-overlaps-julich-schaefer.glb": {
+      "version": "732f31116c570b9f",
+      "sha256": "732f31116c570b9f77af75167427e2416d8245b3e2c1c76766bfae77df189b71",
+      "size": 13943300
+    },
+    "models/cdmd/atlas-overlaps.glb": {
+      "version": "169fadf83680c282",
+      "sha256": "169fadf83680c282fd64fd778e462d9dc38be8dcb5e6f95dc55f5a5dabda7801",
+      "size": 12767060
+    },
+    "models/cdmd/body-map-desikan.field": {
+      "version": "613c48cc14141060",
+      "sha256": "613c48cc14141060c150e525a6a756075e953ef793dfa4f5d405d0c1ab63c5d5",
+      "size": 296804
+    },
+    "models/cdmd/body-map-destrieux.field": {
+      "version": "b9c27ced54a667db",
+      "sha256": "b9c27ced54a667db4a0dc297703ed46b9e0ae1b259bc6d20af389d43f1aeaf99",
+      "size": 358511
+    },
+    "models/cdmd/body-map-hcp-mmp.field": {
+      "version": "cb3f39106f4b79f1",
+      "sha256": "cb3f39106f4b79f12e2db61b0240c8410a0e0464e4c50fef781d1314fa4315ae",
+      "size": 447870
+    },
+    "models/cdmd/body-map-julich.field": {
+      "version": "03b6babfb3e65306",
+      "sha256": "03b6babfb3e653066373625f3a7915cc443f1637d95efd0735fa065f4be79c96",
+      "size": 422464
+    },
+    "models/cdmd/body-map-schaefer.field": {
+      "version": "773b84e2d73185f7",
+      "sha256": "773b84e2d73185f7182d099dbb30efe2ac84f0f642e1c6ca9b2e3a1575776c70",
+      "size": 434569
+    },
+    "models/cdmd/borders-desikan-destrieux.field": {
+      "version": "17ea6c63c91f6533",
+      "sha256": "17ea6c63c91f653324bc2cfe4537710bef5fa2dee7bc68a51348edcb19725a35",
+      "size": 593608
+    },
+    "models/cdmd/borders-desikan-hcp-mmp.field": {
+      "version": "3e5bf03d575774b1",
+      "sha256": "3e5bf03d575774b1e5a0bb9e3ea7f9e4f27a8504070ccc6db0a52ed47add0eb2",
+      "size": 593608
+    },
+    "models/cdmd/borders-desikan-julich.field": {
+      "version": "0b9941e66a9ffb5d",
+      "sha256": "0b9941e66a9ffb5dc9c168ac102240f776af0b25f4a87d1c630854a521256393",
+      "size": 593608
+    },
+    "models/cdmd/borders-desikan-schaefer.field": {
+      "version": "b46b7d07c806d62c",
+      "sha256": "b46b7d07c806d62c34972b23adb60c01671bd29a1083a7e87ed1c8e311f16ba2",
+      "size": 593608
+    },
+    "models/cdmd/borders-destrieux-desikan.field": {
+      "version": "7ef19dd755cfcf25",
+      "sha256": "7ef19dd755cfcf2522b74412704fd3f9517ed3195df5f948bef4ceebcce99910",
+      "size": 717022
+    },
+    "models/cdmd/borders-destrieux-hcp-mmp.field": {
+      "version": "ed1af791f9eae4f9",
+      "sha256": "ed1af791f9eae4f91aefc5487aec12ce57ab82d17d68eb6dca522d3837fab387",
+      "size": 717022
+    },
+    "models/cdmd/borders-destrieux-julich.field": {
+      "version": "b0b219027da99a6d",
+      "sha256": "b0b219027da99a6d5b49c64b0019c089b45178aa4ecac20f93ff253ab5a17b4d",
+      "size": 717022
+    },
+    "models/cdmd/borders-destrieux-schaefer.field": {
+      "version": "f790d5bb9b0ab86d",
+      "sha256": "f790d5bb9b0ab86d68c4fcac18af669d8eceb65358672c1561a80e12eac905b2",
+      "size": 717022
+    },
+    "models/cdmd/borders-hcp-mmp-desikan.field": {
+      "version": "5c636d20b36e9191",
+      "sha256": "5c636d20b36e9191ea2a25cd043a439b9a4bf9c7ac6457c90d4392c6dc12ce9a",
+      "size": 895740
+    },
+    "models/cdmd/borders-hcp-mmp-destrieux.field": {
+      "version": "0ad19c856822b4ee",
+      "sha256": "0ad19c856822b4ee826b820a566477bc49eb5d7f012d203f8d3ce38e7a64d002",
+      "size": 895740
+    },
+    "models/cdmd/borders-hcp-mmp-julich.field": {
+      "version": "1192d8a393552a89",
+      "sha256": "1192d8a393552a896a6e5d3a4cec7bb4d3aec5fa7cf0f7c959e524643bf58865",
+      "size": 895740
+    },
+    "models/cdmd/borders-hcp-mmp-schaefer.field": {
+      "version": "a4bd00b781a0707d",
+      "sha256": "a4bd00b781a0707dd17ba5d8b520993f1dea16650f4a4966df94b3136def86b9",
+      "size": 895740
+    },
+    "models/cdmd/borders-julich-desikan.field": {
+      "version": "e00554506f1fb811",
+      "sha256": "e00554506f1fb8113cdfd343afa7c206e3e880bab58904105f50fab6228d6e41",
+      "size": 844928
+    },
+    "models/cdmd/borders-julich-destrieux.field": {
+      "version": "a9835890a6082108",
+      "sha256": "a9835890a6082108ad832ff4f6a1818f2f8452a07524b48822997a174b7f97f0",
+      "size": 844928
+    },
+    "models/cdmd/borders-julich-hcp-mmp.field": {
+      "version": "ad4c3cdaff0dd1a0",
+      "sha256": "ad4c3cdaff0dd1a0c4143b327a837b96fb054b34accc634bf5da3ba217430f0b",
+      "size": 844928
+    },
+    "models/cdmd/borders-julich-schaefer.field": {
+      "version": "491026bf7179f8cd",
+      "sha256": "491026bf7179f8cd3287cfd46d7bf64b524d971eaa190f3f8f985144e5f397ed",
+      "size": 844928
+    },
+    "models/cdmd/borders-schaefer-desikan.field": {
+      "version": "ee03452413d6d55c",
+      "sha256": "ee03452413d6d55c27e3bb8cb3a31e1bfd895b32a0e0b1fb39ec7e1405f21436",
+      "size": 869138
+    },
+    "models/cdmd/borders-schaefer-destrieux.field": {
+      "version": "2c48f4a778b9a334",
+      "sha256": "2c48f4a778b9a334db117f5291f4733729b0803f60f3865ce064b1874df6362e",
+      "size": 869138
+    },
+    "models/cdmd/borders-schaefer-hcp-mmp.field": {
+      "version": "822cc7568ba6732a",
+      "sha256": "822cc7568ba6732ab7dce1e0be2c0b3a28398d0c8050bf4f424e9060ee55ea81",
+      "size": 869138
+    },
+    "models/cdmd/borders-schaefer-julich.field": {
+      "version": "e1385b4aa16abf4b",
+      "sha256": "e1385b4aa16abf4b5d58a68b88f2398df3f5c445dbc9474c800134b6b1b7955d",
+      "size": 869138
+    },
+    "models/cdmd/boundary-certainty.json": {
+      "version": "9af1a3992ad61c08",
+      "sha256": "9af1a3992ad61c08932ebdc81331703c5f76bb186a5a04d78f0bbc9bd4d6aa19",
+      "size": 160288
+    },
+    "models/cdmd/cab-np.json": {
+      "version": "4242a0d7ef6ea918",
+      "sha256": "4242a0d7ef6ea9185215c4a0671399e33c18adea0d3aeea86d78ccc41d79c183",
+      "size": 15116
+    },
+    "models/cdmd/coordinates-mni152nlin2009casym.field": {
+      "version": "7c5983402456df06",
+      "sha256": "7c5983402456df06e354c150d93091050fde704098ea4aca24d027351c7cb2cb",
+      "size": 3287993
+    },
+    "models/cdmd/coordinates-spm12.field": {
+      "version": "cda58366e957c153",
+      "sha256": "cda58366e957c1533ff68a80a6a38b6fc5b52cfb83067a5c4c7b0eb6413d3e0f",
+      "size": 3222766
+    },
+    "models/cdmd/cortex-desikan.glb": {
+      "version": "32d07022e1192f25",
+      "sha256": "32d07022e1192f25cf1c56c9949e71d511fcca58b7e639a5a5791a547621dca8",
+      "size": 12067344
+    },
+    "models/cdmd/cortex-destrieux.glb": {
+      "version": "70b449701ca33a29",
+      "sha256": "70b449701ca33a2966e454fae3188b6cc908379159280a79bf236b12a1712228",
+      "size": 14477296
+    },
+    "models/cdmd/cortex-hcp-mmp.glb": {
+      "version": "6871bf501c2d30b3",
+      "sha256": "6871bf501c2d30b36c46521f1926c17638646053ab991523fa05137b5ea09c3f",
+      "size": 18105976
+    },
+    "models/cdmd/cortex-julich.glb": {
+      "version": "7b690931ae9b85ec",
+      "sha256": "7b690931ae9b85ecac1f2f0078fa83138ff6c8a606e7f72dc2d749a4982819f6",
+      "size": 17247048
+    },
+    "models/cdmd/cortex-schaefer.glb": {
+      "version": "47f94e19271b519b",
+      "sha256": "47f94e19271b519b8f531df6b1d3df5ba468848b13b164c9214af7e1a9cc1624",
+      "size": 17611256
+    },
+    "models/cdmd/cortical-layers.json": {
+      "version": "6cb865d3364080fa",
+      "sha256": "6cb865d3364080faf4674c4d4274773f912e6702ae6057fea69e1c9f00d4ced9",
+      "size": 56709
+    },
+    "models/cdmd/cortical-thickness.json": {
+      "version": "2080d56f49b2c030",
+      "sha256": "2080d56f49b2c030c4a6b8203c7fe9e72e645739ee1b100f32438100689a52b2",
+      "size": 41270
+    },
+    "models/cdmd/disorder-effects.json": {
+      "version": "631cebacb21eb1e4",
+      "sha256": "631cebacb21eb1e48436dad5e72394674f268832a2f11e1d373b9aa76c0f8e4b",
+      "size": 15660
+    },
+    "models/cdmd/functional-connectivity.json": {
+      "version": "ce62c17aa0510204",
+      "sha256": "ce62c17aa0510204250517dd097ccecf4d5978f73dae1fe94ca59be303bcb3e2",
+      "size": 108669
+    },
+    "models/cdmd/functional-regions.json": {
+      "version": "5241ea9fd0b7937d",
+      "sha256": "5241ea9fd0b7937d74b5e6f3e5b32192639a958fb1f9390350d472deb9cf28fc",
+      "size": 40510
+    },
+    "models/cdmd/learning.glb": {
+      "version": "3d965965a609dab7",
+      "sha256": "3d965965a609dab7b65f02af9294a3a2a7339856d31422e86cb9b280d0f3141f",
+      "size": 12004028
+    },
+    "models/cdmd/manifest.json": {
+      "version": "800c83f378915601",
+      "sha256": "800c83f378915601f51739152f87757255fd4ca02a5aff6c96c3618c893b8e45",
+      "size": 2890685
+    },
+    "models/cdmd/mri.volume": {
+      "version": "49106841699c2e73",
+      "sha256": "49106841699c2e73ffd3108187eb1c5d1013e4535eba9833c5fc87468c3c8720",
+      "size": 5202345
+    },
+    "models/cdmd/network-connectivity.json": {
+      "version": "6982cb5d7b04c8a8",
+      "sha256": "6982cb5d7b04c8a86197957597ea4878105acb9e592f035fc3569bf61ae37221",
+      "size": 70616
+    },
+    "models/cdmd/neuropsych-domains.json": {
+      "version": "badb4950bae4a988",
+      "sha256": "badb4950bae4a9888cd2545d6945ba68f04e19a0b7ee5d8bb20a84c71e28013f",
+      "size": 1097445
+    },
+    "models/cdmd/neurosynth-terms.json": {
+      "version": "5a3ebb9800ee91d7",
+      "sha256": "5a3ebb9800ee91d7c727cca7e2eb960a0308ab027a5733c63641893694e75b15",
+      "size": 1970591
+    },
+    "models/cdmd/nextbrain-compared.volume": {
+      "version": "1d416e94b44bf517",
+      "sha256": "1d416e94b44bf517cab608f89d2528f8bc6267e969d5368361321fcc13f84593",
+      "size": 7462
+    },
+    "models/cdmd/nextbrain.glb": {
+      "version": "93e341adaafaa1da",
+      "sha256": "93e341adaafaa1daa528a6579f497a12b89cb563f4e357a29b07739ad12085b9",
+      "size": 22618828
+    },
+    "models/cdmd/receptor-fingerprints.json": {
+      "version": "ddd49ad0786e78e2",
+      "sha256": "ddd49ad0786e78e25982f44c7dbd9f3bbe44fed921123d7cc7c6f6f0367afb89",
+      "size": 74613
+    },
+    "models/cdmd/retinotopy.json": {
+      "version": "8666f31122fc2359",
+      "sha256": "8666f31122fc23592f3b1a01e380d01fc2570b6ff96e8ff37e61b714470830a8",
+      "size": 1066656
+    },
+    "models/cdmd/ribbon-desikan.labels": {
+      "version": "b8cb762fc410213f",
+      "sha256": "b8cb762fc410213fa80f6fc21e1c968971ab92b04dc68272bf126c44bb33768e",
+      "size": 433452
+    },
+    "models/cdmd/ribbon-destrieux.labels": {
+      "version": "be9c1fd9b0d8c3a2",
+      "sha256": "be9c1fd9b0d8c3a2b2ebb0f98498f8090029169c8170f8e38f4bf7953ebeddf3",
+      "size": 433452
+    },
+    "models/cdmd/ribbon-hcp-mmp.labels": {
+      "version": "b0eb4fc4d50f1219",
+      "sha256": "b0eb4fc4d50f1219e827676f9fd265b5757bfd321746ccacd0227a08f0b383fe",
+      "size": 433452
+    },
+    "models/cdmd/ribbon-julich.labels": {
+      "version": "869861387fa8922d",
+      "sha256": "869861387fa8922d559d63c3073c17f5dac9ff379548a4b3bcb92919039062a8",
+      "size": 433452
+    },
+    "models/cdmd/ribbon-schaefer.labels": {
+      "version": "8863adb08d3a7442",
+      "sha256": "8863adb08d3a7442e53b094bd4a576a737e3eadac3dac9be8b5fad5799d39075",
+      "size": 433452
+    },
+    "models/cdmd/segmentation-agreement.json": {
+      "version": "7fcf4250d101d03c",
+      "sha256": "7fcf4250d101d03c2159f2c2899f17c5ff758fb73fe1c0234de421541e8ee50c",
+      "size": 11925
+    },
+    "models/cdmd/spinal-cord.glb": {
+      "version": "821998f72c67ce1c",
+      "sha256": "821998f72c67ce1c23c6873ad280f3be770548beecef01f2452f96fb33b41751",
+      "size": 1502636
+    },
+    "models/cdmd/stimulation-ftract.json": {
+      "version": "10781e8e4301b14e",
+      "sha256": "10781e8e4301b14e5825de9b15783c4ff18b1762bd9878f0e0050bc29ade3e1e",
+      "size": 1142995
+    },
+    "models/cdmd/stimulation-responses.json": {
+      "version": "14cd2a7fc761d41c",
+      "sha256": "14cd2a7fc761d41c582e6f8deaf005fc9ec5d170b5e074f60738e2003989c40b",
+      "size": 225780
+    },
+    "models/cdmd/stroke-cases.json": {
+      "version": "e961afb5da451909",
+      "sha256": "e961afb5da4519092abe94b8596a1855da50e948f0b0000f2b7d0d1e9a1c2aaa",
+      "size": 1620566
+    },
+    "models/cdmd/stroke-cases.masks": {
+      "version": "bac63b113cac2a95",
+      "sha256": "bac63b113cac2a950329c2fea989d3a76939fd58bb23cb53281cb081cd73df65",
+      "size": 6381288
+    },
+    "models/cdmd/structures.glb": {
+      "version": "dd8bb475412e6afb",
+      "sha256": "dd8bb475412e6afb9e3df5352fc4d72f5c43b51c1ef91a7ad2fc966baed32078",
+      "size": 2746208
+    },
+    "models/cdmd/thickness-desikan.field": {
+      "version": "9c006957ff0d1174",
+      "sha256": "9c006957ff0d117431f3c1af8dbe8e86097ff507921f4287b9957f74c8738f2c",
+      "size": 296804
+    },
+    "models/cdmd/thickness-destrieux.field": {
+      "version": "d87c95f0000dc8d4",
+      "sha256": "d87c95f0000dc8d40aaa9f3ef1eddddbcc3b08492413560af70ad3ea7836727a",
+      "size": 358511
+    },
+    "models/cdmd/thickness-hcp-mmp.field": {
+      "version": "a5c1134b32a87107",
+      "sha256": "a5c1134b32a87107df1e08835c8963c20f8465c1e08139c94c742270a463029b",
+      "size": 447870
+    },
+    "models/cdmd/thickness-julich.field": {
+      "version": "4a02ee367f30d888",
+      "sha256": "4a02ee367f30d88851ee7a0e3151c2546a57ddab11eb336f756ff1bba5122fd6",
+      "size": 422464
+    },
+    "models/cdmd/thickness-schaefer.field": {
+      "version": "5ffa5de4b1dcb611",
+      "sha256": "5ffa5de4b1dcb611fab5e28d7353a60f7dc938b7def1b246403cf9ee00571ea5",
+      "size": 434569
+    },
+    "models/cdmd/tissue-envelopes.glb": {
+      "version": "2f30ecf89260f33c",
+      "sha256": "2f30ecf89260f33c36d717686a9d5c68603f782893831d76a5a0a29f23741707",
+      "size": 9464072
+    },
+    "models/cdmd/tissue-labels.json": {
+      "version": "738c752718db0349",
+      "sha256": "738c752718db034909e31be3ca547839bd5ab96d0c5266a4c609e347166ee655",
+      "size": 929846
+    },
+    "models/cdmd/tissues-arterial.volume": {
+      "version": "6c0f5f9bf03b39f2",
+      "sha256": "6c0f5f9bf03b39f20e5635bf4b85d91ebda7cf2d2300754c98b7e68cb327ee1e",
+      "size": 205561
+    },
+    "models/cdmd/tissues-choi-confidence.volume": {
+      "version": "ef518178be8ca101",
+      "sha256": "ef518178be8ca101fc2308eafd91d06757eba7486703c026fd9f8684d83631a2",
+      "size": 3695
+    },
+    "models/cdmd/tissues-choi.volume": {
+      "version": "3a7d973e6662fc1f",
+      "sha256": "3a7d973e6662fc1fe9d1b37d2092c835827314d07aa356626afc6b8672afda14",
+      "size": 283877
+    },
+    "models/cdmd/tissues-desikan.volume": {
+      "version": "54b2aed862c9df38",
+      "sha256": "54b2aed862c9df38166408e78b64d33c000eb24ef355cbb4eee2da8b398c4265",
+      "size": 268869
+    },
+    "models/cdmd/tissues-destrieux.volume": {
+      "version": "c8c9bbdfa55be683",
+      "sha256": "c8c9bbdfa55be683196143c86d57e8e688e36d1c8c41e3897e38b0052f137e4a",
+      "size": 281742
+    },
+    "models/cdmd/tissues-hcp-mmp.volume": {
+      "version": "5de16a1fed0c504d",
+      "sha256": "5de16a1fed0c504d3249a36e853069d3ebdc28dcf0d3fd2d0322878181de32db",
+      "size": 314623
+    },
+    "models/cdmd/tissues-julich.volume": {
+      "version": "ca26036b338704d7",
+      "sha256": "ca26036b338704d7d993562d3074e758f39f807a7874a97ef886fd5e3751a322",
+      "size": 300495
+    },
+    "models/cdmd/tissues-nettekoven.volume": {
+      "version": "d46b7ad66106a8ee",
+      "sha256": "d46b7ad66106a8ee3915665cc272e845990fa61bd90868c78563d9bd87f580fe",
+      "size": 303224
+    },
+    "models/cdmd/tissues-nextbrain.volume": {
+      "version": "7fa8b930e98c40c2",
+      "sha256": "7fa8b930e98c40c2d176e25b1b42adad4c254fd413ddc22916323f56a6af1bee",
+      "size": 383964
+    },
+    "models/cdmd/tissues-schaefer.volume": {
+      "version": "dd117a48c1d9ac06",
+      "sha256": "dd117a48c1d9ac0645dd4a68a739ab848737ef61ea274a39e9f3b0776c520efc",
+      "size": 309370
+    },
+    "models/cdmd/validation.json": {
+      "version": "b4574361e598a48a",
+      "sha256": "b4574361e598a48a4bd51d9a09674ad299445495f9d90c0f671c524cc0babe81",
+      "size": 179890
+    },
+    "models/cdmd/volumes.json": {
+      "version": "3632818a3f10f302",
+      "sha256": "3632818a3f10f302b9027ffe664fa1dd79c87eeb53c99240e4f0e2cd9b5319c1",
+      "size": 6634
+    },
+    "models/cdmd/white-matter.volume": {
+      "version": "7e42439dbb6904d7",
+      "sha256": "7e42439dbb6904d798f41be9ce7a75c1a5d2e38dee68a4728cada68d4bde9f39",
+      "size": 92047
+    },
+    "models/licenses/ARC-normalised-lesions-BSD-2-Clause.txt": {
+      "version": "2d452432fea1386f",
+      "sha256": "2d452432fea1386fd0b4f09a236ffd8c2d90918384a5668a8e6b32c13430d2cb",
+      "size": 1301
+    },
+    "models/licenses/CAB-NP-LabelKey.txt": {
+      "version": "2d12fea6d84be2d8",
+      "sha256": "2d12fea6d84be2d82f9d146e7fa9fa2fe54a91fade32e6febb74adf53b583adf",
+      "size": 53483
+    },
+    "models/licenses/CAB-NP.txt": {
+      "version": "7f36e1a470ec5f5a",
+      "sha256": "7f36e1a470ec5f5a56b9c0dae13e107dda88fb71d83340346654294a5c19318d",
+      "size": 3073
+    },
+    "models/licenses/ENIGMA-Toolbox-BSD-3-Clause.txt": {
+      "version": "aecec6f9b8e75153",
+      "sha256": "aecec6f9b8e75153c441e8332d349407df4082aaf367775df49553cb07f424fe",
+      "size": 1520
+    },
+    "models/licenses/FreeSurfer.html": {
+      "version": "0dcac705697d8759",
+      "sha256": "0dcac705697d875984adfd745258f4f631e296a4c1dd5ab390ea89d147c679a9",
+      "size": 22349
+    },
+    "models/licenses/HCP-Data-Use-Terms.txt": {
+      "version": "8d851165dde7a195",
+      "sha256": "8d851165dde7a195ff80fd9cb675d85da1a83e515a01da11f0d272ab1c8927f6",
+      "size": 3104
+    },
+    "models/licenses/Julich-Brain-CC-BY-NC-SA-4.0.pdf": {
+      "version": "8ece6cf82c6c5815",
+      "sha256": "8ece6cf82c6c58157b8166d4a4cfd248ef5dec6ff1758a8d3811ebf032c714bf",
+      "size": 143466
+    },
+    "models/licenses/PAM50.txt": {
+      "version": "df89c94bc6b576d8",
+      "sha256": "df89c94bc6b576d8b0fbd21ca99f18177d3a5ec21a66f45f289849efd6739288",
+      "size": 1336
+    },
+    "models/licenses/Schaefer-CBIG-MIT.txt": {
+      "version": "6de368dd006da35d",
+      "sha256": "6de368dd006da35d289c21689e794069d5e33914491f37360aa81b761e801559",
+      "size": 1245
+    },
+    "models/licenses/SPM12-GPL-2.0.txt": {
+      "version": "edaef632cbb643e4",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "size": 17984
+    },
+    "models/mni152/arousal-nuclei.glb": {
+      "version": "8609b6f5e19d37a0",
+      "sha256": "8609b6f5e19d37a0c622059b681f8926bb4f58341874c98a0c9f2ffc2c219261",
+      "size": 699620
+    },
+    "models/mni152/aseg.volume": {
+      "version": "f59e0f8922037122",
+      "sha256": "f59e0f892203712221a1c4a11d3af94034bfaf1f25764e8ae3fd6d2a4544100f",
+      "size": 259167
+    },
+    "models/mni152/atlas-comparison-destrieux-julich.json": {
+      "version": "7157bc7e40f4d7d7",
+      "sha256": "7157bc7e40f4d7d761b5259a575b1074431e59cbc152e06d5dadec0c33ece871",
+      "size": 206791
+    },
+    "models/mni152/atlas-comparison-destrieux-schaefer.json": {
+      "version": "cf1512005b73bf59",
+      "sha256": "cf1512005b73bf59bba21b769459a69b77a4820dfaefea2ea357f0b5e4561cd8",
+      "size": 247204
+    },
+    "models/mni152/atlas-comparison-hcp-mmp-julich.json": {
+      "version": "4249648407487e4f",
+      "sha256": "4249648407487e4f1c144301f82379845182aecdf323002ce4b50525d8f2688e",
+      "size": 297932
+    },
+    "models/mni152/atlas-comparison-hcp-mmp-schaefer.json": {
+      "version": "4714485f18b468d8",
+      "sha256": "4714485f18b468d81889a461bf1b468f222c30e79063a05f441b90a168c8955f",
+      "size": 346860
+    },
+    "models/mni152/atlas-comparison-julich-schaefer.json": {
+      "version": "7a12831a5c6c17bd",
+      "sha256": "7a12831a5c6c17bdd7a21da5ff51391b065b2ee830d41081ea4522bb691f673f",
+      "size": 307677
+    },
+    "models/mni152/atlas-comparison.json": {
+      "version": "aaee7b81c796fa88",
+      "sha256": "aaee7b81c796fa883c80976f3ffaf9aa1e7e340595c7648c98a691085c17cd4d",
+      "size": 242000
+    },
+    "models/mni152/atlas-overlaps-destrieux-julich.glb": {
+      "version": "08fa09ad508b3bac",
+      "sha256": "08fa09ad508b3bacc0a0f0dc2ed4daab31231c1e270d6bd056eba6c1195f8bb2",
+      "size": 13667328
+    },
+    "models/mni152/atlas-overlaps-destrieux-schaefer.glb": {
+      "version": "3ad51da0a5215bdb",
+      "sha256": "3ad51da0a5215bdb2585cb3f9a2789444e12243c2517275ab66054c96442c604",
+      "size": 14211656
+    },
+    "models/mni152/atlas-overlaps-hcp-mmp-julich.glb": {
+      "version": "33a9cc68a0685c32",
+      "sha256": "33a9cc68a0685c32be5adda50595eac6d645ae5d0b14410f87017fe8ae14992f",
+      "size": 15697748
+    },
+    "models/mni152/atlas-overlaps-hcp-mmp-schaefer.glb": {
+      "version": "881c2f85968135b6",
+      "sha256": "881c2f85968135b618c8158919a193a70be7bf1cbc272672587714c3f80a21b2",
+      "size": 16256644
+    },
+    "models/mni152/atlas-overlaps-julich-schaefer.glb": {
+      "version": "5d35b3056a988d76",
+      "sha256": "5d35b3056a988d761fc6181400b4bbf9a022a7345b6ec7aead50200b8f94ccab",
+      "size": 15578244
+    },
+    "models/mni152/atlas-overlaps.glb": {
+      "version": "c193c90d76bdaf33",
+      "sha256": "c193c90d76bdaf330b18fce99b4e8b828c541eeb596740e13d7d6a4a16a224c0",
+      "size": 14356172
+    },
+    "models/mni152/body-map-desikan.field": {
+      "version": "44389b2a2160bf97",
+      "sha256": "44389b2a2160bf97283286364a77af813b0a2fee6bf367b3abf7b41f22929924",
+      "size": 337167
+    },
+    "models/mni152/body-map-destrieux.field": {
+      "version": "03360719e9bfbed6",
+      "sha256": "03360719e9bfbed6971e237a0f1cf899f830040df1365984f9083231a6fda264",
+      "size": 411512
+    },
+    "models/mni152/body-map-hcp-mmp.field": {
+      "version": "be453030195afa73",
+      "sha256": "be453030195afa73f2c211c9a21e70069adbf52a160bd21f31ad46e58cf778a6",
+      "size": 507207
+    },
+    "models/mni152/body-map-julich.field": {
+      "version": "378636f850f36623",
+      "sha256": "378636f850f36623c6fc46e303bd9c080db75b791249be771a3d86d0455c356a",
+      "size": 475654
+    },
+    "models/mni152/body-map-schaefer.field": {
+      "version": "599aa3e4296ffc02",
+      "sha256": "599aa3e4296ffc02b0a5c1ddb2f401fa544013e5135358ac7cc365c7ea3438be",
+      "size": 496912
+    },
+    "models/mni152/borders-desikan-destrieux.field": {
+      "version": "ffaa4e7de5c785f1",
+      "sha256": "ffaa4e7de5c785f18b3371c40f875d20e0a2fa40af3a06ea39a87c8b3235bb48",
+      "size": 674334
+    },
+    "models/mni152/borders-desikan-hcp-mmp.field": {
+      "version": "33518653541b969e",
+      "sha256": "33518653541b969e836c2f49b3b79a019004815b8badf94d65cf59be54a9d903",
+      "size": 674334
+    },
+    "models/mni152/borders-desikan-julich.field": {
+      "version": "25069efd62b58a87",
+      "sha256": "25069efd62b58a8740d638b1841fb1ae13a82338b1235e5ccd54e3a15b94ed8c",
+      "size": 674334
+    },
+    "models/mni152/borders-desikan-schaefer.field": {
+      "version": "b3b29758ecd25530",
+      "sha256": "b3b29758ecd25530c2fe868841e21238bf9a835ca3b6fe79ec3e92cd41d51e69",
+      "size": 674334
+    },
+    "models/mni152/borders-destrieux-desikan.field": {
+      "version": "58c83bc243c2b5a8",
+      "sha256": "58c83bc243c2b5a86b6b7a31ea97f5107ecadc6a613f3ee9d05df2478492d049",
+      "size": 823024
+    },
+    "models/mni152/borders-destrieux-hcp-mmp.field": {
+      "version": "2e45c0de958b07b4",
+      "sha256": "2e45c0de958b07b4490fcf351f2a116fc9eb8c16f7c75527551266cbdfc41bce",
+      "size": 823024
+    },
+    "models/mni152/borders-destrieux-julich.field": {
+      "version": "ac7da3fa88295b6a",
+      "sha256": "ac7da3fa88295b6aa4db62d37987c7a39cad5b1604979b24ca1c62359c261474",
+      "size": 823024
+    },
+    "models/mni152/borders-destrieux-schaefer.field": {
+      "version": "07a84d1f518d38c8",
+      "sha256": "07a84d1f518d38c8bb023903253f2c6af9d3cd1e4286c7f15e9cee3d7cd3f780",
+      "size": 823024
+    },
+    "models/mni152/borders-hcp-mmp-desikan.field": {
+      "version": "3ccb6fab1cf18eb0",
+      "sha256": "3ccb6fab1cf18eb03a739cb94eb422ea2e2245d1515bb75aacf85d6264ab1784",
+      "size": 1014414
+    },
+    "models/mni152/borders-hcp-mmp-destrieux.field": {
+      "version": "d092be0d781fbe02",
+      "sha256": "d092be0d781fbe02f3c8c56c0df136014b8e36df2ab2b422f6575466bf4a662e",
+      "size": 1014414
+    },
+    "models/mni152/borders-hcp-mmp-julich.field": {
+      "version": "beac8ce654270086",
+      "sha256": "beac8ce654270086447b72b5e433145078c2f707dce051e8eb7a64afef2d1001",
+      "size": 1014414
+    },
+    "models/mni152/borders-hcp-mmp-schaefer.field": {
+      "version": "b126c3f39e5543dc",
+      "sha256": "b126c3f39e5543dc104042cd643b98d960e4989e63259ed19d94f21340ae9522",
+      "size": 1014414
+    },
+    "models/mni152/borders-julich-desikan.field": {
+      "version": "9724af2b8dfa57ee",
+      "sha256": "9724af2b8dfa57ee8ff2d1e249a5f7c6d2281612848c4dc3a6390ff73a956807",
+      "size": 951308
+    },
+    "models/mni152/borders-julich-destrieux.field": {
+      "version": "b21843e02308367e",
+      "sha256": "b21843e02308367e622327daa313b9d4a24a2af892d21de71c809fb613e4780d",
+      "size": 951308
+    },
+    "models/mni152/borders-julich-hcp-mmp.field": {
+      "version": "980be02ecce79e8f",
+      "sha256": "980be02ecce79e8f5c937ee791e5fcebf3f086330ee180c21bc0d131cd564f10",
+      "size": 951308
+    },
+    "models/mni152/borders-julich-schaefer.field": {
+      "version": "f86f129ad2c499e3",
+      "sha256": "f86f129ad2c499e367c20b77c1713dc837318968c6fa44c7bcf97098f07b9e9b",
+      "size": 951308
+    },
+    "models/mni152/borders-schaefer-desikan.field": {
+      "version": "bd63cae4b5b3b9a9",
+      "sha256": "bd63cae4b5b3b9a9d1c6a1a0d8e4b1ede693dadfc8db48969f23cfc56bf7dc4c",
+      "size": 993824
+    },
+    "models/mni152/borders-schaefer-destrieux.field": {
+      "version": "ff55c756042f2955",
+      "sha256": "ff55c756042f2955e991f39b135bd3efddccd6b990bd0a49fa1730be777733a7",
+      "size": 993824
+    },
+    "models/mni152/borders-schaefer-hcp-mmp.field": {
+      "version": "3d4256c06e1e064f",
+      "sha256": "3d4256c06e1e064f67b4c3cf72a5861179f88b072abda41527315cb2ffa3e822",
+      "size": 993824
+    },
+    "models/mni152/borders-schaefer-julich.field": {
+      "version": "a01ef8b0cf9596e1",
+      "sha256": "a01ef8b0cf9596e1e63ab974dc96fb1cd002715e33492ae40e2d1989d900b502",
+      "size": 993824
+    },
+    "models/mni152/boundary-certainty.json": {
+      "version": "8243160de813e233",
+      "sha256": "8243160de813e233a41117376da4707a5421c82ee2469ee36ed367895dfcb1df",
+      "size": 170892
+    },
+    "models/mni152/cab-np.json": {
+      "version": "4242a0d7ef6ea918",
+      "sha256": "4242a0d7ef6ea9185215c4a0671399e33c18adea0d3aeea86d78ccc41d79c183",
+      "size": 15116
+    },
+    "models/mni152/coordinates-spm12.field": {
+      "version": "8424877baecbd4cb",
+      "sha256": "8424877baecbd4cbe8e1ec8a1d1c27fcdaa570fe0d1cd88fe8bff520c38a9dcd",
+      "size": 2933240
+    },
+    "models/mni152/cortex-desikan.glb": {
+      "version": "9177ce41b06c06b2",
+      "sha256": "9177ce41b06c06b203c5c24199f3e8fd7d60b335715525b7268632e08c038431",
+      "size": 11010980
+    },
+    "models/mni152/cortex-destrieux.glb": {
+      "version": "bea7e5b6e933557a",
+      "sha256": "bea7e5b6e933557af4a092922238a64cc7af01f343a3d812c9cfb2c92bd6f1f3",
+      "size": 13222932
+    },
+    "models/mni152/cortex-hcp-mmp.glb": {
+      "version": "664d563b7ba4e81f",
+      "sha256": "664d563b7ba4e81f05b5fb706d5880af7455ed7599a9e17848009c20f778e892",
+      "size": 16447528
+    },
+    "models/mni152/cortex-julich.glb": {
+      "version": "c9633d5b0ae202f4",
+      "sha256": "c9633d5b0ae202f4b1e4ed969351340681938c2c13d77b073f2e5b65016553f1",
+      "size": 15510816
+    },
+    "models/mni152/cortex-schaefer.glb": {
+      "version": "53bff3e784904a73",
+      "sha256": "53bff3e784904a73cac90203599d8563dda87a92d85bf9ed759cf2daee06a6cd",
+      "size": 16296448
+    },
+    "models/mni152/cortical-layers.json": {
+      "version": "6cb865d3364080fa",
+      "sha256": "6cb865d3364080faf4674c4d4274773f912e6702ae6057fea69e1c9f00d4ced9",
+      "size": 56709
+    },
+    "models/mni152/disorder-effects.json": {
+      "version": "631cebacb21eb1e4",
+      "sha256": "631cebacb21eb1e48436dad5e72394674f268832a2f11e1d373b9aa76c0f8e4b",
+      "size": 15660
+    },
+    "models/mni152/functional-connectivity.json": {
+      "version": "ce62c17aa0510204",
+      "sha256": "ce62c17aa0510204250517dd097ccecf4d5978f73dae1fe94ca59be303bcb3e2",
+      "size": 108669
+    },
+    "models/mni152/functional-regions.json": {
+      "version": "5241ea9fd0b7937d",
+      "sha256": "5241ea9fd0b7937d74b5e6f3e5b32192639a958fb1f9390350d472deb9cf28fc",
+      "size": 40510
+    },
+    "models/mni152/learning.glb": {
+      "version": "0378ad2b047b9123",
+      "sha256": "0378ad2b047b91235b8b5bb4c7b2c7cc789e638c1ccf36b697f86a7adf2f440a",
+      "size": 12565788
+    },
+    "models/mni152/manifest.json": {
+      "version": "6715afeb3d6d1c20",
+      "sha256": "6715afeb3d6d1c20a80e69e07a56bfaed102d170e87cd453dad3ea489c9aed18",
+      "size": 2754120
+    },
+    "models/mni152/mri.volume": {
+      "version": "4b6e4ac9685be2d5",
+      "sha256": "4b6e4ac9685be2d5b84c98ef3936d9eddccdf5125d5a67d9d91f032dc0eb4a8c",
+      "size": 4165603
+    },
+    "models/mni152/network-connectivity.json": {
+      "version": "6982cb5d7b04c8a8",
+      "sha256": "6982cb5d7b04c8a86197957597ea4878105acb9e592f035fc3569bf61ae37221",
+      "size": 70616
+    },
+    "models/mni152/neuropsych-domains.json": {
+      "version": "badb4950bae4a988",
+      "sha256": "badb4950bae4a9888cd2545d6945ba68f04e19a0b7ee5d8bb20a84c71e28013f",
+      "size": 1097445
+    },
+    "models/mni152/neurosynth-terms.json": {
+      "version": "5a3ebb9800ee91d7",
+      "sha256": "5a3ebb9800ee91d7c727cca7e2eb960a0308ab027a5733c63641893694e75b15",
+      "size": 1970591
+    },
+    "models/mni152/nextbrain-compared.volume": {
+      "version": "f5004276257eb8f8",
+      "sha256": "f5004276257eb8f877a81d7e4d15195d2641ca2da740a8927fd9f33aa8ad1792",
+      "size": 8194
+    },
+    "models/mni152/nextbrain.glb": {
+      "version": "9ddb00e514f725d9",
+      "sha256": "9ddb00e514f725d9e3eecb79ab99d733005f925b5bba7aa1f682544ea495a449",
+      "size": 24032700
+    },
+    "models/mni152/receptor-fingerprints.json": {
+      "version": "ddd49ad0786e78e2",
+      "sha256": "ddd49ad0786e78e25982f44c7dbd9f3bbe44fed921123d7cc7c6f6f0367afb89",
+      "size": 74613
+    },
+    "models/mni152/ribbon-desikan.labels": {
+      "version": "fb1f7e1bef33a19d",
+      "sha256": "fb1f7e1bef33a19d730ef35740caf6cd5b7b546555b30e4833e2e1e8107c0a71",
+      "size": 508688
+    },
+    "models/mni152/ribbon-destrieux.labels": {
+      "version": "8953525be4a8c96a",
+      "sha256": "8953525be4a8c96a9a192fbfdf31d766c9f073c9ea646b27d29d68c2c1f9dc5b",
+      "size": 508688
+    },
+    "models/mni152/ribbon-hcp-mmp.labels": {
+      "version": "0a1a988afa129adb",
+      "sha256": "0a1a988afa129adb4ca95f202959105df5424917ab718d7827316d5bd98cb7f2",
+      "size": 508688
+    },
+    "models/mni152/ribbon-julich.labels": {
+      "version": "4b0b07c97c3fa5c5",
+      "sha256": "4b0b07c97c3fa5c5ce9f19b8ba70d8544b60ae64f29270cdcec363de98ab0962",
+      "size": 508688
+    },
+    "models/mni152/ribbon-schaefer.labels": {
+      "version": "46f279ba58f69b23",
+      "sha256": "46f279ba58f69b23af7f4d9bcdf80bc5b73911c5a6902d0d46e2cdfbc42aeca7",
+      "size": 508688
+    },
+    "models/mni152/segmentation-agreement.json": {
+      "version": "5830e4530534e112",
+      "sha256": "5830e4530534e11269f17e745ba67291ed4e43c86a46d54211dfbdf8673bd800",
+      "size": 11963
+    },
+    "models/mni152/stimulation-ftract.json": {
+      "version": "fbe2c5d32c20966f",
+      "sha256": "fbe2c5d32c20966fd0ae61c07e36eb6e974046ed5b21b423f863ef4a9a6d2f25",
+      "size": 1143078
+    },
+    "models/mni152/stimulation-responses.json": {
+      "version": "86c9f5fd6ef4d830",
+      "sha256": "86c9f5fd6ef4d8306fdcfb94e4e3e1252313776c9dd0ce4a5eb42f238c656ada",
+      "size": 225917
+    },
+    "models/mni152/structures.glb": {
+      "version": "662eea270e317e27",
+      "sha256": "662eea270e317e279f2c1856c68e0aea5a6f2877d7bf05385d3dea03e08c5a3b",
+      "size": 3062852
+    },
+    "models/mni152/tissue-envelopes.glb": {
+      "version": "fd1c1bd183661644",
+      "sha256": "fd1c1bd1836616441a21c55ea3ca1852a5b6578a71ea9b94fe0a9e192b6a8fd8",
+      "size": 11162100
+    },
+    "models/mni152/tissue-labels.json": {
+      "version": "15d73b4be9abe3db",
+      "sha256": "15d73b4be9abe3db6d0416761e2c206da285cd234ec808a244877e2b8397260f",
+      "size": 932185
+    },
+    "models/mni152/tissues-arterial.volume": {
+      "version": "b6ef3575c3725b90",
+      "sha256": "b6ef3575c3725b902aed0a3bef3f1c89001b25362ec9aadfebbaf3b53bbb29fb",
+      "size": 230050
+    },
+    "models/mni152/tissues-choi-confidence.volume": {
+      "version": "3ddad89f0b8fc1bc",
+      "sha256": "3ddad89f0b8fc1bc9c2a1e760b5deacd5a7ee4dbe7559e9d2ae65c5d3358a334",
+      "size": 4481
+    },
+    "models/mni152/tissues-choi.volume": {
+      "version": "502799686da4f98d",
+      "sha256": "502799686da4f98d6a1392a6fe0503334aaeb4e1af03767a9874b751b159cf4b",
+      "size": 318690
+    },
+    "models/mni152/tissues-desikan.volume": {
+      "version": "c6311e919ff8cafb",
+      "sha256": "c6311e919ff8cafb6e3c4acce9a999323d0bf37330dc596c54a0f9ad580aa7f6",
+      "size": 300626
+    },
+    "models/mni152/tissues-destrieux.volume": {
+      "version": "5026294d788ad78a",
+      "sha256": "5026294d788ad78ab9432ed20ad22a57c6b886b63d1939812ab96483d2946ad1",
+      "size": 315957
+    },
+    "models/mni152/tissues-hcp-mmp.volume": {
+      "version": "d41372a9fc55e069",
+      "sha256": "d41372a9fc55e069faec974fb36fac0628c3af3aca52e9a4d532f9a1e2d1873e",
+      "size": 352982
+    },
+    "models/mni152/tissues-julich.volume": {
+      "version": "df0da22bee2d46e5",
+      "sha256": "df0da22bee2d46e5f32453d5d1cf32bbc4196d7ebb39f2be33cfbad055e0efeb",
+      "size": 336396
+    },
+    "models/mni152/tissues-nettekoven.volume": {
+      "version": "16c2a5d3983e2028",
+      "sha256": "16c2a5d3983e2028d10853c053ba9d6136d70ea7bd77a7640317d36638ae4805",
+      "size": 339097
+    },
+    "models/mni152/tissues-nextbrain.volume": {
+      "version": "a79fd6a403f670d4",
+      "sha256": "a79fd6a403f670d40cb9d79733bca191e92ec8b5d06136808d3dee86dc2d62aa",
+      "size": 462163
+    },
+    "models/mni152/tissues-schaefer.volume": {
+      "version": "d5145f60f16206a3",
+      "sha256": "d5145f60f16206a3d7ee820fbfcf2a188a68977e0b69083f0c00fb0a1378ff6e",
+      "size": 347401
+    },
+    "models/mni152/validation.json": {
+      "version": "220d6c7da1c55033",
+      "sha256": "220d6c7da1c5503363308c2f93f79bab12505649b886a7d03207a7766bfb4ccf",
+      "size": 170031
+    },
+    "models/mni152/volumes.json": {
+      "version": "432100f7cccce320",
+      "sha256": "432100f7cccce320022d79ca11c6d44972fca8122178dac687b96e6ce035e5c8",
+      "size": 6633
+    },
+    "models/mni152/white-matter.volume": {
+      "version": "5b4bbdb94f5a8deb",
+      "sha256": "5b4bbdb94f5a8debf2b36d814f6cb28a2d857b715216135366994ff303702539",
+      "size": 108122
+    },
+    "diffusion/cdmd-sub-013/af.left.trk.gz": {
+      "version": "fe9d3b263a17ea4e",
+      "sha256": "fe9d3b263a17ea4e91f15173b067a741c325e85fd9934fd355d1346965b17c0e",
+      "size": 8844272,
+      "gunzipped": {
+        "sha256": "808aa13dde775262b95f615a26fbdd180e5bd5a000150a34877ae7c8997fc13d",
+        "size": 10154548
+      }
+    },
+    "diffusion/cdmd-sub-013/af.right.trk.gz": {
+      "version": "de5ec7dccfecb87b",
+      "sha256": "de5ec7dccfecb87beb042674efc9ce226266b5068174119a9b950c6a9b195fc1",
+      "size": 5408724,
+      "gunzipped": {
+        "sha256": "5307c86c9da532cfcc3b1da3d5693c068bd29256f355cfa79c695f358e776253",
+        "size": 6178508
+      }
+    },
+    "diffusion/cdmd-sub-013/atr.left.trk.gz": {
+      "version": "d758fe5594c5a1c8",
+      "sha256": "d758fe5594c5a1c88bff5cf34e500fe2837babda5e4cd036f5589ca2b3112c53",
+      "size": 2815050,
+      "gunzipped": {
+        "sha256": "f123b140d0b6bac077cc399dd924896b488ac5892795a7fbab197d7c82612d6c",
+        "size": 3243480
+      }
+    },
+    "diffusion/cdmd-sub-013/atr.right.trk.gz": {
+      "version": "78c96ecba49f9c27",
+      "sha256": "78c96ecba49f9c274c8910635b23d8aade92c1b12eea6be508586e6d44dc4f77",
+      "size": 2747298,
+      "gunzipped": {
+        "sha256": "03bc1a46d9b885158ea1e80ac16a160c36e238659af87a0edd867da1304a6ce5",
+        "size": 3152340
+      }
+    },
+    "diffusion/cdmd-sub-013/brain-outline.glb": {
+      "version": "8f416398ca5e51ae",
+      "sha256": "8f416398ca5e51aefe65b2bf6c6e7cb6cf58cee222b41a67b2773787e5a128be",
+      "size": 912616
+    },
+    "diffusion/cdmd-sub-013/brain-outline.json": {
+      "version": "9bb86004df275f4a",
+      "sha256": "9bb86004df275f4a2ed8e6525ec57848511d9fc18a675c2e4e7528bd2d1d3787",
+      "size": 1223
+    },
+    "diffusion/cdmd-sub-013/callosum_1.trk.gz": {
+      "version": "6b451bd124ea252c",
+      "sha256": "6b451bd124ea252cb35805884bb441f4318095241b300eccd8d07b2f85f92880",
+      "size": 2915086,
+      "gunzipped": {
+        "sha256": "eff5ae5aaf43f9f0a5bcb5384d134538ffca79d69f9c35a65d3bbbe270168158",
+        "size": 3406464
+      }
+    },
+    "diffusion/cdmd-sub-013/callosum_2.trk.gz": {
+      "version": "b107e5e57bf03221",
+      "sha256": "b107e5e57bf032219249ae274a79177c4c8bb5860f67c29bb2ac0247e4188237",
+      "size": 3405996,
+      "gunzipped": {
+        "sha256": "6f3899fa218089bc085a333f052ce71d9e45c058ba1ba2734ea6fc5fa73002bf",
+        "size": 3903744
+      }
+    },
+    "diffusion/cdmd-sub-013/callosum_3.trk.gz": {
+      "version": "a6f7defa15806eed",
+      "sha256": "a6f7defa15806eed074fe9c39dec4128b83f88816c4bfdc42fa7cfc3bef01883",
+      "size": 3227545,
+      "gunzipped": {
+        "sha256": "53fa6b335b35633448459530e9c4c76ae1c3707c97a1812285dc63d8954e0447",
+        "size": 3709596
+      }
+    },
+    "diffusion/cdmd-sub-013/callosum_4.trk.gz": {
+      "version": "883d79f22de690ce",
+      "sha256": "883d79f22de690ce1f978ac74153110a61a4b9985b01224247ba2bbab6491c23",
+      "size": 3879330,
+      "gunzipped": {
+        "sha256": "0b081c292c674de685342a19ee09352e17befbd85dab4c75932b0bae210faee1",
+        "size": 4452636
+      }
+    },
+    "diffusion/cdmd-sub-013/callosum_5.trk.gz": {
+      "version": "8f967e92739c7314",
+      "sha256": "8f967e92739c731419993327152eff34b6457894107faafe6af559e00d13d61c",
+      "size": 3391370,
+      "gunzipped": {
+        "sha256": "e354252b7757b4f4bae38d0369e17dccb3a55eb88160ddd5472768d194f83746",
+        "size": 3893520
+      }
+    },
+    "diffusion/cdmd-sub-013/callosum_6.trk.gz": {
+      "version": "6dd31cace78be932",
+      "sha256": "6dd31cace78be932ad11024eaf2e662569175798169aa8ecdb51e6fe100bfcd9",
+      "size": 4353316,
+      "gunzipped": {
+        "sha256": "c768873d41d5c17b3a0f2112f6e81fdd5078a8317715d33465b0f9dcf11c81cc",
+        "size": 4978188
+      }
+    },
+    "diffusion/cdmd-sub-013/callosum_7.trk.gz": {
+      "version": "80ff559c51fe6795",
+      "sha256": "80ff559c51fe679540238e9c5f0248cdbde7f12a1d5be90f588a6cf75530461a",
+      "size": 4706676,
+      "gunzipped": {
+        "sha256": "b73a99f1f27285a35efd4ffd9efdca9126e2be78d292f0b62fc20c6d1a9d5e2b",
+        "size": 5427456
+      }
+    },
+    "diffusion/cdmd-sub-013/cc.trk.gz": {
+      "version": "3a8b7150f4b00db6",
+      "sha256": "3a8b7150f4b00db6d3306624cd3f7c80893dc42ab0ee22db3d7b8a6ab7ebab71",
+      "size": 65950545,
+      "gunzipped": {
+        "sha256": "f018b31aff4e4febd7ae21ad82e6278ae5852a35e21855cf55a4040739f1a749",
+        "size": 75995644
+      }
+    },
+    "diffusion/cdmd-sub-013/cg.left.trk.gz": {
+      "version": "f199f04834e82731",
+      "sha256": "f199f04834e82731c64e2332e3c0f9cec7be68e2633bcf8fcde34d339df8c2e2",
+      "size": 4175459,
+      "gunzipped": {
+        "sha256": "94c9f897599240f1808e98203dff86874b5da7e54a3ee18eebceedb9470bb6c2",
+        "size": 4822232
+      }
+    },
+    "diffusion/cdmd-sub-013/cg.right.trk.gz": {
+      "version": "d04a6ccdce7f4898",
+      "sha256": "d04a6ccdce7f489886073e7aaf8d1fa0ed0fa48ee26d4ca28d1939d9a37f0987",
+      "size": 3574269,
+      "gunzipped": {
+        "sha256": "f293ad11ab4519e4e5e015a58b0a78beebfb133f31e8239c60901e4798f8761f",
+        "size": 4127276
+      }
+    },
+    "diffusion/cdmd-sub-013/cst.left.trk.gz": {
+      "version": "c463f8833ca0dbec",
+      "sha256": "c463f8833ca0dbec1bba4b49ce85cfaf4d2fd3575ba885d07eb17d11bec18f9a",
+      "size": 2023194,
+      "gunzipped": {
+        "sha256": "a464ea220f2a1d280a93cde344f75fa24711fccb3e4de43e557a45ade96227be",
+        "size": 2346948
+      }
+    },
+    "diffusion/cdmd-sub-013/cst.right.trk.gz": {
+      "version": "2e0447c48e93e616",
+      "sha256": "2e0447c48e93e6168f5bd22fc6c7d0fea83bb95d2db4e813b3d998cd8f747730",
+      "size": 2670195,
+      "gunzipped": {
+        "sha256": "36273198ff603fc59f1e8a582d244104458c2ee0ee5a9e542c90d95c8da3a33a",
+        "size": 3083156
+      }
+    },
+    "diffusion/cdmd-sub-013/fa.nii.gz": {
+      "version": "88637ac7e59a290f",
+      "sha256": "88637ac7e59a290fe6d8640fe69b5a521618bfbc62b09762a67f0700d261a0c1",
+      "size": 5623311,
+      "gunzipped": {
+        "sha256": "2a22f2610cdc3a93dea97a64534fcd1ed5e82732812317148212c9d9b3bb6064",
+        "size": 34073952
+      }
+    },
+    "diffusion/cdmd-sub-013/icp.left.trk.gz": {
+      "version": "0fcae74e1f8ef3e3",
+      "sha256": "0fcae74e1f8ef3e3b32ef9f0b0ac3b3eda98d32828219ebd76a3c61a993b9769",
+      "size": 2084137,
+      "gunzipped": {
+        "sha256": "8f269d31a0c50bbf00a9c1a3d5430534179e583353c6bfed31b36ce11c2d5d2c",
+        "size": 2474916
+      }
+    },
+    "diffusion/cdmd-sub-013/icp.right.trk.gz": {
+      "version": "bf75bbec4d1d8299",
+      "sha256": "bf75bbec4d1d8299a22642e8abd6441b8f96e1dba0959b37d83c53b5ba59722c",
+      "size": 2116996,
+      "gunzipped": {
+        "sha256": "4b893d2e145776479f7169ab0a95f2ede5f429fe12a7b1cd7f06085ac0873664",
+        "size": 2532852
+      }
+    },
+    "diffusion/cdmd-sub-013/ifof.left.trk.gz": {
+      "version": "5127702ab49a193a",
+      "sha256": "5127702ab49a193a44f91364343438b82eef207fbb501bd35cbef414f63e59b6",
+      "size": 1338281,
+      "gunzipped": {
+        "sha256": "f3254aab480e6e40a4b512b8786f876db1bc58b7aaee659e28fefca6e0d3f35e",
+        "size": 1543140
+      }
+    },
+    "diffusion/cdmd-sub-013/ifof.right.trk.gz": {
+      "version": "a5d1c3c9e730638f",
+      "sha256": "a5d1c3c9e730638fd79f8a91359be4f56de3309b6cdedb9fda26b2374c4ab066",
+      "size": 676526,
+      "gunzipped": {
+        "sha256": "08cc81f5866a667528bfcb71a82967925034c4cdc099e565cfbaa276a9cb3bc1",
+        "size": 777224
+      }
+    },
+    "diffusion/cdmd-sub-013/ilf.left.trk.gz": {
+      "version": "6d82586fc90be3e3",
+      "sha256": "6d82586fc90be3e33b17366b4926284f740df26e0bde753d4e7db1f63d33cba1",
+      "size": 7391184,
+      "gunzipped": {
+        "sha256": "22098ca974c7e9db8a0b74b144abb564b9dc8f973ce8ec4f84f2fada3b420bc4",
+        "size": 8586956
+      }
+    },
+    "diffusion/cdmd-sub-013/ilf.right.trk.gz": {
+      "version": "2e789e040d0dd2d2",
+      "sha256": "2e789e040d0dd2d29f12a7a4cebb9746f03fa16745c4f2ed84dccb204bc7750d",
+      "size": 3396948,
+      "gunzipped": {
+        "sha256": "ae525b8f14e369521a3a1bc1023a78fc90ba12e2d106f2e2c93207cb99f214e2",
+        "size": 3933424
+      }
+    },
+    "diffusion/cdmd-sub-013/mcp.trk.gz": {
+      "version": "d05d4ecce9650f3a",
+      "sha256": "d05d4ecce9650f3ae5fe48613696046ad79254652cfbabed8ff61aaf1f4fa1df",
+      "size": 4354170,
+      "gunzipped": {
+        "sha256": "ccac5639ee64ce478b048425585c4a39c9a3869f56acba2a78296c8edfb03d25",
+        "size": 5157720
+      }
+    },
+    "diffusion/cdmd-sub-013/mdlf.left.trk.gz": {
+      "version": "2a2f60ade14ca1df",
+      "sha256": "2a2f60ade14ca1df063bdac27e8dc0c2f2889ddbbbfcc1a8b273874003336ded",
+      "size": 5898776,
+      "gunzipped": {
+        "sha256": "1ad42305a90f45f835e1b0f86dee9267b9cdb09b9f7d1a52a0e0b99faf9500d3",
+        "size": 6767060
+      }
+    },
+    "diffusion/cdmd-sub-013/mdlf.right.trk.gz": {
+      "version": "b0861e104cf7b59f",
+      "sha256": "b0861e104cf7b59f0d4849949f0b0276f0e4adcf06a479b90dab1ce58899e2f8",
+      "size": 4035447,
+      "gunzipped": {
+        "sha256": "18b22f4aeb4c29d01b2ffe0d49357c9e20f41aa9b57be861ecfb307a1086d4b2",
+        "size": 4617800
+      }
+    },
+    "diffusion/cdmd-sub-013/provenance.json": {
+      "version": "282964f608a74287",
+      "sha256": "282964f608a742870cc22dc575b30bb09523090a413acbd0bf7cd760f49340ed",
+      "size": 87321
+    },
+    "diffusion/cdmd-sub-013/slf.left.trk.gz": {
+      "version": "1e64cace4777011f",
+      "sha256": "1e64cace4777011f097021b867deec42fb4ec25729a717bc2e9971ca521c454a",
+      "size": 6664319,
+      "gunzipped": {
+        "sha256": "a046900b782466af962160a58e90fa4071c1a4c5d0d83bbc10339d763adac819",
+        "size": 7653980
+      }
+    },
+    "diffusion/cdmd-sub-013/slf.right.trk.gz": {
+      "version": "3d41c393065821c8",
+      "sha256": "3d41c393065821c8d9879f217fc4b4b13d2182650ef067419a297e455875976c",
+      "size": 6138697,
+      "gunzipped": {
+        "sha256": "1dade20fb9a0ace5adb2295439dd7028bbe4a53fec37df17036bbf50a18bd056",
+        "size": 7035908
+      }
+    },
+    "diffusion/cdmd-sub-013/slf1.left.trk.gz": {
+      "version": "c885026e4735e72e",
+      "sha256": "c885026e4735e72e8bb564ed94a3a927c96a2c4084b7ac861ff0768ae21e9418",
+      "size": 2749001,
+      "gunzipped": {
+        "sha256": "29b44d371475a0a7982ca97c972ef63977e0f9ff6e77d5e919a58a2a89c97d4c",
+        "size": 3155856
+      }
+    },
+    "diffusion/cdmd-sub-013/slf1.right.trk.gz": {
+      "version": "5f90af2af36a831c",
+      "sha256": "5f90af2af36a831ce956c0374d69d8cdde5d006a686f366134028a0d1261f844",
+      "size": 2875937,
+      "gunzipped": {
+        "sha256": "fb13c5906079917ae2e8c933574bd75f1c26f42eaf1fe7904ac82d415075b338",
+        "size": 3309864
+      }
+    },
+    "diffusion/cdmd-sub-013/slf2.left.trk.gz": {
+      "version": "961a20e1cb57bece",
+      "sha256": "961a20e1cb57bece0f8c26775091f0b554f65c0f0448803354a57e5fc555162e",
+      "size": 3741261,
+      "gunzipped": {
+        "sha256": "79a4d71e07eb310f0b5f6a2e05512f4bfd6671367fab60e90d96778922dd75e4",
+        "size": 4274784
+      }
+    },
+    "diffusion/cdmd-sub-013/slf2.right.trk.gz": {
+      "version": "2ddfef2f7da695e1",
+      "sha256": "2ddfef2f7da695e1b7917b7d8c61e12c25fb3b5e2df08234ba208034f753f717",
+      "size": 3400284,
+      "gunzipped": {
+        "sha256": "dfd24a42ae3ec68e4db44dec4f7831f955e48112e4cb93ad61b7991f9aedcc52",
+        "size": 3881424
+      }
+    },
+    "diffusion/cdmd-sub-013/slf3.left.trk.gz": {
+      "version": "3497499fcb836fe0",
+      "sha256": "3497499fcb836fe0cffcd066c978f1d01c28e1d18b7f98f964eedc0d424431b8",
+      "size": 2781385,
+      "gunzipped": {
+        "sha256": "6b83c8a9bb71c63485a957c6e206727a78b7f392f404daebd99764d22ff7a9e4",
+        "size": 3226500
+      }
+    },
+    "diffusion/cdmd-sub-013/slf3.right.trk.gz": {
+      "version": "9f269833131c8917",
+      "sha256": "9f269833131c89171a0bbe02417071c12a9b347887894343c7c520238a209aaf",
+      "size": 2993215,
+      "gunzipped": {
+        "sha256": "960c80b25ef196a44d995b1ee18bbac2eb07842492e243c9ca1c289fa09f0523",
+        "size": 3449808
+      }
+    },
+    "diffusion/cdmd-sub-013/sub_013_t1w.nii.gz": {
+      "version": "9ed2d90571aa2e44",
+      "sha256": "9ed2d90571aa2e44f7560734fed79f3c9f3acdda33135a11a56c2c47992ec99b",
+      "size": 13069785,
+      "gunzipped": {
+        "sha256": "173b3ea1fb9dc5ae90610aa7d209f1d7c09b1a874decf9f29a3cf1da666d11a4",
+        "size": 17037152
+      }
+    },
+    "diffusion/cdmd-sub-013/surface-space.json": {
+      "version": "548b85ed0fd8cd65",
+      "sha256": "548b85ed0fd8cd6558e0fe984cbd42096e66934550c1a9258ddf7f1c082effc8",
+      "size": 2212
+    },
+    "diffusion/cdmd-sub-013/tract-ends.json": {
+      "version": "f24e027dbdf78f83",
+      "sha256": "f24e027dbdf78f83e42c230c84f97b3c8981427ad8fe4a3ff6c8465af5b7214e",
+      "size": 23569
+    },
+    "diffusion/cdmd-sub-013/uf.left.trk.gz": {
+      "version": "54a2ac01346bf1a9",
+      "sha256": "54a2ac01346bf1a9787b407dd38dcdf5ce5f7120dcbec44bfd9d148f11658e59",
+      "size": 1317997,
+      "gunzipped": {
+        "sha256": "db1312706731fecbec0e3bb96b94ce251d54280423e7747550879977821b9818",
+        "size": 1539120
+      }
+    },
+    "diffusion/cdmd-sub-013/uf.right.trk.gz": {
+      "version": "b40cfe827aa5f395",
+      "sha256": "b40cfe827aa5f3955fd045042b35b56ff83475c32c9b8eb859603fc3f9c9bdc2",
+      "size": 1445989,
+      "gunzipped": {
+        "sha256": "3ba1b9609f3bbf3f58582cfd0b0d6e5241d4d230e3863c8eb7ea49a47cf93b4f",
+        "size": 1662632
+      }
+    },
+    "diffusion/mni152-hcp1065/af.left.trk.gz": {
+      "version": "50b2faebf20aca19",
+      "sha256": "50b2faebf20aca1932c2ba43d4ec8985bf9582ad8002a86da7c4048acd27f1f6",
+      "size": 20615934,
+      "gunzipped": {
+        "sha256": "be7792d0ff4cceb7667feb954a02fbf1d4997944a30305c4e9fedd615c82d158",
+        "size": 24832664
+      }
+    },
+    "diffusion/mni152-hcp1065/af.right.trk.gz": {
+      "version": "33db55cd4d08b38f",
+      "sha256": "33db55cd4d08b38f0c7baf27b21ce5bef3be2a18136219212741389bbef89036",
+      "size": 2023283,
+      "gunzipped": {
+        "sha256": "1e06c82e63195a793c8941830b6b6819c75c434a72289c50becd85811f46df2c",
+        "size": 2446008
+      }
+    },
+    "diffusion/mni152-hcp1065/atr.left.trk.gz": {
+      "version": "9859497f881831d0",
+      "sha256": "9859497f881831d0192189a3b7f40b82c6a62f8b7e9669477ebb5a7f49e4daac",
+      "size": 209865,
+      "gunzipped": {
+        "sha256": "fa71e4cad3ec1bc0fa9f0857b206b5ca16f425f329474b25d31745f5218f71cc",
+        "size": 244604
+      }
+    },
+    "diffusion/mni152-hcp1065/atr.right.trk.gz": {
+      "version": "82980f9881b09fab",
+      "sha256": "82980f9881b09fab6b01756bacae8c9a3e9a7e2cb3a172a56354b1422b2aa1bd",
+      "size": 144892,
+      "gunzipped": {
+        "sha256": "001bceedca07abb220c4f11e594696f50902cdd7b8d48f13a12733706f8ccc5a",
+        "size": 169440
+      }
+    },
+    "diffusion/mni152-hcp1065/brain-outline.glb": {
+      "version": "e7d74cfdfe609450",
+      "sha256": "e7d74cfdfe6094507811868fce4381b521841717b9ff3ad045bd23a0bf4819d6",
+      "size": 1002208
+    },
+    "diffusion/mni152-hcp1065/brain-outline.json": {
+      "version": "739a415e078779a9",
+      "sha256": "739a415e078779a9c675ea62a54ba1a82eacf250694d2d4aae35adccc793b3c6",
+      "size": 1213
+    },
+    "diffusion/mni152-hcp1065/cc.trk.gz": {
+      "version": "aab2a4fe7a36cb27",
+      "sha256": "aab2a4fe7a36cb275fc3c017d6f2ab4b5a04205ba5c51f8d7290ad75663a57ca",
+      "size": 19744833,
+      "gunzipped": {
+        "sha256": "f288f3343ea28e71ae71f3d56f442f6a76e16b36a1b66ae946d78ec4e22d1d5e",
+        "size": 23577392
+      }
+    },
+    "diffusion/mni152-hcp1065/cg.left.trk.gz": {
+      "version": "b8a8fe4a2f0ac625",
+      "sha256": "b8a8fe4a2f0ac6259eacd789c6dd951af0f8bf6f4b565a37dd8cfedbf03ef160",
+      "size": 5260238,
+      "gunzipped": {
+        "sha256": "cc0cc207abcc7babfd4fa2021292271f16f406cc7d6ce6c9af0e3bf17834a14a",
+        "size": 6713608
+      }
+    },
+    "diffusion/mni152-hcp1065/cg.right.trk.gz": {
+      "version": "23619a94fb9923ca",
+      "sha256": "23619a94fb9923ca61e186ed6f3613a80ab161bf49abec07a08d50e5fdb16147",
+      "size": 4304217,
+      "gunzipped": {
+        "sha256": "396244598b63cac4ccea0078b1acf5afee5d854b03d44fae9140ff1ab56eb282",
+        "size": 5475660
+      }
+    },
+    "diffusion/mni152-hcp1065/cst.left.trk.gz": {
+      "version": "e0f789aa23ad200b",
+      "sha256": "e0f789aa23ad200b835be4c4277ec5f31b976882d731cf2319b0dbd613aaee94",
+      "size": 3381949,
+      "gunzipped": {
+        "sha256": "b7a2b612359537333677649d13c80ea7660e064478d235061545b3415e885951",
+        "size": 4051324
+      }
+    },
+    "diffusion/mni152-hcp1065/cst.right.trk.gz": {
+      "version": "e86eea5f8b7ccc58",
+      "sha256": "e86eea5f8b7ccc58e5d21ec0e004692acfa9f811272b16bac93df81e93fb1b0d",
+      "size": 1439432,
+      "gunzipped": {
+        "sha256": "a024ab135ada016e8ca7ca1093c643a076ec1c16ec5ab0d114447cbca0465846",
+        "size": 1721248
+      }
+    },
+    "diffusion/mni152-hcp1065/ifof.left.trk.gz": {
+      "version": "5e01737a87d4eae4",
+      "sha256": "5e01737a87d4eae421867072f41275a4ca6b830982392c2538605c932f2b598f",
+      "size": 26054598,
+      "gunzipped": {
+        "sha256": "1447d7cfa0a1a6763c73cdebdc3f795bc9b008d94abd745ff73b3277a8c11d8d",
+        "size": 30882752
+      }
+    },
+    "diffusion/mni152-hcp1065/ifof.right.trk.gz": {
+      "version": "f413352245e713bc",
+      "sha256": "f413352245e713bceb1fa9f7853f3ad3b2d5ab985c2ca9e4fa4d7721b8554cc3",
+      "size": 8449311,
+      "gunzipped": {
+        "sha256": "f4b5782ddb288ef4ab7e26f93d8cc8c50b27a765a28e6404bf61ea372abd6970",
+        "size": 10043628
+      }
+    },
+    "diffusion/mni152-hcp1065/ilf.left.trk.gz": {
+      "version": "d4ec2514ad65719e",
+      "sha256": "d4ec2514ad65719eb32845151a6e1221a790f5aa9d45b300737a538ad0d1c5f2",
+      "size": 11152783,
+      "gunzipped": {
+        "sha256": "dc96ecf108e9ac0efed750214837fca3e5fc760093882bdc7bc4bc1c4f97eb7e",
+        "size": 13287828
+      }
+    },
+    "diffusion/mni152-hcp1065/ilf.right.trk.gz": {
+      "version": "297a9f05e9029710",
+      "sha256": "297a9f05e90297105c4d204c77dffb778be7b3b8ce10cf56f5699020bda7b3a5",
+      "size": 7633224,
+      "gunzipped": {
+        "sha256": "cd1f70d002064ee1601fa1f66691ae8095dc020bbfebfcab8c26913b53b01d4c",
+        "size": 9164012
+      }
+    },
+    "diffusion/mni152-hcp1065/mdlf.left.trk.gz": {
+      "version": "a341a5c9b25158c7",
+      "sha256": "a341a5c9b25158c73d97ca3d2f3bb046fe15c46b01abbeb46fc5cfe7d64965de",
+      "size": 862735,
+      "gunzipped": {
+        "sha256": "7a3e3c74c69bd5b0d7e2f865bf30729caacf23e235a060f22e218dbd5ce830e3",
+        "size": 1024068
+      }
+    },
+    "diffusion/mni152-hcp1065/mdlf.right.trk.gz": {
+      "version": "ba35429f7f70394e",
+      "sha256": "ba35429f7f70394e7d8d4f4076581ae59890f7638c0aa13cd51510972a2964ce",
+      "size": 1510127,
+      "gunzipped": {
+        "sha256": "689e4a9db6bdc044b14cefee80ecce1dcc2754478334dde19ddb9c6a53f0c21b",
+        "size": 1791608
+      }
+    },
+    "diffusion/mni152-hcp1065/provenance.json": {
+      "version": "862705ed210cd786",
+      "sha256": "862705ed210cd786cafc30415a3f0c125d3be267b057fd2e68c2787347d42266",
+      "size": 46506
+    },
+    "diffusion/mni152-hcp1065/slf1.left.trk.gz": {
+      "version": "c2250f861c2bb727",
+      "sha256": "c2250f861c2bb72775f4647f807ab4b85deec8cbace402fda464cba4cc0a23c3",
+      "size": 997587,
+      "gunzipped": {
+        "sha256": "4046f30bd3af5ae038591c19dbab724119f42aaaf3d9bbeb698b382354f9ce01",
+        "size": 1225020
+      }
+    },
+    "diffusion/mni152-hcp1065/slf1.right.trk.gz": {
+      "version": "07f8873485d0f5d2",
+      "sha256": "07f8873485d0f5d25a02428cfdf2abf0d5dd6b5013dc85819d98b745caacee45",
+      "size": 2205491,
+      "gunzipped": {
+        "sha256": "7e5e0b1d4e649603590914d0f986df66b7bec3f9581df76f9c2c19f6936139b6",
+        "size": 2695444
+      }
+    },
+    "diffusion/mni152-hcp1065/slf2.left.trk.gz": {
+      "version": "37d20c9e67431541",
+      "sha256": "37d20c9e67431541eb7b731589d272d7c2295a006a617b9b3e4ecfd3b8ab828e",
+      "size": 5045763,
+      "gunzipped": {
+        "sha256": "d7eb1b4e43e56b600f1f7e1724189e0007300c13ef974d7d94309fbe600cece0",
+        "size": 6093248
+      }
+    },
+    "diffusion/mni152-hcp1065/slf2.right.trk.gz": {
+      "version": "8917f133150cc38a",
+      "sha256": "8917f133150cc38a899f56fa3d9db29c2a5142224eddc415a74bc686c2d40fd0",
+      "size": 5919434,
+      "gunzipped": {
+        "sha256": "9288f07e8ae090a9a3748172678520f1b087dad3adfd449327ecad6fdaaf4fe3",
+        "size": 7247352
+      }
+    },
+    "diffusion/mni152-hcp1065/slf3.left.trk.gz": {
+      "version": "f5510a2575a807e5",
+      "sha256": "f5510a2575a807e5604cdc7d8b8a0c107cf5e4883f58743615ebccad86479294",
+      "size": 819314,
+      "gunzipped": {
+        "sha256": "e959adbad0ed35f887c3408448a924a80284a3b1f1d682eb4f20015f45441bed",
+        "size": 995884
+      }
+    },
+    "diffusion/mni152-hcp1065/slf3.right.trk.gz": {
+      "version": "0ee7874f00f2190b",
+      "sha256": "0ee7874f00f2190bedf7df2d773edb868b59b62a4149eb1c6c3601e8e2c48588",
+      "size": 5217391,
+      "gunzipped": {
+        "sha256": "89b02d9cfb6b5e2b859628d0e404f735aaf7a89699ce84935fd668faad942f37",
+        "size": 6268900
+      }
+    },
+    "diffusion/mni152-hcp1065/surface-space.json": {
+      "version": "88454cedd539c409",
+      "sha256": "88454cedd539c40903c1618424a82f20cf37fe83a7621107d39c9042c9e4858a",
+      "size": 2348
+    },
+    "diffusion/mni152-hcp1065/uf.left.trk.gz": {
+      "version": "13679c1a17c8800a",
+      "sha256": "13679c1a17c8800a99965e3a2665df86927ea30321eefb7d76dfe8b0e22d89a2",
+      "size": 2081408,
+      "gunzipped": {
+        "sha256": "6c05805dca0a225920b55050a276a837f9d6d84133c62b24dbb22f70e7778b0d",
+        "size": 2442876
+      }
+    },
+    "diffusion/mni152-hcp1065/uf.right.trk.gz": {
+      "version": "a1c2e05d045dd221",
+      "sha256": "a1c2e05d045dd221003e5811ce408e199303556d4b9847116dd5410b56a7f4fc",
+      "size": 3782442,
+      "gunzipped": {
+        "sha256": "0892a0a50d89ba3c1af8af4f109a1f46882182b94326a440090ca23edd4003b1",
+        "size": 4476900
+      }
+    }
+  }
+}

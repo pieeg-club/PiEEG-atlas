@@ -1,0 +1,87 @@
+/*
+ * Reduced motion, increased contrast and forced colours that apply to every surface. The layer is last,
+ * so no component rule can undo a rule these readers depend on. Component-specific rules live in the
+ * component's own <style>, in `@layer a11y`.
+ */
+@layer a11y {
+  /* Reduced motion: fades and colour changes stay; nothing travels, grows, turns or loops. */
+  @media (prefers-reduced-motion: reduce) {
+    /* A disclosure chevron points the new way at once. */
+    details > summary::before {
+      transition: none;
+    }
+  }
+
+  /* Fields read at 16px under a finger, which also keeps iOS from zooming the page on focus. */
+  @media (pointer: coarse) {
+    input:not([type='range'], [type='checkbox'], [type='radio']),
+    select,
+    textarea {
+      font-size: max(16px, 1rem);
+    }
+  }
+
+  /* Increased contrast */
+  @media (prefers-contrast: more) {
+    :root,
+    :root[data-theme='dark'] {
+      --text-tertiary: var(--text-secondary);
+      --border-control: var(--text-primary);
+      --border-subtle: var(--border-control);
+      --thumb-ring: var(--text-primary);
+      --overlay-ink-muted: var(--overlay-ink);
+      --overlay-halo: rgb(6 9 13 / 0.95);
+      --overlay-plate: #0c0d0f;
+      --overlay-plate-hover: #1e2024;
+      --overlay-border: var(--overlay-ink);
+      --overlay-ink-faint: var(--overlay-ink);
+      --overlay-control-border: var(--overlay-ink);
+    }
+  }
+
+  /* Forced colours */
+  @media (forced-colors: active) {
+    button,
+    input,
+    select {
+      border-color: CanvasText;
+    }
+    :focus-visible {
+      outline-color: Highlight;
+    }
+    /* A transparent track is forced to nothing; the slider's track and thumb keep system colours of their own. */
+    .slider {
+      forced-color-adjust: none;
+    }
+    .slider::-webkit-slider-runnable-track {
+      background: CanvasText;
+    }
+    .slider::-moz-range-track {
+      background: CanvasText;
+    }
+    .slider::-webkit-slider-thumb {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+    .slider::-moz-range-thumb {
+      background: Canvas;
+      border-color: CanvasText;
+    }
+    .slider:disabled::-webkit-slider-runnable-track {
+      background: GrayText;
+    }
+    .slider:disabled::-moz-range-track {
+      background: GrayText;
+    }
+    .slider:disabled::-webkit-slider-thumb {
+      border-color: GrayText;
+    }
+    .slider:disabled::-moz-range-thumb {
+      border-color: GrayText;
+    }
+    /* The thumb keeps a system outline when focused, as forced colours drop the page's ring. */
+    .slider:focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}

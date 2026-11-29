@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="An open 3D atlas of the human brain, where cortical and deep parcellations, tractography and the published findings for each region are read on the same anatomy."
+    />
+    <title>PiEEG Atlas · Interactive 3D Human Brain Atlas</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PiEEG Atlas" />
+    <meta property="og:title" content="PiEEG Atlas · Interactive 3D Human Brain Atlas" />
+    <meta
+      property="og:description"
+      content="Cortical and deep parcellations, tractography and the published findings for each region, read on the same anatomy. Based on Planum, built from real MRI data for neuroanatomy education."
+    />
+    <meta property="og:image" content="/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="One person's MRI-reconstructed brain on a dark field: a translucent cortex, each Destrieux region in its own colour, over diffusion tract bundles coloured by local direction, with the cerebellar lobules below."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PiEEG Atlas",
+        "description": "An open 3D educational atlas of the human brain, based on Planum by Joshua Duquette, where cortical and deep parcellations, tractography and published findings for each region are read on the same anatomy.",
+        "applicationCategory": "EducationalApplication",
+        "browserRequirements": "Requires WebGL 2",
+        "operatingSystem": "Any",
+        "inLanguage": ["en", "fr"],
+        "isAccessibleForFree": true,
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "isBasedOn": {
+          "@type": "SoftwareApplication",
+          "name": "Planum",
+          "author": { "@type": "Person", "name": "Joshua Duquette" },
+          "url": "https://github.com/JoshuaDuq/planumatlas",
+          "identifier": "https://doi.org/10.5281/zenodo.24428325"
+        }
+      }
+    </script>
+    <!--
+      The reader's theme and language, applied before the first paint so neither flashes the
+      other's value. Each rule is the app's own, restated here because the
+      app has not loaded: theme is `resolveTheme` (src/lib/state/theme.svelte.ts), language is
+      `startLanguage` with the link's `lang` and the browser's languages
+      (src/lib/state/language.svelte.ts), an embedded frame is the link's `embed=1` as decodeState
+      reads it (src/lib/core/state/url-state.ts), keys are PREF_KEYS
+      (src/lib/state/prefs.ts) and the two theme-color values are --surface-base in tokens.css.
+      src/app/head-script.test.ts holds them equal. Site data can be blocked, which makes reading
+      localStorage throw.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme = null;
+        var saved = null;
+        try {
+          theme = localStorage.getItem('planum.theme');
+          saved = localStorage.getItem('planum-lang');
+        } catch (blocked) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        // A repeated `lang` is rejected by decodeState, so it decides nothing here either.
+        var link = new URLSearchParams(location.hash.replace(/^#/, ''));
+        var values = link.getAll('lang');
+        var linked = values.length === 1 ? values[0] : null;
+        root.dataset.theme = theme;
+        // An embedded frame is the stage alone, so the frame painted before the app leaves its rails out.
+        var frames = link.getAll('embed');
+        if (frames.length === 1 && frames[0] === '1') root.dataset.embed = '';
+        // The reader's saved choice wins over a link's.
+        var lang = saved === 'en' || saved === 'fr' ? saved : linked;
+        for (var i = 0; lang !== 'en' && lang !== 'fr' && i < navigator.languages.length; i++) {
+          lang = navigator.languages[i].toLowerCase().split('-')[0];
+        }
+        root.lang = lang === 'fr' ? 'fr' : 'en';
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', theme === 'dark' ? '#1b1e21' : '#ffffff');
+      })();
+    </script>
+  </head>
+  <body>
+    <!--
+      Only ever painted when scripts are off. It is plain HTML, so it is English; the app's own
+      strings are bilingual because the app can read the reader's language.
+    -->
+    <noscript>
+      <div class="noscript-notice">
+        <h1>PiEEG Atlas</h1>
+        <p>
+          An open 3D educational atlas of the human brain (based on Planum by Joshua Duquette),
+          where cortical and deep parcellations, tractography and the published findings for each
+          region are read on the same anatomy.
+        </p>
+        <p>
+          It renders the anatomy in your browser with WebGL 2, so it needs JavaScript enabled.
+        </p>
+      </div>
+    </noscript>
+    <div id="app" data-status="loading"></div>
+    <!-- In the initial HTML, so it exists before the first message; announcer.svelte.ts takes it over. -->
+    <p id="announcer" role="status" aria-live="polite" class="visually-hidden"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

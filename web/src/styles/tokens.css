@@ -1,0 +1,185 @@
+/* Shared UI palette. Imaging colours stay independent of the panel theme. */
+@layer tokens {
+  :root {
+    color-scheme: light;
+    /* Each ink passes 4.5:1 on every panel ground, tonal hover included; the control edge passes 3:1 on every ground, tonal hover included. */
+    --text-primary: #232a30;
+    --text-secondary: #555f68;
+    --text-tertiary: #606a72;
+    --accent: #28615d;
+    --accent-hover: #1d4d49;
+    --accent-wash: #edf3f1;
+    /* The one filled button. Dark keeps a deep fill so it does not outshine the anatomy. */
+    --primary-fill: var(--accent);
+    --primary-fill-hover: var(--accent-hover);
+    --primary-ink: #ffffff;
+    --danger: #a61b1b;
+    /* The sign of a projection in a circuit diagram: scientific colours, apart from the UI's teal and its danger red. Each passes 4.5:1 on the panel grounds. */
+    --sign-excitatory: #b5391c;
+    --sign-inhibitory: #1f5fa6;
+
+    /* Near-neutral greys: teal and the anatomy carry the only colour. */
+    --surface-base: #ffffff;
+    --surface-navigation: #f7f8f9;
+    --surface-sunken: #f0f2f3;
+    --surface-canvas: #f3f4f5;
+    --surface-hover: #f1f4f4;
+    --surface-raised: #ffffff;
+    --surface-tonal: #eef1f2;
+    --surface-tonal-hover: #e4e9eb;
+    /* A held row, tab or eye: one step past either hover, and the darkest light ground on which tertiary ink keeps 4.5:1. */
+    --surface-pressed: var(--surface-tonal-hover);
+    --border-subtle: #e0e5e7;
+    --border-control: #77828c;
+    /* Selected segment ring: 3:1 against the tonal track. */
+    --thumb-ring: #78838d;
+
+    /* The stage stays dark in both themes; panel colours change above. */
+    --scene-background: #000000;
+    --scene-outline: #f2f6fa;
+    --scene-outline-hidden: #46505e;
+    --scene-exposure: 1;
+    /* Streamline direction: |R|, |A|, |S| drive red, green, blue (native-geometry.js). */
+    --scene-direction-lr: #ff0000;
+    --scene-direction-ap: #00ff00;
+    --scene-direction-si: #0000ff;
+
+    --overlay-ink: #f1f2f4;
+    --overlay-ink-muted: #aeb3ba;
+    --overlay-ink-faint: #90969e;
+    --overlay-halo: rgb(6 7 9 / 0.85);
+    --overlay-halo-core: #060709;
+    --overlay-danger: #f1928f;
+    --overlay-plate: #16171a;
+    --overlay-plate-hover: #24262a;
+    --overlay-track: #222428;
+    --overlay-track-hover: #2b2e33;
+    --overlay-raised: #3a3d42;
+    --overlay-border: #3d4046;
+    --overlay-control-border: #70777f;
+    /* The panel's dark-theme teal: 10:1 on the plate, 7:1 on its wash. */
+    --overlay-accent: #7fd0cc;
+    --overlay-accent-hover: #a3e0dc;
+    --overlay-accent-wash: #1f3637;
+    --overlay-primary-fill: #2a7678;
+    --overlay-primary-fill-hover: #24686a;
+    /* Behind a dialog; the imaging viewers dim the page further, as a reading room does. */
+    --scrim: color-mix(in srgb, var(--overlay-halo-core) 50%, transparent);
+    --scrim-imaging: color-mix(in srgb, var(--overlay-halo-core) 72%, transparent);
+    /* Slices sit on true black, as a workstation shows them. */
+    --mpr-canvas: #000000;
+
+    --font-ui: 'Source Sans 3 Variable', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    /* A compact research scale; scientific stage labels keep their own register. */
+    --text-caption: 0.8125rem;
+    --text-ui: 0.875rem;
+    --text-title: 1rem;
+    --text-brand: 1.1875rem;
+    --text-headline: 1.5rem;
+    --text-stage: 0.875rem;
+    /* Captions remain readable beside the data; every role grows with reader text size. */
+    --lh-caption: max(18px, 1.125rem);
+    --lh-ui: max(20px, 1.25rem);
+    --lh-prose: max(22px, 1.375rem);
+    --lh-title: max(28px, 1.75rem);
+    --shadow-popover: 0 6px 16px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.08);
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* Instrument density on a fine pointer, growing with reader text; phone.css raises both to 44px for touch. */
+    --row-height: max(32px, 2rem);
+    --control-height: max(32px, 2rem);
+    --tab-height: max(44px, 2.75rem);
+    /* Grows with reader text so the five tabs keep their line, up to half the window. */
+    --rail-width: clamp(360px, 22.5rem, 50vw);
+    --header-height: max(48px, 3rem);
+    --footer-height: max(32px, 2rem);
+    --panel-inset: var(--space-6);
+    /* Stage chrome stands this far inside the visible stage; the masthead's end and the status bar's end share it. */
+    --stage-gutter: var(--space-5);
+    /* Names align after the disclosure slot, independently of panel width. */
+    --indent: calc(var(--panel-inset) + 20px);
+    --radius-control: 4px;
+    --radius-panel: 6px;
+    /* Functional small radii: keycaps, checkboxes, thumbs (3px); swatches, bars, MRI canvases (2px). */
+    --radius-small: 3px;
+    --radius-mark: 2px;
+    --camera-transition: 240ms;
+    --ui-transition: 140ms;
+    --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+    /* The iOS sheet curve: leaves at the speed the finger let go and settles softly. */
+    --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    /* Press feedback, then anchored popovers (exit faster than entry), centred dialogs and tooltips. */
+    --press-transition: 160ms;
+    --press-scale: 0.97;
+    --popover-transition: 180ms;
+    --popover-exit: 120ms;
+    --dialog-transition: 200ms;
+    --tooltip-transition: 125ms;
+    /* The whole page cross-fades between palettes; no component fades on its own. */
+    --theme-transition: 200ms;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    /* Graphite, not blue slate: the chrome meets the stage without a hue seam. */
+    --text-primary: #e9ebee;
+    --text-secondary: #b6bcc3;
+    --text-tertiary: #9ca3ab;
+    --accent: #7fd0cc;
+    --accent-hover: #a3e0dc;
+    --accent-wash: #1f3637;
+    --primary-fill: var(--overlay-primary-fill);
+    --primary-fill-hover: var(--overlay-primary-fill-hover);
+    --danger: #f1928f;
+    --sign-excitatory: #f29a63;
+    --sign-inhibitory: #8ab8f0;
+    --surface-base: #1b1e21;
+    --surface-navigation: #191c1f;
+    --surface-sunken: #141517;
+    --surface-canvas: #111214;
+    --surface-hover: #25272b;
+    --surface-raised: #343a40;
+    --surface-tonal: #272d32;
+    --surface-tonal-hover: #303338;
+    --border-subtle: #303338;
+    --border-control: #7d848c;
+    --thumb-ring: #7d848c;
+    --shadow-popover: 0 6px 16px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.3);
+  }
+
+  /*
+   * The phone shell's touch sizes (viewer/styles/phone.css:15). The query matches a phone in either
+   * orientation: a landscape phone is 812 by 375, so a max-width alone would give it the desktop.
+   * It is the twin of PHONE_QUERY in render/device.js.
+   */
+  @media (max-width: 800px), (max-height: 480px) and (orientation: landscape) {
+    :root {
+      --control-height: 44px;
+      --row-height: 44px;
+      --tab-height: 44px;
+      --header-height: max(52px, 3.25rem);
+      --panel-inset: var(--space-4);
+      --stage-gutter: var(--panel-inset);
+    }
+  }
+
+  /*
+   * A finger is not a cursor (viewer/styles/phone.css:318). Rows and controls grow to the platform's
+   * minimum target wherever the pointer is coarse, tablets included.
+   */
+  @media (pointer: coarse) {
+    :root {
+      --row-height: 44px;
+      --control-height: 44px;
+      --tab-height: 44px;
+    }
+  }
+}

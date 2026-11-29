@@ -1,0 +1,596 @@
+# Neuropsychological domains as Neurosynth consistency maps on HCP-MMP1.0 areas and aseg structures.
+# Each domain is one Neurosynth abstract term. scripts/derive_domain_scores.py
+# averages that term's uniformity (consistency) z map over every fsaverage area and
+# grey-matter structure into data/neuropsych-domains/area-scores.json; an area belongs to a domain when
+# its mean z reaches `threshold_z`. Consistency z grows with the number of studies,
+# so the domain an area is drawn as when the overview is shown is the one, among the
+# domains marked `overview`, whose z there is the largest share of that domain's own
+# cortical maximum. The overview holds the eleven domains an assessment reports; the
+# others overlap them (reading within language) and are only ever shown one at a time.
+# Colours distinguish domains; they are not a published palette. Overview domains whose
+# areas share a border differ by an OKLab ΔE of at least 14, and any two by at least 11,
+# under normal vision and simulated protanopia and deuteranopia (Machado 2009,
+# severity 1). Every other domain, shown alone, differs from the cortex's tissue colour
+# by at least 15 in normal vision and 8 under simulated colour-vision deficiency.
+label: Neuropsychological domains (Neurosynth consistency maps on HCP-MMP areas and aseg structures)
+method: >-
+  Each domain's Neurosynth abstract term (version 7, TF-IDF at least 0.001); MKDA
+  chi-square uniformity z with a 6 mm kernel on FSL's MNI152, read at each fsaverage
+  vertex's MNI152 coordinate by registration fusion (RF-ANTs) and averaged per HCP-MMP
+  area, and resampled onto SynthSeg's segmentation of the same MNI152 template and
+  averaged per grey-matter structure. An area or structure belongs to every domain whose
+  mean z reaches 3, its strength measured against the domain's cortical maximum; in the overview of the eleven assessment domains it takes the one
+  whose z is the largest share of that domain's cortical maximum. Carried per area,
+  never per vertex
+threshold_z: 3
+# The other cortical atlases whose regions list the functions they reach. A
+# parcel's mean z depends on its size, so each atlas was first measured against the unparcellated map:
+# for each overview function, the area-weighted Dice on the fsaverage pial surface between the atlas's
+# parcels at mean z >= 3 and the vertices whose own z reaches 3. An atlas is listed when its median is
+# no more than 0.1 below HCP-MMP's and every overview function reaches one of its parcels (bar fixed
+# before the run; scripts/measure_region_functions.py). Measured 2026-11-10: HCP-MMP 0.728; Schaefer
+# 0.726 and Julich-Brain 0.648 listed; Destrieux 0.591 not.
+region_atlases: [julich, schaefer]
+# The cortical atlases whose regions list functions without their own parcel means (Destrieux failed the
+# bar above; Desikan-Killiany's parcels are larger still): each function with the share of the region's
+# fsaverage mid-thickness area lying in HCP-MMP areas that reach it, listed from `share_floor` up so a
+# sliver of a neighbouring area does not name a function, with the z averaged over the part covered.
+# Listed by share times z. On the cortical test regions of the order above, each atlas's nearest
+# parcel (area 44, p9-46v, 4, FFC, V1 on both atlases, measured 2026-11-23), it put the expected
+# function first in 8 of 10 and in the first three in all; share then z managed 6 of 10, z alone 5
+# and missed the first three twice.
+share_atlases: [desikan, destrieux]
+share_floor: 0.05
+# One function or searched term shown alone is drawn on this z scale rather than in its own
+# colour, so that its areas keep the order of strength the profile lists and two maps can be
+# compared. Each band holds the areas from its `from` up to the next band's. One blue ramp: blue
+# sits across the blue–yellow axis from the cortex's tan tissue, the axis protanopia and
+# deuteranopia keep. In OKLab the bands differ from each other by a ΔE of at least 20 and from
+# the tissue colour by at least 11.8, under normal vision and simulated protanopia and
+# deuteranopia (Machado 2009, severity 1). The overview keeps the domains' own colours.
+z_scale:
+  - {from: 3, color: [150, 200, 240]}
+  - {from: 5, color: [43, 131, 199]}
+  - {from: 10, color: [10, 62, 125]}
+# The teaching set's units drawn with a scored structure's score, on both sides: each must have at
+# least `minimum_share` of its voxels inside that aseg structure on the subject (validate_learning).
+# On sub_013 the least is the accumbens (0.57), the rest 0.84 or more. The geniculate bodies,
+# substantia nigra, hypothalamus and red nucleus lie in the ventral diencephalon, one FreeSurfer
+# label over many nuclei, so no unit carries its score.
+teaching_units:
+  minimum_share: 0.5
+  structures:
+    caudate: Caudate
+    putamen: Putamen
+    pallidum-external: Pallidum
+    pallidum-internal: Pallidum
+    accumbens: Accumbens-area
+    thalamus: Thalamus-Proper
+    hippocampus: Hippocampus
+    amygdala: Amygdala
+scores_source: neurosynth
+sources:
+  neurosynth:
+    short: Neurosynth (Yarkoni et al. 2011)
+    citation: Yarkoni T, Poldrack RA, Nichols TE, Van Essen DC, Wager TD (2011) Large-scale automated synthesis of human functional neuroimaging data. Nat Methods 8:665–670
+    doi: https://doi.org/10.1038/nmeth.1635
+    pmid: 21706013
+    license: Open Database License (ODbL) 1.0; derived area scores shared under the same licence
+    license_url: https://opendatacommons.org/licenses/odbl/1-0/
+  registration_fusion:
+    short: RF-ANTs (Wu et al. 2018)
+    citation: Wu J, Ngo GH, Greve D, Li J, He T, Fischl B, Eickhoff SB, Yeo BTT (2018) Accurate nonlinear mapping between MNI volumetric and FreeSurfer surface coordinate systems. Hum Brain Mapp 39:3793–3808
+    doi: https://doi.org/10.1002/hbm.24213
+    pmid: 29770530
+    license: MIT (CBIG); the mapping is read at derivation and not redistributed
+    license_url: https://github.com/ThomasYeoLab/CBIG/blob/master/LICENSE.md
+  synthseg:
+    short: SynthSeg (Billot et al. 2023)
+    citation: Billot B, Magdamo C, Cheng Y, Arnold SE, Das S, Iglesias JE (2023) Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI datasets. Proc Natl Acad Sci U S A 120:e2216399120
+    doi: https://doi.org/10.1073/pnas.2216399120
+    pmid: 36802420
+    license: FreeSurfer software licence; the template's segmentation is read at derivation and not redistributed
+    license_url: https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferSoftwareLicense
+# Groups order the viewer's list of functions; they change no score or assignment.
+groups:
+  - id: attention-executive
+    name: Attention and executive functions
+    name_fr: Attention et fonctions exécutives
+  - id: memory
+    name: Memory
+    name_fr: Mémoire
+  - id: language-number
+    name: Language, reading and number
+    name_fr: Langage, lecture et nombres
+  - id: perception
+    name: Perception and visuospatial abilities
+    name_fr: Perception et habiletés visuospatiales
+  - id: sensorimotor
+    name: Sensorimotor functions
+    name_fr: Fonctions sensorimotrices
+  - id: social-emotional
+    name: Social and emotional functions
+    name_fr: Fonctions sociales et émotionnelles
+domains:
+  - id: executive
+    term: executive function
+    group: attention-executive
+    overview: true
+    name: Executive functions
+    name_fr: Fonctions exécutives
+    color: [104, 206, 23]
+    lesion_checks: [executive-control]
+  - id: working-memory
+    term: working memory
+    group: attention-executive
+    overview: true
+    name: Working memory
+    name_fr: Mémoire de travail
+    color: [111, 150, 232]
+  - id: long-term-memory
+    term: episodic memory
+    group: memory
+    overview: true
+    name: Long-term memory (episodic)
+    name_fr: Mémoire à long terme (épisodique)
+    color: [186, 255, 63]
+    lesion_checks: [hippocampal-amnesia]
+  - id: language
+    term: language
+    group: language-number
+    overview: true
+    name: Language
+    name_fr: Langage
+    color: [125, 217, 251]
+    lesion_checks: [aphasia-comprehension, aphasia-repetition, aphasia-production, aphasia-naming, aphasia-semantic, aphasia-phonological]
+  - id: attention
+    term: attention
+    group: attention-executive
+    overview: true
+    name: Attention
+    name_fr: Attention
+    color: [159, 254, 186]
+    lesion_checks: [neglect-perceptual, neglect-exploratory, neglect-egocentric, neglect-allocentric, extinction-temporoparietal]
+  - id: visuospatial
+    term: visuospatial
+    group: perception
+    overview: true
+    name: Visuospatial abilities
+    name_fr: Habiletés visuospatiales
+    color: [201, 91, 10]
+    lesion_checks: [neglect-perceptual, constructional-visual-thalamic]
+  - id: social-cognition
+    term: social cognition
+    group: social-emotional
+    overview: true
+    name: Social cognition
+    name_fr: Cognition sociale
+    color: [152, 62, 27]
+    lesion_checks: [emotion-amygdala, emotion-prosody]
+  - id: visual-perception
+    term: visual
+    group: perception
+    overview: true
+    name: Visual perception
+    name_fr: Perception visuelle
+    color: [153, 30, 133]
+    lesion_checks: [hemianopia-occipital, achromatopsia-ventral, akinetopsia-lateral, agnosia-face]
+  - id: motor
+    term: motor
+    group: sensorimotor
+    overview: true
+    name: Motor functions
+    name_fr: Fonctions motrices
+    color: [34, 88, 229]
+    lesion_checks: [hand-paresis-precentral]
+  - id: auditory-perception
+    term: auditory
+    group: perception
+    overview: true
+    name: Auditory perception
+    name_fr: Perception auditive
+    color: [126, 179, 150]
+    lesion_checks: [word-deafness-auditory, amusia-temporal]
+  - id: emotion
+    term: emotion
+    group: social-emotional
+    overview: true
+    name: Emotion
+    name_fr: Émotion
+    color: [177, 102, 126]
+    lesion_checks: [emotion-amygdala, decision-ventromedial]
+  - id: inhibition
+    term: response inhibition
+    group: attention-executive
+    name: Inhibition
+    name_fr: Inhibition
+    color: [228, 26, 28]
+    lesion_checks: [executive-control]
+  - id: flexibility
+    term: switching
+    group: attention-executive
+    name: Cognitive flexibility
+    name_fr: Flexibilité cognitive
+    color: [230, 97, 0]
+  - id: planning
+    term: planning
+    group: attention-executive
+    name: Planning
+    name_fr: Planification
+    color: [166, 86, 40]
+  - id: decision-making
+    term: decision making
+    group: attention-executive
+    name: Decision-making
+    name_fr: Prise de décision
+    color: [197, 27, 125]
+    lesion_checks: [decision-ventromedial]
+  - id: spatial-attention
+    term: spatial attention
+    group: attention-executive
+    name: Spatial attention
+    name_fr: Attention spatiale
+    color: [0, 158, 115]
+    lesion_checks: [neglect-perceptual, neglect-exploratory, neglect-egocentric, neglect-allocentric, extinction-temporoparietal]
+  - id: recognition-memory
+    term: recognition memory
+    group: memory
+    name: Recognition memory
+    name_fr: Mémoire de reconnaissance
+    color: [86, 180, 233]
+    lesion_checks: [hippocampal-amnesia]
+  - id: semantic-memory
+    term: semantic memory
+    group: memory
+    name: Semantic memory
+    name_fr: Mémoire sémantique
+    color: [0, 114, 178]
+    lesion_checks: [aphasia-semantic]
+  - id: reading
+    term: reading
+    group: language-number
+    name: Reading
+    name_fr: Lecture
+    color: [213, 94, 0]
+    lesion_checks: [alexia-occipitotemporal]
+  - id: naming
+    term: naming
+    group: language-number
+    name: Naming
+    name_fr: Dénomination
+    color: [158, 61, 143]
+    lesion_checks: [aphasia-naming]
+  - id: phonological
+    term: phonological
+    group: language-number
+    name: Phonological processing
+    name_fr: Traitement phonologique
+    color: [117, 112, 179]
+    lesion_checks: [aphasia-phonological]
+  - id: speech-production
+    term: speech production
+    group: language-number
+    name: Speech production
+    name_fr: Production de la parole
+    color: [1, 121, 111]
+    lesion_checks: [speech-apraxia-insula, speech-apraxia-frontal]
+  - id: number
+    term: numerical
+    group: language-number
+    name: Number processing
+    name_fr: Traitement des nombres
+    color: [255, 204, 0]
+    lesion_checks: [acalculia-parietal]
+  - id: faces
+    term: faces
+    group: perception
+    name: Face processing
+    name_fr: Traitement des visages
+    color: [231, 41, 138]
+    lesion_checks: [agnosia-face]
+  - id: colour
+    term: color
+    group: perception
+    name: Colour perception
+    name_fr: Perception des couleurs
+    color: [102, 166, 30]
+    lesion_checks: [achromatopsia-ventral]
+  - id: music
+    term: music
+    group: perception
+    name: Music perception
+    name_fr: Perception musicale
+    color: [166, 118, 29]
+    lesion_checks: [amusia-temporal]
+  - id: touch
+    term: somatosensory
+    group: sensorimotor
+    name: Touch (somatosensation)
+    name_fr: Toucher (somesthésie)
+    color: [31, 120, 180]
+    lesion_checks: [somatosensory-operculum, tactile-agnosia-parietal]
+  - id: pain
+    term: pain
+    group: sensorimotor
+    name: Pain
+    name_fr: Douleur
+    color: [178, 24, 43]
+    lesion_checks: [central-pain-thalamus]
+  - id: theory-of-mind
+    term: theory mind
+    group: social-emotional
+    name: Theory of mind
+    name_fr: Théorie de l’esprit
+    color: [118, 42, 131]
+  - id: fear
+    term: fear
+    group: social-emotional
+    name: Fear
+    name_fr: Peur
+    color: [140, 81, 10]
+    lesion_checks: [emotion-amygdala]
+  - id: reward
+    term: reward
+    group: social-emotional
+    name: Reward
+    name_fr: Récompense
+    color: [0, 135, 90]
+    lesion_checks: [decision-ventromedial, abulia-caudate]
+  - id: conflict-monitoring
+    term: conflict
+    group: attention-executive
+    name: Conflict monitoring
+    name_fr: Détection des conflits
+    color: [156, 31, 90]
+    lesion_checks: [executive-control]
+  - id: error-monitoring
+    term: error
+    group: attention-executive
+    name: Error monitoring
+    name_fr: Détection des erreurs
+    color: [215, 48, 31]
+  - id: reasoning
+    term: reasoning
+    group: attention-executive
+    name: Reasoning
+    name_fr: Raisonnement
+    color: [94, 60, 153]
+  - id: categorization
+    term: categorization
+    group: attention-executive
+    name: Categorization
+    name_fr: Catégorisation
+    color: [43, 140, 190]
+  - id: recall
+    term: recall
+    group: memory
+    name: Recall
+    name_fr: Rappel
+    color: [8, 81, 156]
+    lesion_checks: [hippocampal-amnesia, amnesia-fornix, amnesia-diencephalic]
+  - id: autobiographical-memory
+    term: autobiographical
+    group: memory
+    name: Autobiographical memory
+    name_fr: Mémoire autobiographique
+    color: [35, 139, 69]
+  - id: skill-learning
+    term: skill
+    group: memory
+    name: Skill learning
+    name_fr: Apprentissage d’habiletés
+    color: [106, 81, 163]
+  - id: syntax
+    term: syntactic
+    group: language-number
+    name: Syntax
+    name_fr: Syntaxe
+    color: [179, 88, 6]
+    lesion_checks: [aphasia-comprehension]
+  - id: spelling
+    term: orthographic
+    group: language-number
+    name: Spelling
+    name_fr: Orthographe
+    color: [194, 24, 91]
+    lesion_checks: [agraphia-orthographic-memory]
+  - id: voice
+    term: voice
+    group: perception
+    name: Voice perception
+    name_fr: Perception de la voix
+    color: [8, 104, 172]
+  - id: motion
+    term: motion
+    group: perception
+    name: Motion perception
+    name_fr: Perception du mouvement
+    color: [123, 50, 148]
+    lesion_checks: [akinetopsia-lateral]
+  - id: scenes
+    term: scenes
+    group: perception
+    name: Scene processing
+    name_fr: Traitement des scènes
+    color: [26, 152, 80]
+    lesion_checks: [topographical-retrosplenial]
+  - id: mental-rotation
+    term: rotation
+    group: perception
+    name: Mental rotation
+    name_fr: Rotation mentale
+    color: [217, 95, 2]
+  - id: imagery
+    term: imagery
+    group: perception
+    name: Mental imagery
+    name_fr: Imagerie mentale
+    color: [77, 146, 33]
+  - id: multisensory
+    term: multisensory
+    group: perception
+    name: Multisensory integration
+    name_fr: Intégration multisensorielle
+    color: [230, 85, 13]
+  - id: eye-movements
+    term: eye movements
+    group: sensorimotor
+    name: Eye movements
+    name_fr: Mouvements oculaires
+    color: [49, 130, 189]
+  - id: timing
+    term: timing
+    group: sensorimotor
+    name: Timing
+    name_fr: Estimation temporelle
+    color: [140, 45, 4]
+  - id: empathy
+    term: empathy
+    group: social-emotional
+    name: Empathy
+    name_fr: Empathie
+    color: [174, 1, 126]
+  - id: emotion-regulation
+    term: emotion regulation
+    group: social-emotional
+    name: Emotion regulation
+    name_fr: Régulation émotionnelle
+    color: [0, 109, 44]
+  - id: motivation
+    term: motivation
+    group: social-emotional
+    name: Motivation
+    name_fr: Motivation
+    color: [84, 39, 143]
+    lesion_checks: [abulia-caudate]
+  - id: disgust
+    term: disgust
+    group: social-emotional
+    name: Disgust
+    name_fr: Dégoût
+    color: [153, 52, 4]
+  - id: language-comprehension
+    term: language comprehension
+    group: language-number
+    name: Language comprehension
+    name_fr: Compréhension du langage
+    color: [27, 120, 55]
+    lesion_checks: [aphasia-comprehension]
+  - id: lexical
+    term: lexical
+    group: language-number
+    name: Lexical processing
+    name_fr: Traitement lexical
+    color: [118, 42, 131]
+  - id: familiarity
+    term: familiarity
+    group: memory
+    name: Familiarity
+    name_fr: Familiarité
+    color: [178, 24, 43]
+    lesion_checks: [hippocampal-amnesia]
+  - id: recollection
+    term: recollection
+    group: memory
+    name: Recollection
+    name_fr: Recollection
+    color: [33, 102, 172]
+    lesion_checks: [hippocampal-amnesia]
+  - id: intelligence
+    term: intelligence
+    group: attention-executive
+    name: General intelligence
+    name_fr: Intelligence générale
+    color: [128, 115, 172]
+  - id: facial-expressions
+    term: facial expressions
+    group: social-emotional
+    name: Facial emotion recognition
+    name_fr: Reconnaissance des expressions faciales
+    color: [53, 151, 143]
+    lesion_checks: [emotion-amygdala]
+  - id: action-observation
+    term: action observation
+    group: sensorimotor
+    name: Action observation
+    name_fr: Observation de l’action
+    color: [197, 27, 125]
+    lesion_checks: [apraxia-hand]
+  - id: sustained-attention
+    term: sustained attention
+    group: attention-executive
+    name: Sustained attention
+    name_fr: Attention soutenue
+    color: [69, 117, 180]
+  - id: verbal-fluency
+    term: verbal fluency
+    group: language-number
+    name: Verbal fluency
+    name_fr: Fluence verbale
+    color: [1, 102, 94]
+  - id: speech-perception
+    term: speech perception
+    group: language-number
+    name: Speech perception
+    name_fr: Perception de la parole
+    color: [84, 39, 136]
+    lesion_checks: [word-deafness-auditory]
+  - id: arithmetic
+    term: arithmetic
+    group: language-number
+    name: Arithmetic
+    name_fr: Arithmétique
+    color: [165, 0, 38]
+    lesion_checks: [acalculia-parietal]
+  - id: object-recognition
+    term: object recognition
+    group: perception
+    name: Object recognition
+    name_fr: Reconnaissance des objets
+    color: [49, 54, 149]
+  - id: navigation
+    term: navigation
+    group: perception
+    name: Spatial navigation
+    name_fr: Navigation spatiale
+    color: [127, 59, 8]
+    lesion_checks: [topographical-retrosplenial]
+  - id: gestures
+    term: gestures
+    group: sensorimotor
+    name: Gestures
+    name_fr: Gestes
+    color: [45, 0, 75]
+    lesion_checks: [apraxia-hand, apraxia-finger]
+  - id: taste
+    term: taste
+    group: sensorimotor
+    name: Taste
+    name_fr: Goût
+    color: [0, 104, 55]
+    lesion_checks: [taste-insular]
+  - id: smell
+    term: olfactory
+    group: sensorimotor
+    name: Smell
+    name_fr: Odorat
+    color: [5, 112, 176]
+  - id: interoception
+    term: interoceptive
+    group: sensorimotor
+    name: Interoception
+    name_fr: Intéroception
+    color: [122, 1, 119]
+  - id: moral-reasoning
+    term: moral
+    group: social-emotional
+    name: Moral reasoning
+    name_fr: Raisonnement moral
+    color: [158, 1, 66]
+limitations:
+  - Neuropsychological domains are Neurosynth consistency maps of the published activation literature, averaged over each HCP-MMP area on fsaverage and reaching this brain through its HCP-MMP projection. They show where studies using a domain's term report activation in groups of healthy people, not what this brain does, and not what damage to an area would impair.
+  - Most terms are used by at least 100 studies. Eleven clinically pertinent ones rest on fewer, down to 74 (sustained attention, smell, navigation, verbal fluency, taste, interoception, gestures, object recognition, moral reasoning, arithmetic, speech perception); their maps are weaker evidence, and every function names its study count.
+  - "Consciousness (74 studies) was derived and left out: its map reached two areas, right MT at z 3.3 and the left fusiform face complex at 3.1, and no structure."
+  - Each domain is one abstract term chosen to name the clinical domain, and a study counts when its abstract uses the term, whatever task it ran. Consistency z grows with the number of such studies, so domains backed by large literatures (attention, language, working memory) reach more areas than executive function or social cognition; regions engaged by most demanding tasks, such as the anterior insula and intraparietal sulcus, reach several domains.
+  - Besides the cortex, each map is averaged over FreeSurfer's grey-matter structures (thalamus, caudate, putamen, pallidum, hippocampus, amygdala, accumbens, ventral diencephalon, cerebellar cortex and brainstem), each as a whole on SynthSeg's segmentation of the MNI152 template the maps are computed on. The 6 mm kernel is large beside the smaller nuclei, and studies report fewer subcortical coordinates, so these are weaker evidence than the cortical areas. White matter and NextBrain's finer nuclei are not scored, and a lesion check on them is reported as not measured. The teaching set's caudate, putamen, both pallidal segments, accumbens, thalamus, hippocampus and amygdala are drawn with the score of the structure most of each lies in on this brain; its other units, the geniculate bodies among them, which FreeSurfer files under the ventral diencephalon, are not scored.
+  - Neurosynth's MNI152 maps reach fsaverage by registration fusion (Wu et al. 2018), each vertex read where 1,490 people's registrations place it in MNI152 on average, at mid-thickness. That mapping places group results, not any one person's folds, and areas narrower than the 6 mm kernel share their neighbours' values.

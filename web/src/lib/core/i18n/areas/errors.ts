@@ -1,0 +1,81 @@
+export const en = {
+  updated:
+    'A file on the server no longer matches this page; Planum has probably been updated. Reload to continue.',
+  download: 'A file could not be downloaded. Check the connection and try again.',
+  reload: 'Reload',
+  dismiss: 'Dismiss',
+  linkRetry: 'Retry opens Planum without this link.',
+  webgl2:
+    'This viewer needs WebGL 2, which this browser or device does not provide. A current desktop Firefox, Chrome, Edge or Safari will run it.',
+  floatTargets:
+    'This viewer needs WebGL 2 with floating-point render targets (EXT_color_buffer_float), which this browser or device does not provide. A current desktop Firefox, Chrome, Edge or Safari will run it.',
+  contextLost: 'The 3D view was interrupted by the graphics driver. Restoring…',
+  operations: {
+    start: 'Could not load the anatomy.',
+    link: 'Could not open this link.',
+    layer: (name: string) => `Could not load ${name}.`,
+    colour: (name: string) => `Could not show the ${name} colouring.`,
+    region: 'Could not show the region.',
+    cord: 'Could not show the spinal cord.',
+    system: 'Could not show this system.',
+    internal: 'Could not show the internal anatomy.',
+    whiteMatter: 'Could not show the white matter beneath the hidden cortex.',
+    wholeBrain: 'Could not return to the whole brain.',
+    snapshot: 'Could not save the image.',
+    section: 'Could not prepare the section.',
+    deficit: 'Could not show this deficit’s regions.',
+    landmark: 'Could not show this landmark.',
+    mri: 'Could not open the linked MRI.',
+    comparison: 'Could not load the atlas comparison.',
+    overlap: 'Could not load the overlap outline.',
+    restore: 'Could not restore the previous view.',
+    fullscreen: 'Could not enter full screen.',
+    streamlines: 'Could not show this landmark’s streamlines.',
+    map: 'Could not open the visual field map.',
+    guide: 'Could not start the tour.',
+    snapshotSize:
+      'Could not save the image at this size: it would be larger than this device can draw. Choose a smaller size or make the window smaller.',
+    bodyMap: 'Could not show the body map.',
+  },
+};
+
+export const fr: typeof en = {
+  updated:
+    'Un fichier du serveur ne correspond plus à cette page\u202f; Planum a probablement été mis à jour. Rechargez la page pour continuer.',
+  download: 'Un fichier n’a pas pu être téléchargé. Vérifiez la connexion et réessayez.',
+  reload: 'Recharger',
+  dismiss: 'Fermer',
+  linkRetry: 'Réessayer ouvre Planum sans ce lien.',
+  webgl2:
+    'Cette visionneuse nécessite WebGL 2, que ce navigateur ou cet appareil ne fournit pas. Une version récente de Firefox, Chrome, Edge ou Safari pour ordinateur la fera fonctionner.',
+  floatTargets:
+    'Cette visionneuse nécessite WebGL 2 avec des cibles de rendu à virgule flottante (EXT_color_buffer_float), que ce navigateur ou cet appareil ne fournit pas. Une version récente de Firefox, Chrome, Edge ou Safari pour ordinateur la fera fonctionner.',
+  contextLost: 'La vue 3D a été interrompue par le pilote graphique. Restauration…',
+  operations: {
+    start: 'Impossible de charger l’anatomie.',
+    link: 'Impossible d’ouvrir ce lien.',
+    layer: (name: string) => `Impossible de charger ${name}.`,
+    colour: (name: string) => `Impossible d’afficher la coloration « ${name} ».`,
+    region: 'Impossible d’afficher la région.',
+    cord: 'Impossible d’afficher la moelle épinière.',
+    system: 'Impossible d’afficher ce système.',
+    internal: 'Impossible d’afficher l’anatomie interne.',
+    whiteMatter: 'Impossible d’afficher la substance blanche sous le cortex masqué.',
+    wholeBrain: 'Impossible de revenir au cerveau entier.',
+    snapshot: 'Impossible d’enregistrer l’image.',
+    section: 'Impossible de préparer la coupe.',
+    deficit: 'Impossible d’afficher les régions de ce déficit.',
+    landmark: 'Impossible d’afficher ce repère.',
+    mri: 'Impossible d’ouvrir l’IRM liée.',
+    comparison: 'Impossible de charger la comparaison des atlas.',
+    overlap: 'Impossible de charger le contour du chevauchement.',
+    restore: 'Impossible de rétablir la vue précédente.',
+    fullscreen: 'Impossible de passer en plein écran.',
+    streamlines: 'Impossible d’afficher les trajectoires de ce repère.',
+    map: 'Impossible d’ouvrir la carte du champ visuel.',
+    guide: 'Impossible de lancer la visite.',
+    snapshotSize:
+      'Impossible d’enregistrer l’image à cette taille : elle dépasserait ce que cet appareil peut dessiner. Choisissez une taille plus petite ou réduisez la fenêtre.',
+    bodyMap: 'Impossible d’afficher la carte du corps.',
+  },
+};

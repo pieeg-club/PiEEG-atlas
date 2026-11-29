@@ -1,0 +1,210 @@
+id: cdmd-sub-013
+name:
+  en: MGH CDMD · sub_013
+  fr: MGH CDMD · sub_013
+source: https://doi.org/10.6084/m9.figshare.c.5315474.v1
+license: CC0-1.0
+# Tracked here from the subject's own diffusion scan: RecoBundles tracts by
+# scripts/cdmd_pilot.py; SLF I–III, the callosal segments, the cerebellar
+# peduncles, the anterior thalamic radiations and FA by scripts/tractseg_cdmd.py;
+# all packaged by scripts/prepare_diffusion_cdmd.py.
+provenance: cdmd-sub-013/provenance.json
+anatomy: cdmd
+reference_space: cdmd-sub-013/surface-space.json
+overlay_cortex_opacity: 0.16
+# The step the pilot's 0.2 mm tracking is resampled to, the step of the DIPY
+# SNAIL tracts Planum first published; provenance records how far that moves the geometry.
+resample_step_mm: 0.5
+text:
+  en:
+    dataset: MGH CDMD · sub_013
+    reference: Tracts in their own T1 reference brain.
+    source: Dataset source · CC0
+    otherAnatomy: The selected anatomical atlas uses a different subject from these MGH CDMD tracts.
+    files: "Files: each tract is one TRK streamline file, its ends trimmed where they left the brain and resampled to 0.5 mm steps; the MRI is sub_013_t1w.nii.gz and FA is fa.nii.gz."
+  fr:
+    dataset: MGH CDMD · sub_013
+    reference: Faisceaux dans leur propre cerveau de référence T1.
+    source: Source des données · CC0
+    otherAnatomy: L’atlas anatomique sélectionné utilise un autre sujet que ces faisceaux MGH CDMD.
+    files: "Fichiers : chaque faisceau est un fichier de trajectoires TRK, ses extrémités coupées là où elles sortaient du cerveau puis rééchantillonné à des pas de 0,5 mm ; l’IRM est sub_013_t1w.nii.gz et la FA est fa.nii.gz."
+brain_outline:
+  file: cdmd-sub-013/brain-outline.glb
+  provenance: cdmd-sub-013/brain-outline.json
+  # The T1 keeps the skull, so the outline is the reconstruction's own
+  # skull-stripped brain, in the same scanner frame.
+  source: data/cdmd/mri/brain.mgz
+  intensity_threshold: 1
+  step_size: 2
+  opacity: 0.16
+maps:
+  - id: t1
+    file: cdmd-sub-013/sub_013_t1w.nii.gz
+    name: { en: T1 reference, fr: Référence T1 }
+    colormap: gray
+    # 0 to just above the scan's maximum (523.8).
+    range: [0, 525]
+    opacity: 1
+  # Tensor FA (b = 0, 800, 1500) of the subject's own diffusion scan, resampled onto the T1 grid.
+  - id: fa
+    file: cdmd-sub-013/fa.nii.gz
+    name: { en: Fractional anisotropy (FA), fr: Anisotropie fractionnelle (FA) }
+    colormap: viridis
+    range: [0, 1]
+    opacity: 0
+bundles:
+  - id: af-left
+    file: cdmd-sub-013/af.left.trk.gz
+    name: { en: Arcuate fasciculus · left, fr: Faisceau arqué · gauche }
+    class: association
+    initial: true
+  - id: af-right
+    file: cdmd-sub-013/af.right.trk.gz
+    name: { en: Arcuate fasciculus · right, fr: Faisceau arqué · droit }
+    class: association
+  - id: cst-left
+    file: cdmd-sub-013/cst.left.trk.gz
+    name: { en: Corticospinal tract · left, fr: Faisceau corticospinal · gauche }
+    class: projection
+  - id: cst-right
+    file: cdmd-sub-013/cst.right.trk.gz
+    name: { en: Corticospinal tract · right, fr: Faisceau corticospinal · droit }
+    class: projection
+    initial: true
+  - id: cg-left
+    file: cdmd-sub-013/cg.left.trk.gz
+    name: { en: Cingulum · left, fr: Cingulum · gauche }
+    class: association
+  - id: cg-right
+    file: cdmd-sub-013/cg.right.trk.gz
+    name: { en: Cingulum · right, fr: Cingulum · droit }
+    class: association
+  - id: uf-left
+    file: cdmd-sub-013/uf.left.trk.gz
+    name: { en: Uncinate fasciculus · left, fr: Faisceau unciné · gauche }
+    class: association
+  - id: uf-right
+    file: cdmd-sub-013/uf.right.trk.gz
+    name: { en: Uncinate fasciculus · right, fr: Faisceau unciné · droit }
+    class: association
+  - id: ifof-left
+    file: cdmd-sub-013/ifof.left.trk.gz
+    name: { en: Inferior fronto-occipital fasciculus · left, fr: Faisceau fronto-occipital inférieur · gauche }
+    class: association
+  - id: ifof-right
+    file: cdmd-sub-013/ifof.right.trk.gz
+    name: { en: Inferior fronto-occipital fasciculus · right, fr: Faisceau fronto-occipital inférieur · droit }
+    class: association
+  - id: ilf-left
+    file: cdmd-sub-013/ilf.left.trk.gz
+    name: { en: Inferior longitudinal fasciculus · left, fr: Faisceau longitudinal inférieur · gauche }
+    class: association
+  - id: ilf-right
+    file: cdmd-sub-013/ilf.right.trk.gz
+    name: { en: Inferior longitudinal fasciculus · right, fr: Faisceau longitudinal inférieur · droit }
+    class: association
+  - id: mdlf-left
+    file: cdmd-sub-013/mdlf.left.trk.gz
+    name: { en: Middle longitudinal fasciculus · left, fr: Faisceau longitudinal moyen · gauche }
+    class: association
+  - id: mdlf-right
+    file: cdmd-sub-013/mdlf.right.trk.gz
+    name: { en: Middle longitudinal fasciculus · right, fr: Faisceau longitudinal moyen · droit }
+    class: association
+  - id: slf-left
+    file: cdmd-sub-013/slf.left.trk.gz
+    name: { en: Superior longitudinal fasciculus · left, fr: Faisceau longitudinal supérieur · gauche }
+    class: association
+  - id: slf-right
+    file: cdmd-sub-013/slf.right.trk.gz
+    name: { en: Superior longitudinal fasciculus · right, fr: Faisceau longitudinal supérieur · droit }
+    class: association
+  - id: cc-1
+    file: cdmd-sub-013/cc.trk.gz
+    name: { en: Corpus callosum · whole, fr: Corps calleux · entier }
+    class: commissural
+# TractSeg's subdivisions, which DIPY's HCP842 atlas does not make.
+  - id: slf1-left
+    file: cdmd-sub-013/slf1.left.trk.gz
+    name: { en: Superior longitudinal fasciculus I · left, fr: Faisceau longitudinal supérieur I · gauche }
+    class: association
+  - id: slf1-right
+    file: cdmd-sub-013/slf1.right.trk.gz
+    name: { en: Superior longitudinal fasciculus I · right, fr: Faisceau longitudinal supérieur I · droit }
+    class: association
+  - id: slf2-left
+    file: cdmd-sub-013/slf2.left.trk.gz
+    name: { en: Superior longitudinal fasciculus II · left, fr: Faisceau longitudinal supérieur II · gauche }
+    class: association
+  - id: slf2-right
+    file: cdmd-sub-013/slf2.right.trk.gz
+    name: { en: Superior longitudinal fasciculus II · right, fr: Faisceau longitudinal supérieur II · droit }
+    class: association
+  - id: slf3-left
+    file: cdmd-sub-013/slf3.left.trk.gz
+    name: { en: Superior longitudinal fasciculus III · left, fr: Faisceau longitudinal supérieur III · gauche }
+    class: association
+  - id: slf3-right
+    file: cdmd-sub-013/slf3.right.trk.gz
+    name: { en: Superior longitudinal fasciculus III · right, fr: Faisceau longitudinal supérieur III · droit }
+    class: association
+# TractSeg's CC_1–CC_7: rostrum, genu, rostral body (premotor), anterior
+# midbody (primary motor), posterior midbody (primary somatosensory), isthmus
+# and splenium.
+  - id: callosum-1
+    file: cdmd-sub-013/callosum_1.trk.gz
+    name: { en: Corpus callosum · TractSeg segment 1, fr: Corps calleux · segment TractSeg 1 }
+    class: commissural
+    segment: { en: rostrum, fr: rostre }
+  - id: callosum-2
+    file: cdmd-sub-013/callosum_2.trk.gz
+    name: { en: Corpus callosum · TractSeg segment 2, fr: Corps calleux · segment TractSeg 2 }
+    class: commissural
+    segment: { en: genu, fr: genou }
+  - id: callosum-3
+    file: cdmd-sub-013/callosum_3.trk.gz
+    name: { en: Corpus callosum · TractSeg segment 3, fr: Corps calleux · segment TractSeg 3 }
+    class: commissural
+    segment: { en: rostral body, fr: corps rostral }
+  - id: callosum-4
+    file: cdmd-sub-013/callosum_4.trk.gz
+    name: { en: Corpus callosum · TractSeg segment 4, fr: Corps calleux · segment TractSeg 4 }
+    class: commissural
+    segment: { en: anterior midbody, fr: corps moyen antérieur }
+  - id: callosum-5
+    file: cdmd-sub-013/callosum_5.trk.gz
+    name: { en: Corpus callosum · TractSeg segment 5, fr: Corps calleux · segment TractSeg 5 }
+    class: commissural
+    segment: { en: posterior midbody, fr: corps moyen postérieur }
+  - id: callosum-6
+    file: cdmd-sub-013/callosum_6.trk.gz
+    name: { en: Corpus callosum · TractSeg segment 6, fr: Corps calleux · segment TractSeg 6 }
+    class: commissural
+    segment: { en: isthmus, fr: isthme }
+  - id: callosum-7
+    file: cdmd-sub-013/callosum_7.trk.gz
+    name: { en: Corpus callosum · TractSeg segment 7, fr: Corps calleux · segment TractSeg 7 }
+    class: commissural
+    segment: { en: splenium, fr: splénium }
+# TractSeg's cerebellar peduncles and anterior thalamic radiations, added 2026-11-27 once
+# each had passed a gate set before they were tracked (docs/features/tracts.md).
+  - id: mcp
+    file: cdmd-sub-013/mcp.trk.gz
+    name: { en: Middle cerebellar peduncle, fr: Pédoncule cérébelleux moyen }
+    class: cerebellar
+  - id: icp-left
+    file: cdmd-sub-013/icp.left.trk.gz
+    name: { en: Inferior cerebellar peduncle · left, fr: Pédoncule cérébelleux inférieur · gauche }
+    class: cerebellar
+  - id: icp-right
+    file: cdmd-sub-013/icp.right.trk.gz
+    name: { en: Inferior cerebellar peduncle · right, fr: Pédoncule cérébelleux inférieur · droit }
+    class: cerebellar
+  - id: atr-left
+    file: cdmd-sub-013/atr.left.trk.gz
+    name: { en: Anterior thalamic radiation · left, fr: Radiation thalamique antérieure · gauche }
+    class: projection
+  - id: atr-right
+    file: cdmd-sub-013/atr.right.trk.gz
+    name: { en: Anterior thalamic radiation · right, fr: Radiation thalamique antérieure · droite }
+    class: projection

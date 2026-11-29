@@ -1,0 +1,41 @@
+PiEEG Atlas (Modified from Planum)
+Modifications Copyright (C) 2026 PiEEG (modified November 2026: S3/CDN remote asset delivery, caching, educational enhancements, and PiEEG Atlas interface branding).
+Original Planum Software Copyright (C) 2026 Joshua Duquette (https://github.com/JoshuaDuq/planumatlas, DOI: 10.5281/zenodo.24428325).
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Code committed before 29 October 2026 was published under the MIT License;
+copies obtained under it keep those terms.
+
+Scope
+
+The AGPL covers the source code of the build pipeline and the web viewer
+only. It does not cover the neuroimaging data or the assets derived from it:
+everything under data/, public/models/ and public/diffusion/ stays under the
+terms of its origin, listed in README.md and docs/reference/references.md;
+public/models/licenses/ holds the licence texts shipped with the data. Those
+terms include the FreeSurfer
+Software License, the HCP Open Access Data Use Terms, the non-commercial CAB-NP
+License, CC BY-NC-SA 4.0 (Julich-Brain, receptor fingerprints, F-TRACT),
+CC BY-NC 3.0 (Nettekoven cerebellar atlas, SUIT), CC BY-SA 4.0 (arterial
+territories, HCP1065 tract atlas), CC BY 4.0 (Lyu et al. stimulation responses, Domhof et al. functional
+connectivity, TractSeg weights, Wang et al. visual areas),
+ODbL 1.0 (Neurosynth), AGPL-3.0 (Benson visual-field template, neuropythy), the
+MNI template licence (MNI152NLin2009cAsym), GPL-2.0-or-later (SPM12 tissue
+probability maps, built from IXI under CC BY-SA 3.0), MIT (Schaefer, PAM50),
+BSD-2-Clause (the Aphasia Recovery Cohort's normalised lesions, Chris Rorden),
+BSD-3-Clause (ENIGMA Toolbox summary statistics) and CC0 1.0.
+
+Planum is for research and education. It is not a medical device and must
+not be used for diagnosis, treatment or any other clinical decision.

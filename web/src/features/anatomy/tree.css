@@ -1,0 +1,579 @@
+/*
+ * The anatomy tree (viewer/styles/navigator.css:1-40, 66-251, 302-322; phone.css:15-25).
+ * An index, not a menu: rows run edge to edge, names on the panel inset. A group ends in Mid, L and
+ * R eye slots anchored to the panel's far edge; a structure ends in a key for each side it has, L
+ * and R in two columns on that edge. Only a section with midline parts reserves Mid on a fine pointer.
+ * The rows, cells and Tab stop are U7's Treegrid; this sheet dresses them.
+ */
+@layer features {
+  .anatomy-tree {
+    --eye-slot: var(--control-height);
+    --eye-slot-mid: calc(var(--eye-slot) + var(--space-4));
+    --side-key: 28px;
+  }
+
+  /* While the catalog loads: ten quiet bars, so nothing jumps when the rows arrive (layout.css:213). */
+  .tree-skeleton {
+    height: calc(10 * var(--row-height));
+    margin: var(--space-3) var(--panel-inset) 0 var(--indent);
+    background: repeating-linear-gradient(
+        to bottom,
+        var(--surface-tonal) 0 10px,
+        transparent 10px var(--row-height)
+      )
+      0 11px / 55% 100% no-repeat;
+  }
+
+  .anatomy-tree .treegrid {
+    font-size: var(--text-ui);
+  }
+
+  .anatomy-tree .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto var(--eye-slot) var(--eye-slot);
+    align-items: center;
+    padding-block: 0;
+    padding-inline: var(--panel-inset) calc(var(--panel-inset) - var(--space-1));
+    color: var(--text-primary);
+    font-weight: 400;
+    cursor: pointer;
+    user-select: none;
+  }
+  /* A structure's keys end on the panel inset: Mid as wide as its word, L and R in two fixed columns. */
+  .anatomy-tree .row[aria-level='2'] {
+    grid-template-columns: minmax(0, 1fr) auto var(--side-key) var(--side-key);
+    column-gap: var(--space-1);
+    padding-inline: calc(var(--indent) + var(--space-2)) var(--panel-inset);
+  }
+  .anatomy-tree .row[aria-level='2'] > .cell.primary {
+    padding-inline-end: var(--space-1);
+  }
+  /* A midline structure has no L or R to keep a column for. */
+  .anatomy-tree .row[aria-level='2']:not(:has([data-side='left'], [data-side='right'])) {
+    grid-template-columns: minmax(0, 1fr) auto 0 0;
+    column-gap: 0;
+  }
+  .anatomy-tree .row:focus-visible {
+    outline-offset: -2px;
+  }
+  .anatomy-tree .row[data-selected='true'] {
+    font-weight: 600;
+  }
+  .anatomy-tree .cell.primary {
+    padding-inline-end: var(--space-2);
+  }
+  .anatomy-tree .cell.action {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* A name, its own reason, and nothing else: the eyes and letters are the cells beside it. */
+  .row-main {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--row-height);
+    padding-block: max(0px, (var(--row-height) - var(--lh-ui)) / 2);
+  }
+  .row-name {
+    flex: 1;
+    min-width: 0;
+    line-height: var(--lh-ui);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .row-reason {
+    flex: none;
+    max-width: 96px;
+    color: var(--text-tertiary);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    font-variant-numeric: tabular-nums;
+  }
+  .row-main[data-hidden] {
+    color: var(--text-tertiary);
+  }
+  .row-main[data-unavailable] {
+    cursor: default;
+  }
+  .anatomy-tree .row[data-selected='true'] .row-main {
+    color: inherit;
+  }
+
+  /*
+   * A group row: open groups read heavier; the chevron is the one disclosure mark. Its eyes end
+   * short of the inset, so their L and R stand over the centres of the structures' keys.
+   */
+  .anatomy-tree .row[aria-expanded] {
+    padding-inline-end: calc(var(--panel-inset) + var(--side-key) / 2 - 9px);
+    background: var(--surface-base);
+    font-weight: 500;
+  }
+  /* An open group's name stays in view while its regions scroll, and leaves with them (its block). */
+  .anatomy-tree .treegrid-block {
+    isolation: isolate;
+  }
+  .anatomy-tree .row[aria-expanded='true'] {
+    position: sticky;
+    top: -1px;
+    z-index: 1;
+    background: var(--surface-base);
+    font-weight: 600;
+  }
+  /* A focused or revealed region clears the sticky group row above it (WCAG 2.4.11). */
+  .anatomy-tree .row[aria-level='2'] {
+    scroll-margin-block: calc(var(--row-height) + var(--space-5));
+  }
+  .anatomy-tree .row[aria-disabled='true'] {
+    cursor: default;
+  }
+  .chevron {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin: 0 3px;
+    color: var(--text-tertiary);
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(var(--chevron-turn, 0deg)) translateX(-1.6px) rotate(-45deg);
+    transition: transform var(--ui-transition) var(--ease-ui);
+  }
+  .chevron[data-expanded='true'] {
+    --chevron-turn: 90deg;
+    color: var(--text-secondary);
+  }
+  /* Scoped: the Functions and Circuits lists have their own .group-count, which ends on its column head. */
+  .anatomy-tree .group-count {
+    flex: none;
+    padding-inline-end: var(--space-1);
+    color: var(--text-tertiary);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    line-height: var(--lh-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A section's caption stands in the list as a row of its own; it is not a control. */
+  .anatomy-tree .row:has(.section-label) {
+    margin-top: var(--space-2);
+    border-top: 1px solid var(--border-subtle);
+    cursor: default;
+  }
+  .anatomy-tree .treegrid-block:first-child > .row:has(.section-label) {
+    margin-top: 0;
+    border-top: 0;
+  }
+  .anatomy-tree .treegrid-block:first-child .section-label {
+    padding-top: var(--space-3);
+  }
+  /* 16px under its rule and 4px over its rows, as the other modes' captions. */
+  .section-label {
+    padding-block: var(--space-4) var(--space-1);
+    overflow-wrap: anywhere;
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  /* What a display setting hides in this section: a readout on its own line, not a switch. */
+  .section-state {
+    display: block;
+    font-weight: 400;
+    color: var(--text-tertiary);
+  }
+  /* A family listed within its group (the Harvard nuclei under Brainstem): a caption, not a control. */
+  .anatomy-tree .row:has(.subgroup-label) {
+    cursor: default;
+  }
+  .subgroup-label {
+    padding-block: var(--space-2) 0;
+    overflow-wrap: anywhere;
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    color: var(--text-secondary);
+  }
+
+  /* The Mid slot: held open where the section has a midline part, so L and R stay anchored right. */
+  .slot-mid {
+    display: none;
+    width: var(--eye-slot-mid);
+  }
+  .slot-mid[data-section-midline='true'] {
+    display: block;
+  }
+  .row-side-solo {
+    display: inline-flex;
+    justify-content: center;
+    min-width: var(--side-key);
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--lh-caption);
+  }
+
+  /*
+   * A side key selects its side's region: a tract's lettered tonal key. The selected side takes the
+   * base ground with a teal edge and a 600 letter, so it reads on the selected row's wash.
+   */
+  .side-key {
+    min-width: var(--side-key);
+    min-height: 24px;
+    padding: 0 var(--space-1);
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    background: var(--surface-tonal);
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    line-height: var(--lh-caption);
+    cursor: pointer;
+    transition: background-color var(--ui-transition) var(--ease-ui);
+  }
+  /* A search result's key for the selected side is drawn as the pressed key of the tree. */
+  .side-key[aria-pressed='true'],
+  .side-key[data-selected] {
+    border-color: var(--accent);
+    background: var(--surface-base);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* The tonal ground is the selected row's wash, near enough: the other side's key takes a step darker. */
+  .anatomy-tree .row[data-selected='true'] .side-key:not([aria-pressed='true']) {
+    background: var(--surface-tonal-hover);
+  }
+  /* A side that is not on screen: its letter struck on no ground, as a hidden part's was. */
+  .side-key[data-state='hidden'],
+  .anatomy-tree .row[data-selected='true'] .side-key[data-state='hidden'] {
+    background: transparent;
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+  }
+  .side-key:focus-visible {
+    outline-offset: 0;
+  }
+
+  /* Icon then letter, flush to the slot's end so letters and counts share one right edge. */
+  .visibility-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: none;
+    gap: var(--space-1);
+    width: var(--eye-slot);
+    min-width: 0;
+    height: calc(var(--row-height) - var(--space-1));
+    padding: 0 var(--space-1) 0 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    color: var(--text-tertiary);
+    background: transparent;
+  }
+  .visibility-control[data-side='midline'] {
+    width: var(--eye-slot-mid);
+  }
+  .visibility-control svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  /* A 10px box whatever the letter, so its centre is known: 5px in from the eye's 4px padding. */
+  .visibility-side {
+    min-width: 10px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--lh-caption);
+  }
+  .visibility-control:focus-visible {
+    outline-offset: 0;
+  }
+  .visibility-control,
+  .tree-toggle-all {
+    transition: background-color var(--ui-transition) var(--ease-ui);
+  }
+  /*
+   * A pointer press tints at once and lets go over the colour feedback (U7's rows do the same). Group
+   * rows and section captions set their own ground here, so they answer here; a caption is no control.
+   */
+  .anatomy-tree .row[aria-expanded]:active:not(:focus-visible, :has(button:active)) {
+    background: var(--surface-pressed);
+    transition-duration: 0s;
+  }
+  .anatomy-tree .row:has(.section-label, .subgroup-label):active {
+    background: transparent;
+  }
+  .anatomy-tree .row[data-selected='true'] .visibility-control,
+  .anatomy-tree .row[data-selected='true'] .visibility-side {
+    color: var(--accent);
+  }
+  .visibility-control[data-state='hidden'],
+  .visibility-control[data-state='hidden'] .visibility-side {
+    color: var(--text-tertiary);
+  }
+  .visibility-control[data-state='hidden'] {
+    background: var(--surface-sunken);
+  }
+  .visibility-control[data-state='hidden'] .visibility-side {
+    text-decoration: line-through;
+  }
+  .visibility-control[data-partial='true'] {
+    background: var(--surface-tonal);
+  }
+  /* A hidden or dimmed row dims its letter too (navigator.css:198). */
+  .anatomy-tree .row:has(.row-main[data-hidden]) .visibility-side {
+    color: var(--text-tertiary);
+  }
+
+  /*
+   * Quiet at rest with a mouse. A group shows its count where its eyes will be and trades it for them
+   * on hover, focus inside the row, or a hidden part; a structure's keys are always drawn.
+   * Nothing moves, so names never reflow.
+   */
+  @media (hover: hover) and (pointer: fine) {
+    .anatomy-tree .row[aria-expanded]:hover {
+      background: var(--surface-hover);
+    }
+    /* A section's caption is not a control: no wash. */
+    .anatomy-tree .row:has(.section-label, .subgroup-label):hover {
+      background: transparent;
+    }
+    .visibility-control:hover:not(:disabled) {
+      background: var(--surface-tonal);
+      color: var(--text-primary);
+    }
+    .side-key:hover:not([aria-pressed='true']) {
+      background: var(--surface-tonal-hover);
+      color: var(--text-primary);
+    }
+    .tree-toggle-all:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+    .anatomy-tree .row[aria-expanded] .group-count {
+      position: absolute;
+      inset-inline-end: var(--panel-inset);
+      top: 50%;
+      padding: 0;
+      transform: translateY(-50%);
+    }
+    .anatomy-tree .row[aria-expanded] .visibility-control {
+      opacity: 0;
+    }
+    .anatomy-tree
+      .row:is(
+        :hover,
+        :focus-within,
+        :has(.visibility-control:is([data-state='hidden'], [data-partial='true']))
+      )[aria-expanded]
+      .group-count {
+      visibility: hidden;
+    }
+    .anatomy-tree
+      .row:is(
+        :hover,
+        :focus-within,
+        :has(.visibility-control:is([data-state='hidden'], [data-partial='true']))
+      )[aria-expanded]
+      .visibility-control {
+      opacity: 1;
+    }
+  }
+  /* After the hover rules, which share its weight: a held eye, key or command shows the press. */
+  .visibility-control:active:not(:disabled, :focus-visible),
+  .side-key:active:not(:focus-visible),
+  .tree-toggle-all:active:not(:focus-visible) {
+    background: var(--surface-pressed);
+    color: var(--text-primary);
+    transition-duration: 0s;
+  }
+  /* Touch keeps every eye, so the count has no place to trade with them: it follows its group's name. */
+  @media not ((hover: hover) and (pointer: fine)) {
+    .group-main .row-name {
+      flex: 0 1 auto;
+    }
+    /* A tablet's narrow panel beside three eyes leaves a name under a word's width: the count gives way,
+       and the row's own name still says it. */
+    .anatomy-tree .row[aria-expanded] > .cell.primary {
+      container-type: inline-size;
+    }
+    @container (max-width: 140px) {
+      .anatomy-tree .group-count {
+        display: none;
+      }
+    }
+  }
+
+  /*
+   * A finger is not a cursor: eyes and rows grow to 44 px wherever the pointer is coarse, tablets
+   * included, with no padding on top of the eye (phone.css:317-333).
+   */
+  @media (pointer: coarse) {
+    .anatomy-tree {
+      --eye-slot: 44px;
+      --side-key: 44px;
+      --row-height: 44px;
+      --control-height: 44px;
+    }
+    .visibility-control {
+      height: 44px;
+    }
+    .side-key {
+      min-height: 44px;
+    }
+    /* The 44px targets touch, as a group's eye slots do; the faces inside keep 16px apart. */
+    .anatomy-tree .row[aria-level='2'] {
+      column-gap: 0;
+    }
+    /* The key keeps its 28px face inside the 44px target, so two columns of them do not read as slabs. */
+    .side-key,
+    .anatomy-tree .row[data-selected='true'] .side-key:not([aria-pressed='true']) {
+      position: relative;
+      isolation: isolate;
+      border: 0;
+      background: transparent;
+    }
+    .side-key::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      z-index: -1;
+      border: 1px solid transparent;
+      border-radius: var(--radius-small);
+      background: var(--surface-tonal);
+    }
+    .anatomy-tree .row[data-selected='true'] .side-key::before {
+      background: var(--surface-tonal-hover);
+    }
+    .side-key[aria-pressed='true'],
+    .side-key[data-selected] {
+      background: transparent;
+    }
+    .anatomy-tree .row .side-key[aria-pressed='true']::before,
+    .side-key[data-selected]::before {
+      border-color: var(--accent);
+      background: var(--surface-base);
+    }
+    .anatomy-tree .row .side-key[data-state='hidden']::before {
+      background: transparent;
+    }
+    .anatomy-tree .row .side-key:active:not(:focus-visible) {
+      background: transparent;
+    }
+    .anatomy-tree .row .side-key:active:not(:focus-visible)::before {
+      background: var(--surface-pressed);
+    }
+    .anatomy-tree .row {
+      padding-block: 0;
+    }
+  }
+
+  /* Phone: a tighter caption, so the half detent shows rows rather than chrome (phone.css:23-25). */
+  @media (max-width: 800px), (max-height: 480px) and (orientation: landscape) {
+    .anatomy-tree .treegrid-block .section-label {
+      padding-block: 1px 0;
+    }
+    .anatomy-tree .row:has(.section-label) {
+      margin-top: 0;
+    }
+  }
+
+  /* The header: the scope beside the one command, wrapping under it when the panel is narrow. */
+  .tree-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  /* Expand all and the table download, at the row's end or together under the scope. */
+  .tree-commands {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    margin-inline-start: auto;
+  }
+  .tree-toggle-all {
+    flex: none;
+    height: auto;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    min-height: var(--control-height);
+    padding: 0 var(--space-2);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    line-height: var(--lh-caption);
+    white-space: nowrap;
+  }
+  /* The table download ends the row, reaching into the inset as the toggle did alone. */
+  .tree-download {
+    flex: none;
+    margin-inline: calc(-1 * var(--space-2));
+  }
+}
+
+@layer a11y {
+  /* Reduced motion: the chevron points the new way at once (a11y.css:13-15). */
+  @media (prefers-reduced-motion: reduce) {
+    .chevron {
+      transition: none;
+    }
+  }
+
+  /* Increased contrast: a hidden row's tertiary ink is already raised by the tokens; the state keeps its strike. */
+  @media (prefers-contrast: more) {
+    .anatomy-tree .row[aria-expanded] .visibility-control {
+      opacity: 1;
+    }
+    .anatomy-tree .row[aria-expanded] .group-count {
+      position: static;
+      transform: none;
+      visibility: visible;
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* The wash is dropped, so the selected row takes a system-colour edge (a11y.css:80). */
+    .anatomy-tree .row[data-selected='true'] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+    /* Opacity-hidden controls would stay invisible: show them, and give the state an edge. */
+    .anatomy-tree .row[aria-expanded] .visibility-control {
+      opacity: 1;
+    }
+    .anatomy-tree .row[aria-expanded] .group-count {
+      position: static;
+      transform: none;
+      visibility: visible;
+    }
+    .visibility-control {
+      border: 1px solid transparent;
+      forced-color-adjust: auto;
+    }
+    .side-key {
+      border-color: ButtonText;
+    }
+    .side-key[aria-pressed='true'],
+    .side-key[data-selected] {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .side-key[data-state='hidden'] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+    .visibility-control[data-state='hidden'] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+    .visibility-control[data-partial='true'] {
+      border-color: CanvasText;
+    }
+  }
+}

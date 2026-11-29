@@ -1,0 +1,203 @@
+/* Element-level rules that belong to no one component. */
+@layer elements {
+  /* Quantities keep the row's own face and size; tabular figures align them down a column. */
+  .measure {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Monospace only for what is copied rather than read: source ids, file names, voxel indices. */
+  .code {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+  }
+
+  /* Every search field's visible label, above it (decision 37: a placeholder is no label). */
+  .search-label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--lh-caption);
+  }
+
+  /* The one search field: navigation ground at rest, base ground and a teal edge while focused. Owners place its icons. */
+  input[type='search'] {
+    appearance: none;
+    width: 100%;
+    min-height: var(--control-height);
+    margin: 0;
+    padding: 0 36px 0 32px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-navigation);
+    font-size: var(--text-ui);
+    transition: border-color var(--ui-transition) var(--ease-ui);
+  }
+  input[type='search']::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+    display: none;
+  }
+  input[type='search']:focus {
+    border-color: var(--accent);
+    background-color: var(--surface-base);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    input[type='search']:hover:not(:focus, :disabled) {
+      border-color: var(--text-secondary);
+    }
+  }
+
+  /*
+   * Scroll edges, driven by the scroll itself. A scroller fades its last 12px while more lies below,
+   * and a list's head draws its rule once the list has moved 8px (`scroll-rule`, set by each head).
+   * Without scroll-driven animations nothing fades and the rule stays, as before.
+   */
+  @supports (animation-timeline: scroll()) {
+    .scroll-fade {
+      mask-position: top;
+      mask-repeat: no-repeat;
+      animation: scroll-fade linear both;
+      animation-timeline: scroll(self block);
+      animation-range: calc(100% - 12px) 100%;
+    }
+  }
+  /* A scroller with nothing to scroll has no timeline, and so no mask at all. */
+  @keyframes scroll-fade {
+    from {
+      mask-image: linear-gradient(to top, transparent, #000 12px);
+      mask-size: 100% 100%;
+    }
+    to {
+      mask-image: linear-gradient(to top, transparent, #000 12px);
+      mask-size: 100% calc(100% + 12px);
+    }
+  }
+  /*
+   * A plate with an edge and a shadow cannot be masked: both would fade with it. It draws its own
+   * ground over its last 16px instead, while more lies below. `--scroll-ground` is the plate's fill.
+   */
+  @supports (animation-timeline: scroll()) {
+    .scroll-edge::after {
+      content: '';
+      position: sticky;
+      bottom: 0;
+      display: block;
+      grid-column: 1 / -1;
+      height: 16px;
+      margin-top: -16px;
+      background: linear-gradient(to top, var(--scroll-ground), transparent);
+      opacity: 0;
+      pointer-events: none;
+      animation: scroll-edge linear both;
+      animation-timeline: scroll(nearest block);
+      animation-range: calc(100% - 16px) 100%;
+    }
+  }
+  /* Nothing to scroll, no timeline: the edge keeps its resting opacity, none. */
+  @keyframes scroll-edge {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes scroll-rule {
+    to {
+      border-bottom-color: var(--border-subtle);
+    }
+  }
+
+  /* A key is a thing you press, so it is drawn as one rather than quoted: a 20px cap. */
+  kbd {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+    text-align: center;
+    color: var(--text-secondary);
+    background: var(--surface-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-small);
+    box-shadow: inset 0 -1px 0 var(--border-subtle);
+  }
+  .key-range {
+    color: var(--text-tertiary);
+    font-size: var(--text-caption);
+    line-height: var(--lh-caption);
+  }
+
+  /* The panels' and dialogs' slider (RangeField, the MPR dialog's position): a 2 px track and a ringed thumb. */
+  .slider {
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    margin: var(--space-1) 0;
+    padding: 0;
+    background: transparent;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 2px;
+    background: var(--border-control);
+    border-radius: 1px;
+  }
+  .slider::-moz-range-track {
+    height: 2px;
+    background: var(--border-control);
+    border-radius: 1px;
+  }
+  .slider:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -6px;
+    background: var(--surface-base);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+  .slider::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    background: var(--surface-base);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+  }
+  .slider:disabled::-webkit-slider-runnable-track {
+    background: var(--border-subtle);
+  }
+  .slider:disabled::-moz-range-track {
+    background: var(--border-subtle);
+  }
+  .slider:disabled::-webkit-slider-thumb {
+    border-color: var(--border-control);
+  }
+  .slider:disabled::-moz-range-thumb {
+    border-color: var(--border-control);
+  }
+  @media (pointer: coarse) {
+    .slider {
+      height: 44px;
+      margin: 0;
+    }
+    .slider::-webkit-slider-thumb {
+      width: 20px;
+      height: 20px;
+      margin-top: -9px;
+    }
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

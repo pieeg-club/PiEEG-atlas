@@ -1,0 +1,30 @@
+.venv/
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+public/models/
+public/diffusion/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.blend1
+data/cache/
+data/nextbrain/
+# CDMD sub_013's recon-all tree stays in data/cache/freesurfer-subjects; its
+# completion marker and log stay local too.
+data/cdmd/scripts/*
+!data/cdmd/scripts/build-stamp.txt
+data/mni152/scripts/*
+!data/mni152/scripts/build-stamp.txt
+docs/_build/
+.wrangler/
+# Development notes (test rule catalogues) stay local; decision records are
+# tracked because docs and CI cite them.
+web/docs/*
+!web/docs/decisions/

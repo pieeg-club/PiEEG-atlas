@@ -1,0 +1,244 @@
+/* driver.css is unlayered, which would outrank every layer: it goes in under the features. */
+@import 'driver.js/dist/driver.css' layer(components);
+
+@layer features {
+  .driver-popover.guide-card {
+    --driver-popover-font-family: var(--font-ui);
+    box-sizing: border-box;
+    width: min(340px, calc(100vw - var(--space-8)));
+    min-width: 0;
+    max-width: none;
+    padding: var(--space-5);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--surface-base);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-popover);
+  }
+  /* Stepping aside from a panel the reader works in (tour.ts clearPanels); aside, its arrow would
+     point past the control, which keeps its ring. */
+  .driver-popover.guide-card {
+    transition: translate var(--ui-transition) var(--ease-ui);
+  }
+  .driver-popover.guide-card[data-entering] {
+    visibility: hidden;
+    transition: none;
+  }
+  .guide-card[data-aside] .driver-popover-arrow {
+    display: none;
+  }
+  .guide-card .driver-popover-title {
+    padding-right: var(--space-6);
+    font-size: var(--text-title);
+    font-weight: 600;
+    line-height: var(--lh-ui);
+  }
+  .guide-card .driver-popover-description {
+    margin-top: var(--space-2);
+    font-size: var(--text-ui);
+    line-height: var(--lh-ui);
+    text-wrap: pretty;
+  }
+  .guide-card .driver-popover-close-btn {
+    top: var(--space-3);
+    right: var(--space-3);
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-control);
+    color: var(--text-secondary);
+    font-size: 20px;
+    line-height: 28px;
+  }
+  /* The first card's language choice: each name in its own language, drawn as the segmented control. */
+  .guide-card .guide-languages {
+    display: flex;
+    width: fit-content;
+    gap: 2px;
+    margin-top: var(--space-4);
+    padding: 2px;
+    border-radius: var(--radius-control);
+    background: var(--surface-tonal);
+  }
+  .guide-card .guide-languages button {
+    min-height: calc(var(--control-height) - 4px);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--ui-transition) var(--ease-ui);
+  }
+  .guide-card .guide-languages button[aria-pressed='true'] {
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--thumb-ring);
+    cursor: default;
+  }
+  .guide-card .guide-languages button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  @media (pointer: coarse) {
+    .guide-card .guide-languages button {
+      min-height: 44px;
+    }
+  }
+  .guide-card .guide-rest {
+    display: block;
+    margin-top: var(--space-4);
+  }
+  /* Over a card that waits for the reader to act on the brain: an open ring, then a tick once done. */
+  .guide-card .guide-try {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+    color: var(--text-secondary);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--lh-ui);
+    transition: color var(--ui-transition) var(--ease-ui);
+  }
+  .guide-card .guide-try::before {
+    content: '';
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+  .guide-card[data-done] .guide-try {
+    color: var(--accent);
+  }
+  .guide-card[data-done] .guide-try::before {
+    width: 6px;
+    height: 11px;
+    margin: -3px 3px 0;
+    border-width: 0 2px 2px 0;
+    border-radius: 0;
+    rotate: 45deg;
+  }
+  .guide-card .driver-popover-footer {
+    margin-top: var(--space-5);
+    gap: var(--space-3);
+  }
+  .guide-card .driver-popover-progress-text {
+    color: var(--text-tertiary);
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+  .guide-card .driver-popover-navigation-btns {
+    gap: var(--space-2);
+  }
+  .guide-card .driver-popover-navigation-btns button + button {
+    margin-left: 0;
+  }
+  .guide-card .driver-popover-footer-btn {
+    min-height: var(--control-height);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    background: var(--surface-tonal);
+    color: var(--text-primary);
+    font-size: var(--text-ui);
+    line-height: var(--control-height);
+    text-shadow: none;
+    transition:
+      background-color var(--ui-transition) var(--ease-ui),
+      transform var(--press-transition) var(--ease-ui);
+  }
+  .guide-card .driver-popover-next-btn {
+    border-color: var(--primary-fill);
+    background: var(--primary-fill);
+    color: var(--primary-ink);
+  }
+  /* The first stop has no way back: the button goes rather than sitting greyed out. */
+  .guide-card .driver-popover-prev-btn.driver-popover-btn-disabled {
+    display: none !important;
+  }
+  .guide-card :is(.driver-popover-footer-btn, .driver-popover-close-btn):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .guide-card .driver-popover-footer-btn:active:not(:focus-visible) {
+    transform: scale(var(--press-scale));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .guide-card .driver-popover-footer-btn:hover {
+      background: var(--surface-tonal-hover);
+    }
+    .guide-card .driver-popover-next-btn:hover {
+      border-color: var(--primary-fill-hover);
+      background: var(--primary-fill-hover);
+    }
+    .guide-card .guide-languages button:hover:not([aria-pressed='true']) {
+      background: var(--surface-tonal-hover);
+      color: var(--text-primary);
+    }
+    .guide-card .driver-popover-close-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+  }
+
+  /* The arrow is one border of a zero box; only the side facing the target is drawn. */
+  .guide-card .driver-popover-arrow {
+    border: 6px solid transparent;
+  }
+  .guide-card .driver-popover-arrow-side-left {
+    border-left-color: var(--surface-base);
+  }
+  .guide-card .driver-popover-arrow-side-right {
+    border-right-color: var(--surface-base);
+  }
+  .guide-card .driver-popover-arrow-side-top {
+    border-top-color: var(--surface-base);
+  }
+  .guide-card .driver-popover-arrow-side-bottom {
+    border-bottom-color: var(--surface-base);
+  }
+
+  /* A stop dims nothing and lets every click through; a ring marks the control instead. The path's
+     opacity and pointer events are driver.js's inline styles. */
+  .driver-overlay path {
+    transition: opacity var(--dialog-transition) var(--ease-ui);
+  }
+  :root[data-guide-showing] .driver-overlay path {
+    opacity: 0 !important;
+  }
+  :root[data-guide-showing] :is(.driver-overlay, .driver-overlay path) {
+    pointer-events: none !important;
+  }
+  :root[data-guide-showing] .driver-active-element:not(canvas) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-control);
+  }
+  :root[data-guide-showing] #viewport .driver-active-element {
+    outline-color: var(--overlay-accent);
+  }
+  /* A panel, and the tab strip across its width, run to the window's edges, where a ring outside
+     them would be cut off: only one edge of the tabs' ring showed, as a stray rule. */
+  :root[data-guide-showing] :is(#workspace-panel, #sheet, .workspace-tabs).driver-active-element {
+    outline-offset: -2px;
+  }
+}
+
+@layer a11y {
+  /* The segmented control's edges where tones fall away (ChoiceGroup.svelte). */
+  @media (prefers-contrast: more) {
+    .guide-card .guide-languages {
+      box-shadow: inset 0 0 0 1px var(--border-control);
+    }
+  }
+  @media (forced-colors: active) {
+    .guide-card .guide-languages button[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}
