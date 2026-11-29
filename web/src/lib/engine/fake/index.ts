@@ -230,6 +230,7 @@ export function createFakeEngine(options: FakeEngineOptions): FakeEngine {
       {
         update() {},
         setMarkersVisible() {},
+        setPlacing() {},
         clear() {},
       },
       calls,

@@ -26,6 +26,7 @@
   import LesionPopover from '../../features/lesion/LesionPopover.svelte';
   import LiveEegPill from '../../features/eeg/LiveEegPill.svelte';
   import LiveEegPopover from '../../features/eeg/LiveEegPopover.svelte';
+  import LiveEegWorkbench from '../../features/eeg/LiveEegWorkbench.svelte';
   import Dock from '../../features/stage/Dock.svelte';
   import type { DockCommands } from '../../features/stage/dock-commands.ts';
   import { createFullscreen } from '../../features/stage/fullscreen.ts';
@@ -467,6 +468,7 @@
         lang={current.lang}
         onOpen={() => dock?.openLiveEeg()}
       />
+      <LiveEegWorkbench eeg={world.liveEeg} lang={current.lang} />
     {/if}
     <RegionNames
       engine={world.engine}

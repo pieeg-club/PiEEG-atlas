@@ -192,12 +192,6 @@ function designBandpass(order: number, lowHz: number, highHz: number, fs: number
     cdiv({ re: twoFs + s.re, im: s.im }, { re: twoFs - s.re, im: -s.im }),
   );
 
-  let gain = 1.0;
-  for (const s of poles) {
-    const mag = Math.hypot(twoFs - s.re, -s.im);
-    gain *= bw / mag;
-  }
-
   const used = new Uint8Array(zPoles.length);
   const sections: Biquad[] = [];
   for (let i = 0; i < zPoles.length; i++) {
@@ -245,13 +239,28 @@ function designBandpass(order: number, lowHz: number, highHz: number, fs: number
     }
   }
 
+  // Normalise passband gain to 1 at the geometric-mean centre frequency.
+  const wc = (2 * Math.PI * Math.sqrt(lowHz * highHz)) / fs;
+  const zinv: Complex = { re: Math.cos(-wc), im: Math.sin(-wc) };
+  const zinv2 = cmul(zinv, zinv);
+  let H: Complex = { re: 1, im: 0 };
+  for (const s of sections) {
+    const num = cadd(
+      cadd({ re: s.b0, im: 0 }, cmul({ re: s.b1, im: 0 }, zinv)),
+      cmul({ re: s.b2, im: 0 }, zinv2),
+    );
+    const den = cadd(
+      cadd({ re: 1, im: 0 }, cmul({ re: s.a1, im: 0 }, zinv)),
+      cmul({ re: s.a2, im: 0 }, zinv2),
+    );
+    H = cmul(H, cdiv(num, den));
+  }
+  const mag = Math.hypot(H.re, H.im);
+  const gain = mag > 0 ? 1 / mag : 1;
   if (sections.length > 0) {
-    const perSection = Math.pow(gain, 1 / sections.length);
-    for (const s of sections) {
-      s.b0 *= perSection;
-      s.b1 *= perSection;
-      s.b2 *= perSection;
-    }
+    sections[0]!.b0 *= gain;
+    sections[0]!.b1 *= gain;
+    sections[0]!.b2 *= gain;
   }
   return sections;
 }
@@ -390,99 +399,242 @@ export class FFTEngine {
     }
     return powers;
   }
+
+  /**
+   * Compute full PSD magnitudes (µV²/bin) and band powers for a windowed signal.
+   */
+  computeSpectrum(signal: Float64Array, outPsd?: Float64Array): {
+    powers: BandPowers;
+    psd: Float64Array;
+    freqRes: number;
+    dominantFreq: number;
+  } {
+    const powers = this.computeBandPowers(signal);
+    const halfN = this.size >> 1;
+    const psd = outPsd ?? new Float64Array(halfN);
+    let maxVal = 0;
+    let maxBin = 1;
+    for (let k = 0; k < halfN; k++) {
+      const mag = this.magnitudes[k]!;
+      const p = mag * mag;
+      psd[k] = p;
+      if (k >= 1 && p > maxVal) {
+        maxVal = p;
+        maxBin = k;
+      }
+    }
+    const freqRes = this.sampleRate / this.size;
+    return {
+      powers,
+      psd,
+      freqRes,
+      dominantFreq: maxBin * freqRes,
+    };
+  }
 }
 
 // ---------------------------------------------------------------------------
 // Multi-channel Signal Processor
 // ---------------------------------------------------------------------------
 
+export type ChannelQuality = 'good' | 'noisy' | 'flat' | 'railed';
+
 export interface SignalProcessorOptions {
   numChannels: number;
   sampleRate: number;
   filterEnabled?: boolean;
+  hampelEnabled?: boolean;
   lowcut?: number;
   highcut?: number;
   notchHz?: number | null;
   fftSize?: number;
+  waveformSeconds?: number;
+}
+
+export interface ChannelAnalysis {
+  metricValues: number[];
+  rmsValues: number[];
+  bandPowers: BandPowers[];
+  dominantFreqs: number[];
+  quality: ChannelQuality[];
+  meanPsd: Float64Array;
+  freqRes: number;
 }
 
 export class EegSignalProcessor {
   readonly numChannels: number;
   readonly sampleRate: number;
-  private readonly hampel: HampelFilter;
-  private readonly bandpass: BiquadCascade | null;
-  private readonly notch: BiquadCascade | null;
+  readonly fftSize: number;
+  private hampelEnabled: boolean;
+  private hampel: HampelFilter;
+  private bandpass: BiquadCascade | null = null;
+  private notch: BiquadCascade | null = null;
   private readonly rings: RingBuffer[];
+  private readonly waveRings: RingBuffer[];
   private readonly fft: FFTEngine;
   private readonly scratch: Float64Array;
+  private readonly psdScratch: Float64Array;
+  private readonly meanPsd: Float64Array;
 
   constructor(options: SignalProcessorOptions) {
     this.numChannels = options.numChannels;
     this.sampleRate = options.sampleRate;
-    const fftSize = options.fftSize ?? 256;
+    this.fftSize = options.fftSize ?? 256;
+    const waveSamples = Math.max(this.fftSize, Math.round((options.waveformSeconds ?? 4) * options.sampleRate));
 
-    const filterOn = options.filterEnabled ?? true;
-    const nyquist = options.sampleRate / 2;
-    const lowcut = Math.max(0.5, options.lowcut ?? 1.0);
-    const highcut = Math.min(nyquist - 1, options.highcut ?? 40.0);
-
+    this.hampelEnabled = options.hampelEnabled ?? true;
     this.hampel = new HampelFilter(options.numChannels);
-    this.bandpass =
-      filterOn && lowcut < highcut
-        ? new BiquadCascade(options.numChannels, designBandpass(4, lowcut, highcut, options.sampleRate))
-        : null;
-    this.notch =
-      filterOn && options.notchHz && options.notchHz < nyquist
-        ? new BiquadCascade(options.numChannels, [designNotch(options.notchHz, 30, options.sampleRate)])
-        : null;
+    this.rings = Array.from({ length: options.numChannels }, () => new RingBuffer(this.fftSize));
+    this.waveRings = Array.from({ length: options.numChannels }, () => new RingBuffer(waveSamples));
+    this.fft = new FFTEngine(this.fftSize, options.sampleRate);
+    this.scratch = new Float64Array(this.fftSize);
+    this.psdScratch = new Float64Array(this.fftSize >> 1);
+    this.meanPsd = new Float64Array(this.fftSize >> 1);
 
-    this.rings = Array.from({ length: options.numChannels }, () => new RingBuffer(fftSize));
-    this.fft = new FFTEngine(fftSize, options.sampleRate);
-    this.scratch = new Float64Array(fftSize);
+    this.configureFilters({
+      filterEnabled: options.filterEnabled ?? true,
+      hampelEnabled: this.hampelEnabled,
+      lowcut: options.lowcut ?? 1.0,
+      highcut: options.highcut ?? 40.0,
+      notchHz: options.notchHz === undefined ? 60.0 : options.notchHz,
+    });
   }
 
-  pushSample(channels: readonly number[]): void {
+  configureFilters(cfg: {
+    filterEnabled: boolean;
+    hampelEnabled: boolean;
+    lowcut: number;
+    highcut: number;
+    notchHz: number | null;
+  }): void {
+    this.hampelEnabled = cfg.hampelEnabled;
+    const nyquist = this.sampleRate / 2;
+    const lowcut = Math.max(0.5, cfg.lowcut);
+    const highcut = Math.min(nyquist - 1, cfg.highcut);
+
+    this.bandpass =
+      cfg.filterEnabled && lowcut < highcut
+        ? new BiquadCascade(this.numChannels, designBandpass(4, lowcut, highcut, this.sampleRate))
+        : null;
+    this.notch =
+      cfg.filterEnabled && cfg.notchHz && cfg.notchHz < nyquist
+        ? new BiquadCascade(this.numChannels, [designNotch(cfg.notchHz, 30, this.sampleRate)])
+        : null;
+  }
+
+  pushSample(channels: readonly number[]): number[] {
     const n = Math.min(channels.length, this.numChannels);
+    const filtered = new Array<number>(this.numChannels);
     for (let ch = 0; ch < n; ch++) {
       let v = channels[ch]!;
       if (!Number.isFinite(v)) v = 0;
-      v = this.hampel.processSample(ch, v);
+      if (this.hampelEnabled) v = this.hampel.processSample(ch, v);
       if (this.bandpass) v = this.bandpass.processSample(ch, v);
       if (this.notch) v = this.notch.processSample(ch, v);
       this.rings[ch]!.push(v);
+      this.waveRings[ch]!.push(v);
+      filtered[ch] = v;
     }
+    for (let ch = n; ch < this.numChannels; ch++) filtered[ch] = 0;
+    return filtered;
   }
 
   ready(): boolean {
     return this.rings[0]?.isFull() ?? false;
   }
 
+  getWaveform(ch: number, out?: Float64Array): Float64Array {
+    const ring = this.waveRings[ch];
+    if (!ring) return out ?? new Float64Array(0);
+    return ring.toArray(out);
+  }
+
+  get waveformCapacity(): number {
+    return this.waveRings[0]?.size ?? 0;
+  }
+
   computeMetrics(metric: MetricId): number[] {
-    const values = new Array<number>(this.numChannels);
+    return this.analyze(metric).metricValues;
+  }
+
+  analyze(metric: MetricId, enabledMask?: readonly boolean[]): ChannelAnalysis {
+    const metricValues = new Array<number>(this.numChannels);
+    const rmsValues = new Array<number>(this.numChannels);
+    const bandPowers = new Array<BandPowers>(this.numChannels);
+    const dominantFreqs = new Array<number>(this.numChannels);
+    const quality = new Array<ChannelQuality>(this.numChannels);
+    this.meanPsd.fill(0);
+
+    let activeCount = 0;
+    let freqRes = this.sampleRate / this.fftSize;
+
     for (let ch = 0; ch < this.numChannels; ch++) {
       const ring = this.rings[ch]!;
       if (ring.count === 0) {
-        values[ch] = 0;
+        metricValues[ch] = 0;
+        rmsValues[ch] = 0;
+        bandPowers[ch] = { delta: 0, theta: 0, alpha: 0, beta: 0, gamma: 0 };
+        dominantFreqs[ch] = 0;
+        quality[ch] = 'flat';
         continue;
       }
+
       ring.toArray(this.scratch);
-      if (metric === 'rms') {
-        let sumSq = 0;
-        const count = ring.count;
-        for (let i = 0; i < count; i++) {
-          const v = this.scratch[i]!;
-          sumSq += v * v;
-        }
-        values[ch] = Math.sqrt(sumSq / count);
-      } else {
-        const powers = this.fft.computeBandPowers(this.scratch);
-        if (metric === 'focus_ratio') {
-          values[ch] = powers.beta / Math.max(0.05, powers.alpha + powers.theta);
-        } else {
-          values[ch] = powers[metric];
+      let sumSq = 0;
+      let maxAbs = 0;
+      const count = ring.count;
+      for (let i = 0; i < count; i++) {
+        const v = this.scratch[i]!;
+        sumSq += v * v;
+        const av = Math.abs(v);
+        if (av > maxAbs) maxAbs = av;
+      }
+      const rms = Math.sqrt(sumSq / count);
+      rmsValues[ch] = rms;
+
+      // Zero-pad tail if ring isn't full yet so FFT behaves cleanly.
+      for (let i = count; i < this.fftSize; i++) this.scratch[i] = 0;
+
+      const spec = this.fft.computeSpectrum(this.scratch, this.psdScratch);
+      bandPowers[ch] = spec.powers;
+      dominantFreqs[ch] = spec.dominantFreq;
+      freqRes = spec.freqRes;
+
+      if (rms < 0.25) quality[ch] = 'flat';
+      else if (maxAbs > 450 || rms > 160) quality[ch] = 'railed';
+      else if (rms > 75) quality[ch] = 'noisy';
+      else quality[ch] = 'good';
+
+      if (!enabledMask || enabledMask[ch] !== false) {
+        activeCount++;
+        for (let k = 0; k < this.meanPsd.length; k++) {
+          this.meanPsd[k] += this.psdScratch[k]!;
         }
       }
+
+      if (metric === 'rms') {
+        metricValues[ch] = rms;
+      } else if (metric === 'focus_ratio') {
+        metricValues[ch] = spec.powers.beta / Math.max(0.05, spec.powers.alpha + spec.powers.theta);
+      } else {
+        metricValues[ch] = spec.powers[metric];
+      }
     }
-    return values;
+
+    if (activeCount > 0) {
+      for (let k = 0; k < this.meanPsd.length; k++) {
+        this.meanPsd[k] /= activeCount;
+      }
+    }
+
+    return {
+      metricValues,
+      rmsValues,
+      bandPowers,
+      dominantFreqs,
+      quality,
+      meanPsd: this.meanPsd,
+      freqRes,
+    };
   }
 }

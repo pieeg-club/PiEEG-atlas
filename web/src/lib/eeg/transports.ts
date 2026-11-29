@@ -7,6 +7,7 @@
  */
 
 import { createMockEegSource, type MockEegSource, type MockPreset } from '../core/eeg/mock.ts';
+import type { Vec3 } from '../types/index.ts';
 
 export type TransportKind = 'mock' | 'ble' | 'serial' | 'websocket';
 export type BleDeviceKind = 'ironbci-8' | 'ironbci-16' | 'octopus-16';
@@ -22,6 +23,7 @@ export interface ActiveTransport {
   readonly kind: TransportKind;
   disconnect(): Promise<void>;
   setMockPreset?(preset: MockPreset): void;
+  setMockSites?(siteKeys: readonly string[], siteDirs: readonly Vec3[]): void;
 }
 
 export function isWebBluetoothSupported(): boolean {
@@ -37,7 +39,12 @@ export function isWebSerialSupported(): boolean {
 // ---------------------------------------------------------------------------
 
 export function connectMockTransport(
-  options: { numChannels: number; preset: MockPreset; siteKeys?: readonly string[] },
+  options: {
+    numChannels: number;
+    preset: MockPreset;
+    siteKeys?: readonly string[];
+    siteDirs?: readonly Vec3[];
+  },
   callbacks: TransportCallbacks,
 ): ActiveTransport {
   const source: MockEegSource = createMockEegSource({
@@ -45,6 +52,7 @@ export function connectMockTransport(
     sampleRate: 250,
     preset: options.preset,
     siteKeys: options.siteKeys,
+    siteDirs: options.siteDirs,
   });
 
   callbacks.onConnected({
@@ -60,6 +68,9 @@ export function connectMockTransport(
     setMockPreset(preset: MockPreset) {
       source.setPreset(preset);
     },
+    setMockSites(siteKeys: readonly string[], siteDirs: readonly Vec3[]) {
+      source.setSites(siteKeys, siteDirs);
+    },
     async disconnect() {
       source.stop();
       callbacks.onDisconnected();
@@ -71,26 +82,63 @@ export function connectMockTransport(
 // 2. Web Bluetooth transport (IronBCI-8 / IronBCI-16 / Octopus-16)
 // ---------------------------------------------------------------------------
 
+// IronBCI-8 / IronBCI-16 (ADS1299, EAREEG firmware family)
 const IRONBCI_SERVICE_UUID = '0000fe40-cc7a-482a-984a-7f2ed5b3e58f';
 const IRONBCI_NOTIFY_UUID = '0000fe42-8e22-4541-9d4c-21edae82ed19';
-const OCTOPUS_SERVICE_UUID = '0000ff00-0000-1000-8000-00805f9b34fb';
-const OCTOPUS_NOTIFY_UUID = '0000ff01-0000-1000-8000-00805f9b34fb';
-
 const ADS1299_VREF = 4.5;
-const ADS1299_FULL_SCALE = 16_777_215;
+const ADS1299_FULL_SCALE = 16_777_215; // 2^24 - 1
 const ADS1299_SIGN_BIT = 0x800000;
 
-function decodeSigned24Be(view: DataView, offset: number): number {
-  let raw = (view.getUint8(offset) << 16) | (view.getUint8(offset + 1) << 8) | view.getUint8(offset + 2);
-  if (raw & ADS1299_SIGN_BIT) raw -= 16_777_216;
-  return raw;
+// Octopus-16 (dual ADS131M08, ESP32-S3 firmware, 51-byte 0xA0..0xC0 packets)
+const OCTOPUS_SERVICE_UUID = '4fafc201-1fb5-459e-8fcc-c5c9c331914b';
+const OCTOPUS_NOTIFY_UUID = 'beb5483e-36e1-4688-b7f5-ea07361b26a8';
+const OCTOPUS_PACKET_SIZE = 51;
+const OCTOPUS_START_MARKER = 0xa0;
+const OCTOPUS_END_MARKER = 0xc0;
+const OCTOPUS_DATA_OFFSET = 2;
+const ADS131M08_UV_SCALE = (1.2 / 4.0 / 8_388_607.0) * 1_000_000;
+
+export function parseIronBciSamples(bytes: Uint8Array, numChannels: number): number[][] {
+  const bytesPerSample = numChannels * 3;
+  if (bytes.length < bytesPerSample) return [];
+  const sampleCount = Math.floor(bytes.length / bytesPerSample);
+  const samples: number[][] = [];
+  for (let s = 0; s < sampleCount; s++) {
+    const base = s * bytesPerSample;
+    const channels = new Array<number>(numChannels);
+    for (let ch = 0; ch < numChannels; ch++) {
+      const off = base + ch * 3;
+      let raw = (bytes[off]! << 16) | (bytes[off + 1]! << 8) | bytes[off + 2]!;
+      if (raw >= ADS1299_SIGN_BIT) raw -= ADS1299_FULL_SCALE + 1;
+      const uv = 1_000_000 * ADS1299_VREF * (raw / ADS1299_FULL_SCALE);
+      channels[ch] = Math.round(uv * 100) / 100;
+    }
+    samples.push(channels);
+  }
+  return samples;
 }
 
-function ads1299ToUv(raw: number): number {
-  return (raw / ADS1299_FULL_SCALE) * ADS1299_VREF * 1e6 / 24;
+export function parseOctopusSamples(bytes: Uint8Array): number[][] {
+  if (bytes.length < OCTOPUS_PACKET_SIZE) return [];
+  const samples: number[][] = [];
+  for (let base = 0; base + OCTOPUS_PACKET_SIZE <= bytes.length; base += OCTOPUS_PACKET_SIZE) {
+    if (bytes[base] !== OCTOPUS_START_MARKER || bytes[base + OCTOPUS_PACKET_SIZE - 1] !== OCTOPUS_END_MARKER) {
+      break;
+    }
+    const channels = new Array<number>(16);
+    for (let ch = 0; ch < 16; ch++) {
+      const off = base + OCTOPUS_DATA_OFFSET + ch * 3;
+      let raw = (bytes[off]! << 16) | (bytes[off + 1]! << 8) | bytes[off + 2]!;
+      if (raw >= ADS1299_SIGN_BIT) raw -= ADS1299_FULL_SCALE + 1;
+      channels[ch] = Math.round(raw * ADS131M08_UV_SCALE * 100) / 100;
+    }
+    samples.push(channels);
+  }
+  return samples;
 }
 
 interface MinimalBleCharacteristic {
+  readonly uuid?: string;
   value: DataView | null;
   startNotifications(): Promise<MinimalBleCharacteristic>;
   stopNotifications(): Promise<MinimalBleCharacteristic>;
@@ -99,12 +147,14 @@ interface MinimalBleCharacteristic {
 }
 interface MinimalBleService {
   getCharacteristic(uuid: string): Promise<MinimalBleCharacteristic>;
+  getCharacteristics?(): Promise<MinimalBleCharacteristic[]>;
 }
 interface MinimalBleServer {
   connected: boolean;
   connect(): Promise<MinimalBleServer>;
   disconnect(): void;
   getPrimaryService(uuid: string): Promise<MinimalBleService>;
+  getPrimaryServices?(): Promise<MinimalBleService[]>;
 }
 interface MinimalBleDevice {
   readonly name?: string;
@@ -138,8 +188,27 @@ export async function connectBleTransport(
 
   const device = await bt.requestDevice(
     isOctopus
-      ? { filters: [{ services: [OCTOPUS_SERVICE_UUID] }, { namePrefix: 'Octopus' }], optionalServices: [OCTOPUS_SERVICE_UUID] }
-      : { filters: [{ services: [IRONBCI_SERVICE_UUID] }, { namePrefix: 'IronBCI' }, { namePrefix: 'EAREEG' }], optionalServices: [IRONBCI_SERVICE_UUID] },
+      ? {
+          filters: [
+            { services: [OCTOPUS_SERVICE_UUID] },
+            { namePrefix: 'PiEEG' },
+            { namePrefix: 'bioron' },
+            { namePrefix: 'Octopos' },
+            { namePrefix: 'Octopus' },
+          ],
+          optionalServices: [OCTOPUS_SERVICE_UUID],
+        }
+      : {
+          filters: [
+            { services: [IRONBCI_SERVICE_UUID] },
+            { namePrefix: 'EAREEG' },
+            { namePrefix: 'IronBCI' },
+            { namePrefix: 'IRONBCI' },
+            { namePrefix: 'PiEEG' },
+            { namePrefix: 'PIEEG' },
+          ],
+          optionalServices: [IRONBCI_SERVICE_UUID],
+        },
   );
 
   if (!device.gatt) {
@@ -147,32 +216,43 @@ export async function connectBleTransport(
   }
 
   const server = await device.gatt.connect();
-  const service = await server.getPrimaryService(serviceUuid);
-  const characteristic = await service.getCharacteristic(notifyUuid);
+  let characteristic: MinimalBleCharacteristic | null = null;
+  try {
+    const service = await server.getPrimaryService(serviceUuid);
+    characteristic = await service.getCharacteristic(notifyUuid);
+  } catch {
+    if (server.getPrimaryServices) {
+      const services = await server.getPrimaryServices();
+      for (const service of services) {
+        if (!service.getCharacteristics) continue;
+        const chars = await service.getCharacteristics();
+        characteristic = chars.find((c) => c.uuid === notifyUuid) ?? null;
+        if (characteristic) break;
+      }
+    }
+  }
+  if (!characteristic) {
+    throw new Error(`Notify characteristic ${notifyUuid} not found on device.`);
+  }
 
-  const bytesPerSample = numChannels * 3;
   let closed = false;
 
   const onValueChanged = () => {
-    const view = characteristic.value;
-    if (!view || view.byteLength < bytesPerSample) return;
-    const sampleCount = Math.floor(view.byteLength / bytesPerSample);
+    const view = characteristic!.value;
+    if (!view) return;
+    const bytes = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
+    const samples = isOctopus ? parseOctopusSamples(bytes) : parseIronBciSamples(bytes, numChannels);
+    if (!samples.length) return;
     const now = Date.now() / 1000;
-    for (let s = 0; s < sampleCount; s++) {
-      const base = s * bytesPerSample;
-      const channels = new Array<number>(numChannels);
-      for (let ch = 0; ch < numChannels; ch++) {
-        const raw = decodeSigned24Be(view, base + ch * 3);
-        channels[ch] = ads1299ToUv(raw);
-      }
-      callbacks.onSample(channels, now);
+    for (const sample of samples) {
+      callbacks.onSample(sample, now);
     }
   };
 
   const onDisconnected = () => {
     if (closed) return;
     closed = true;
-    characteristic.removeEventListener('characteristicvaluechanged', onValueChanged);
+    characteristic!.removeEventListener('characteristicvaluechanged', onValueChanged);
     device.removeEventListener('gattserverdisconnected', onDisconnected);
     callbacks.onDisconnected('Bluetooth device disconnected');
   };
@@ -184,7 +264,7 @@ export async function connectBleTransport(
   callbacks.onConnected({
     numChannels,
     sampleRate: 250,
-    deviceName: device.name || deviceKind,
+    deviceName: device.name || (isOctopus ? 'Octopus-16' : deviceKind),
     prefiltered: false,
   });
 
@@ -193,10 +273,10 @@ export async function connectBleTransport(
     async disconnect() {
       if (closed) return;
       closed = true;
-      characteristic.removeEventListener('characteristicvaluechanged', onValueChanged);
+      characteristic!.removeEventListener('characteristicvaluechanged', onValueChanged);
       device.removeEventListener('gattserverdisconnected', onDisconnected);
       try {
-        await characteristic.stopNotifications();
+        await characteristic!.stopNotifications();
       } catch {
         // Ignore stop errors if already disconnected.
       }
@@ -207,16 +287,47 @@ export async function connectBleTransport(
 }
 
 // ---------------------------------------------------------------------------
-// 3. Web Serial transport (IronBCI-32 @ 921600 baud)
+// 3. Web Serial transport (IronBCI-32 @ 921600 baud, auto-detected trailer)
 // ---------------------------------------------------------------------------
 
 const SERIAL_START_BYTE = 0xa0;
 const SERIAL_END_BYTE = 0xc0;
 const SERIAL_CHANNELS = 32;
-const SERIAL_FRAME_BYTES = 1 + 1 + SERIAL_CHANNELS * 3 + 1; // 99 bytes
+const SERIAL_DATA_BYTES = SERIAL_CHANNELS * 3;
+const SERIAL_MIN_FRAME_BYTES = 1 + 1 + SERIAL_DATA_BYTES + 1; // 99
+const SERIAL_MAX_FRAME_BYTES = SERIAL_MIN_FRAME_BYTES + 32;
 const AD7771_VREF = 2.5;
 const AD7771_GAIN = 8.0;
 const AD7771_FULL_SCALE = 8_388_607;
+const AD7771_SCALE_UV = (AD7771_VREF / AD7771_FULL_SCALE / AD7771_GAIN) * 1_000_000;
+
+export function detectSerialFrameSize(buf: readonly number[]): number | null {
+  const starts: number[] = [];
+  for (let i = 1; i < buf.length; i++) {
+    if (buf[i] === SERIAL_START_BYTE && buf[i - 1] === SERIAL_END_BYTE) {
+      starts.push(i);
+      if (starts.length >= 3) {
+        const dLast = starts[starts.length - 1]! - starts[starts.length - 2]!;
+        const dPrev = starts[starts.length - 2]! - starts[starts.length - 3]!;
+        if (dLast === dPrev && dLast >= SERIAL_MIN_FRAME_BYTES && dLast <= SERIAL_MAX_FRAME_BYTES) {
+          return dLast;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+export function decodeSerialFrame(frame: readonly number[]): number[] {
+  const channels = new Array<number>(SERIAL_CHANNELS);
+  for (let ch = 0; ch < SERIAL_CHANNELS; ch++) {
+    const offset = 2 + ch * 3;
+    let raw = (frame[offset]! << 16) | (frame[offset + 1]! << 8) | frame[offset + 2]!;
+    if (raw & 0x800000) raw -= 16_777_216;
+    channels[ch] = Math.round(raw * AD7771_SCALE_UV * 100) / 100;
+  }
+  return channels;
+}
 
 export async function connectSerialTransport(
   callbacks: TransportCallbacks,
@@ -240,7 +351,9 @@ export async function connectSerialTransport(
 
   let closed = false;
   const reader = port.readable?.getReader();
-  const ring: number[] = [];
+  const rx: number[] = [];
+  let frameSize: number | null = null;
+  let dropped = 0;
 
   callbacks.onConnected({
     numChannels: SERIAL_CHANNELS,
@@ -256,26 +369,33 @@ export async function connectSerialTransport(
         const { value, done } = await reader.read();
         if (done) break;
         if (!value) continue;
-        for (let i = 0; i < value.length; i++) ring.push(value[i]!);
+        for (let i = 0; i < value.length; i++) rx.push(value[i]!);
+        if (rx.length > 16384) rx.splice(0, rx.length - 8192);
 
-        while (ring.length >= SERIAL_FRAME_BYTES) {
-          if (ring[0] !== SERIAL_START_BYTE) {
-            ring.shift();
-            continue;
+        if (frameSize === null) {
+          frameSize = detectSerialFrameSize(rx);
+          if (frameSize === null) continue;
+        }
+
+        let start = -1;
+        for (let i = 0; i < rx.length; i++) {
+          if (rx[i] === SERIAL_START_BYTE && (i === 0 || rx[i - 1] === SERIAL_END_BYTE)) {
+            start = i;
+            break;
           }
-          if (ring[SERIAL_FRAME_BYTES - 1] !== SERIAL_END_BYTE) {
-            ring.shift();
-            continue;
+        }
+        if (start < 0) continue;
+        if (start > 0) rx.splice(0, start);
+
+        while (frameSize !== null && rx.length >= frameSize) {
+          if (rx[0] !== SERIAL_START_BYTE || rx[frameSize - 1] !== SERIAL_END_BYTE) {
+            dropped++;
+            rx.shift();
+            if (dropped % 64 === 0) frameSize = null;
+            break;
           }
-          const channels = new Array<number>(SERIAL_CHANNELS);
-          for (let ch = 0; ch < SERIAL_CHANNELS; ch++) {
-            const offset = 2 + ch * 3;
-            let raw = (ring[offset]! << 16) | (ring[offset + 1]! << 8) | ring[offset + 2]!;
-            if (raw & 0x800000) raw -= 16_777_216;
-            channels[ch] = ((raw / AD7771_FULL_SCALE) * AD7771_VREF * 1e6) / AD7771_GAIN;
-          }
-          ring.splice(0, SERIAL_FRAME_BYTES);
-          callbacks.onSample(channels, Date.now() / 1000);
+          const frame = rx.splice(0, frameSize);
+          callbacks.onSample(decodeSerialFrame(frame), Date.now() / 1000);
         }
       }
     } catch (err) {

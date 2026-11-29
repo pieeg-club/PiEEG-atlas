@@ -415,14 +415,27 @@ export const createEngine: CreateEngine = async (options: EngineOptions): Promis
       onSelect: (id, hit) =>
         events.emit('pick', { id, point: hit && worldToRas(anatomicalPoint(hit)) }),
       onFocusPoint: stage.focusWorldPoint,
-      placing: () => (lesion.placing || probing) && !reference.active,
-      onPlace: (hit) =>
-        probing
-          ? events.emit('visualFieldPoint', {
-              reading: atlas.visualFieldAt(hit),
-              visualArea: atlas.visualAreaAt(hit),
-            })
-          : events.emit('lesionPoint', { point: worldToRas(anatomicalPoint(hit)) }),
+      placing: () => (lesion.placing || probing || liveEeg.placing) && !reference.active,
+      onPlace: (hit) => {
+        if (liveEeg.placing) {
+          const point = worldToRas(anatomicalPoint(hit));
+          const regionId = (hit.object?.userData?.['region_id'] as string | undefined) ?? null;
+          events.emit('eegPlacementPoint', {
+            point,
+            dir: liveEeg.directionFromRas(point),
+            regionId,
+          });
+          return;
+        }
+        if (probing) {
+          events.emit('visualFieldPoint', {
+            reading: atlas.visualFieldAt(hit),
+            visualArea: atlas.visualAreaAt(hit),
+          });
+          return;
+        }
+        events.emit('lesionPoint', { point: worldToRas(anatomicalPoint(hit)) });
+      },
     });
     cleanups.push(() => picker.dispose());
 

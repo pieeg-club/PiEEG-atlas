@@ -129,6 +129,7 @@ export interface EngineEvents {
   tractsVisibility: undefined;
   /** While the lesion is being placed, a click met the brain or a cut face here, in RAS millimetres. */
   lesionPoint: { point: Vec3 };
+  eegPlacementPoint: { point: Vec3; dir: Vec3; regionId: string | null };
   /**
    * While the visual field is probed, a click met the brain: its predicted reading, or null outside V1–V3,
    * and the named visual area there, or null outside all of them.
@@ -724,9 +725,16 @@ export interface EngineMapSlot {
 }
 
 /** Live EEG cortical heatmap and 3D electrode markers. */
+export interface LiveEegUpdateOptions {
+  display: MapDisplay;
+  sigmaMm?: number;
+  selectedChannel?: number | null;
+}
+
 export interface EngineLiveEeg {
-  update(sites: readonly ElectrodeSite[], values: readonly number[], display: MapDisplay): void;
+  update(sites: readonly ElectrodeSite[], values: readonly number[], options: LiveEegUpdateOptions): void;
   setMarkersVisible(visible: boolean): void;
+  setPlacing(placing: boolean): void;
   clear(): void;
 }
 

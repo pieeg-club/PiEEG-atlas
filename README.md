@@ -34,13 +34,14 @@ Click the **Offline access** button in the top masthead to save the app and 3D d
 
 ## Live EEG Heatmap (Web-First)
 
-Open **Live EEG** from the bottom stage dock to stream real-time scalp-projected band power (`Delta`, `Theta`, `Alpha`, `Beta`, `Gamma`, `Focus Ratio`, or `RMS`) directly onto the 3D cortical surface and cut planes, alongside reactive 3D 10-20 electrode markers and a floating stage pill for quick band switching, pause/resume, and disconnect:
+Open **Live EEG** from the bottom stage dock to stream real-time scalp-projected band power (`Delta`, `Theta`, `Alpha`, `Beta`, `Gamma`, `Focus Ratio`, or `RMS`) directly onto the 3D cortical surface and cut planes, alongside raycasted 3D electrode markers, a floating stage pill, and a collapsible **Researcher Workbench**:
 
 - **JS Mock** (built-in, no hardware or server required): live-switchable 8, 16, or 32 channels with brain-state presets (`Relaxed Alpha`, `Focused Beta`, `Drowsy Theta`, `Balanced`).
-- **Web Bluetooth** (Chrome/Edge): direct connection to `IronBCI-8`, `IronBCI-16`, or `Octopus-16`.
-- **Web Serial** (Chrome/Edge): direct USB serial connection to `IronBCI-32` (`921600` baud).
+- **Web Bluetooth** (Chrome/Edge): direct connection to `Octopus-16` (51-byte `0xA0..0xC0` ADS131M08 packets), `IronBCI-8`, or `IronBCI-16` (ADS1299).
+- **Web Serial** (Chrome/Edge): direct USB serial connection to `IronBCI-32` (`921600` baud, auto-detected frame size).
 - **PiEEG-server WebSocket** (optional): connect to `ws://localhost:1616` (or a custom WebSocket URL) for Raspberry Pi SPI PiEEG or Jetson Nano JNEEG hardware.
-- **Montage & Display**: per-channel 10-20 site reassignment (persisted in `localStorage`), live channel power meters, color scales (`Red-Yellow`, `Green-Magenta`), opacity, and auto-scale or manual max.
+- **Montage & 3D Placement**: choose `Octopus-16 Patch` (16-pin honeycomb coin with anatomical presets, rotation, spread, and 2D pin pad map), `10-20 / 10-10 Scalp`, `PiEEG XR-8`, or `PiEEG XR-16`, or click directly on the 3D cortex to place the Octopus-16 patch or any individual channel (persisted in `localStorage`).
+- **Researcher Workbench**: live multi-channel µV waveforms, FFT PSD spectrum (`0-60 Hz`), per-channel signal quality and enable/disable toggles, live DSP filter controls (Hampel, Butterworth bandpass, 50/60 Hz notch), event markers, and CSV export.
 
 > **Note:** The cortical heatmap is a scalp-projected topographic interpolation for visualization and education, not inverse source localization.
 
