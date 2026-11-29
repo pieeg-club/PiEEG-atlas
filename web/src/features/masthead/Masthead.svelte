@@ -134,7 +134,6 @@
 <header id="masthead" {...{ [OWN_KEYS_ATTRIBUTE]: '' }}>
   <a class="skip-link" href="#viewport" onclick={skip}>{header.skipToModel}</a>
   <div class="identity">
-    <span class="brand-mark" aria-hidden="true">{@render iconGraphic('brand')}</span>
     <h1 class="brand">PiEEG Atlas</h1>
   </div>
   {@render data?.()}
@@ -484,20 +483,8 @@
         padding: env(safe-area-inset-top) max(var(--space-1), env(safe-area-inset-right)) 0
           calc(var(--space-4) + env(safe-area-inset-left));
       }
-      .brand {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
       .identity {
         align-self: center;
-      }
-      .brand-mark {
-        width: 22px;
-        height: 22px;
       }
       .masthead-end {
         gap: 0;
