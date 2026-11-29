@@ -24,6 +24,8 @@ npm run dev
 
 To point at a different S3 bucket, CDN, or local classroom mirror, copy `web/.env.example` to `web/.env` and set `VITE_DATA_BASE_URL`.
 
+Vercel Web Analytics (`@vercel/analytics`) is enabled in [`web/src/main.ts`](web/src/main.ts) for deployments on Vercel.
+
 ## Offline Access & PWA
 
 Click the **Offline access** button in the top masthead to save the app and 3D datasets for offline use (like offline maps):
