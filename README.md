@@ -1,10 +1,15 @@
-# PiEEG Atlas (Modified from Planum)
+# PiEEG Atlas
 <img width="1919" height="994" alt="image" src="https://github.com/user-attachments/assets/849ff69e-f1e1-43b4-9827-d13ccf1c201d" />
 
 
 > **Open-Source Attribution**: PiEEG Atlas is built upon **[Planum](https://github.com/JoshuaDuq/planumatlas)** by **Joshua Duquette** ([DOI: 10.5281/zenodo.24428325](https://doi.org/10.5281/zenodo.24428325), `RRID:SCR_029332`), distributed under the **[GNU AGPL-3.0-or-later](LICENSE)**. All underlying neuroimaging datasets retain their original scientific licenses as documented in [`NOTICE`](NOTICE) and the in-app **Provenance** dialog.
 
-An interactive 3D human brain atlas for neuroanatomy education and research, where cortical and deep parcellations, white-matter tractography, and published functional and clinical findings are read on the same anatomy.
+## About
+
+An interactive 3D human brain atlas for neuroanatomy education, research, and live browser-based EEG brainwave visualization, forked from **[Planum](https://github.com/JoshuaDuq/planumatlas)**. It combines cortical and deep parcellations, white-matter tractography, linked MRI sections, published functional and clinical findings, and real-time scalp-projected EEG heatmaps on the same 3D anatomy.
+
+> [!IMPORTANT]
+> PiEEG Atlas is for research and education. It is not a medical device and must not inform diagnosis, treatment, or any other clinical decision.
 
 ## Quick Start (S3 / CDN Backed, Zero Local Blobs)
 
@@ -29,3 +34,14 @@ Open **Live EEG** from the bottom stage dock to stream real-time scalp-projected
 - **Montage & Display**: per-channel 10-20 site reassignment (persisted in `localStorage`), live channel power meters, color scales (`Red-Yellow`, `Green-Magenta`), opacity, and auto-scale or manual max.
 
 > **Note:** The cortical heatmap is a scalp-projected topographic interpolation for visualization and education, not inverse source localization.
+
+## Citation
+
+If you use the underlying atlas in research or teaching, please cite Planum:
+
+- **Duquette, J.** *Planum* (`RRID:SCR_029332`). Zenodo, [10.5281/zenodo.24428325](https://doi.org/10.5281/zenodo.24428325).
+
+## Licence and Data Terms
+
+- Code is licensed under **[GNU AGPL-3.0-or-later](LICENSE)**.
+- Underlying neuroimaging datasets retain their original scientific licenses as documented in [`NOTICE`](NOTICE) and the in-app **Provenance** dialog.
