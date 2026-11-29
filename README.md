@@ -1,4 +1,6 @@
 # PiEEG Atlas (Modified from Planum)
+<img width="1919" height="994" alt="image" src="https://github.com/user-attachments/assets/849ff69e-f1e1-43b4-9827-d13ccf1c201d" />
+
 
 > **Open-Source Attribution**: PiEEG Atlas is built upon **[Planum](https://github.com/JoshuaDuq/planumatlas)** by **Joshua Duquette** ([DOI: 10.5281/zenodo.24428325](https://doi.org/10.5281/zenodo.24428325), `RRID:SCR_029332`), distributed under the **[GNU AGPL-3.0-or-later](LICENSE)**. All underlying neuroimaging datasets retain their original scientific licenses as documented in [`NOTICE`](NOTICE) and the in-app **Provenance** dialog.
 
