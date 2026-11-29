@@ -1,0 +1,14 @@
+pyproject.toml
+uv.lock
+brain_model/
+tests/
+scripts/*.py
+scripts/*.sh
+scripts/*.sbatch
+scripts/freesurfer/
+web/node_modules/
+web/dist/
+web/e2e/
+web/test/
+docs/_build/
+.venv/

@@ -28,3 +28,5 @@ docs/_build/
 # tracked because docs and CI cite them.
 web/docs/*
 !web/docs/decisions/
+
+.vercel
