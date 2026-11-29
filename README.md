@@ -23,6 +23,15 @@ npm run dev
 
 To point at a different S3 bucket, CDN, or local classroom mirror, copy `web/.env.example` to `web/.env` and set `VITE_DATA_BASE_URL`.
 
+## Offline Access & PWA
+
+Click the **Offline access** button in the top masthead to save the app and 3D datasets for offline use (like offline maps):
+
+- **Current anatomy**: caches the app shell (`index.html`, JS/CSS bundles, manifest, and icons) plus all meshes and parcellations for the active anatomy.
+- **Full atlas**: caches the entire ~650 MB published dataset across all anatomies, borders, and diffusion tractography volumes.
+- **Progress & management**: shows live byte/file progress, supports cancelling in-flight downloads, requests persistent browser storage, and lets you clear the offline cache at any time.
+- **Installable PWA**: includes `public/manifest.webmanifest` so the atlas can be installed as a standalone app and opened offline via the Service Worker navigation fallback.
+
 ## Live EEG Heatmap (Web-First)
 
 Open **Live EEG** from the bottom stage dock to stream real-time scalp-projected band power (`Delta`, `Theta`, `Alpha`, `Beta`, `Gamma`, `Focus Ratio`, or `RMS`) directly onto the 3D cortical surface and cut planes, alongside reactive 3D 10-20 electrode markers and a floating stage pill for quick band switching, pause/resume, and disconnect:
