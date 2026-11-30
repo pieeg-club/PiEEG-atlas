@@ -269,7 +269,7 @@ export function createScene(
 
     void overlayRoot;
     const session = await xrSystem.requestSession(mode, {
-      optionalFeatures: ['local-floor', 'local', 'hand-tracking', 'bounded-floor'],
+      optionalFeatures: ['hit-test', 'local-floor', 'local', 'hand-tracking', 'bounded-floor'],
     });
 
     const hasFloorSpace = await session
@@ -290,6 +290,7 @@ export function createScene(
       setArBackground(false);
       renderer.setAnimationLoop(null);
       looping = false;
+      motion.applyViewOffset();
       setSize();
       invalidate();
       onEnd?.();
@@ -302,7 +303,10 @@ export function createScene(
 
     session.addEventListener('end', cleanup, { once: true });
     xrActive = true;
+    looping = false;
+    renderer.setAnimationLoop(null);
     controls.enabled = false;
+    camera.clearViewOffset();
     if (mode === 'immersive-ar') {
       setArBackground(true);
     }
@@ -310,13 +314,13 @@ export function createScene(
     renderer.xr.setReferenceSpaceType(hasFloorSpace ? 'local-floor' : 'local');
     await renderer.xr.setSession(session);
 
-    lab = createXrLab(renderer, scene, camera, mode, hasFloorSpace, {
+    lab = createXrLab(renderer, scene, camera, session, mode, hasFloorSpace, {
       ...hooks,
       onExit: () => void stopSession(),
     });
 
-    renderer.setAnimationLoop(() => {
-      lab?.update();
+    renderer.setAnimationLoop((_time, frame) => {
+      lab?.update(frame);
       renderer.render(scene, camera);
     });
 

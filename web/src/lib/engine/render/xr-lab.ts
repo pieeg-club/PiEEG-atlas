@@ -1,7 +1,6 @@
 import {
   BufferGeometry,
   CanvasTexture,
-  Color,
   DoubleSide,
   Float32BufferAttribute,
   Group,
@@ -39,7 +38,7 @@ export interface XrLabHooks {
 }
 
 interface PanelButton {
-  id: 'recenter' | 'rotate' | 'scale-down' | 'scale-up' | 'exit';
+  id: 'place' | 'rotate' | 'scale-down' | 'scale-up' | 'exit';
   label: string;
   x: number;
   y: number;
@@ -53,8 +52,8 @@ const PANEL_WORLD_W = 0.36;
 const PANEL_WORLD_H = (PANEL_WORLD_W * PANEL_H) / PANEL_W;
 
 const BUTTONS: readonly PanelButton[] = [
-  { id: 'recenter', label: 'Recenter', x: 28, y: 344, w: 126, h: 48 },
-  { id: 'rotate', label: 'Rotate', x: 164, y: 344, w: 110, h: 48 },
+  { id: 'place', label: 'Move', x: 28, y: 344, w: 118, h: 48 },
+  { id: 'rotate', label: 'Rotate', x: 156, y: 344, w: 118, h: 48 },
   { id: 'scale-down', label: '−', x: 284, y: 344, w: 68, h: 48 },
   { id: 'scale-up', label: '+', x: 362, y: 344, w: 68, h: 48 },
   { id: 'exit', label: 'Exit XR', x: 444, y: 344, w: 168, h: 48 },
@@ -62,14 +61,16 @@ const BUTTONS: readonly PanelButton[] = [
 
 /**
  * Minimal, less-is-more Mixed Reality lab for PiEEG Atlas:
- * - Anchors the brain in front of the user with a pinch-to-place grab ring.
- * - Supports Quest hand-tracking pinch, controllers, and phone tap (`select`).
+ * - Uses WebXR hit-test reticle (like ar-buddy) to place & anchor the brain on any surface,
+ *   with automatic fallback in front of the user when hit-test is unavailable.
+ * - Uses local sphere hand models for Quest hand-tracking pinch + controller rays.
  * - Shows a clean floating spatial glass panel when a brain region is pinched.
  */
 export function createXrLab(
   renderer: WebGLRenderer,
   scene: Scene,
   camera: Camera,
+  session: XRSession,
   mode: 'immersive-ar' | 'immersive-vr',
   hasFloorSpace: boolean,
   hooks: XrLabHooks = {},
@@ -79,23 +80,52 @@ export function createXrLab(
 
   // Move existing scene objects (except camera) under anchor so they move/scale together.
   const moved: Object3D[] = scene.children.filter((child) => child !== camera);
-  for (const child of moved) anchor.add(child);
-  scene.add(anchor);
-
   const brainGroup = new Group();
   brainGroup.name = 'xr-brain-pivot';
   for (const child of moved) brainGroup.add(child);
   anchor.add(brainGroup);
+  scene.add(anchor);
+
+  let placed = mode === 'immersive-vr';
+  let placingMode = false;
+  let reticleValid = false;
+  let surfaceFound = false;
 
   const defaultY = hasFloorSpace ? 1.15 : -0.05;
-  const defaultZ = -0.58;
-  anchor.position.set(0, defaultY, defaultZ);
+  anchor.position.set(0, defaultY, -0.58);
 
   let scale = 1;
   let autoRotate = false;
   let selected: XrRegionInfo | null = null;
   let lastPoint: Vec3 | null = null;
   let hoveredButton: PanelButton['id'] | null = null;
+
+  // --- Hit-test reticle (ar-buddy pattern) ---
+  const reticle = new Mesh(
+    new RingGeometry(0.06, 0.085, 36).rotateX(-Math.PI / 2),
+    new MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, side: DoubleSide }),
+  );
+  reticle.matrixAutoUpdate = false;
+  reticle.visible = false;
+  scene.add(reticle);
+
+  const localSpace = renderer.xr.getReferenceSpace();
+  let hitTestSource: XRHitTestSource | null = null;
+  if (mode === 'immersive-ar') {
+    void session
+      .requestReferenceSpace('viewer')
+      .then((viewerSpace) =>
+        (
+          session as XRSession & {
+            requestHitTestSource?: (o: { space: XRReferenceSpace }) => Promise<XRHitTestSource>;
+          }
+        ).requestHitTestSource?.({ space: viewerSpace }),
+      )
+      .then((source) => {
+        if (source) hitTestSource = source;
+      })
+      .catch(() => {});
+  }
 
   // --- Floating Glass Spatial Panel ---
   const canvas = document.createElement('canvas');
@@ -118,28 +148,6 @@ export function createXrLab(
   panelMesh.rotation.y = -0.24;
   anchor.add(panelMesh);
 
-  // --- Minimal Grab Ring below the brain for pinch-and-place ---
-  const grabRing = new Mesh(
-    new RingGeometry(0.055, 0.072, 36),
-    new MeshBasicMaterial({
-      color: 0x38bdf8,
-      transparent: true,
-      opacity: 0.72,
-      side: DoubleSide,
-    }),
-  );
-  grabRing.rotation.x = -Math.PI / 2;
-  grabRing.position.set(0, -0.19, 0);
-  anchor.add(grabRing);
-
-  // Invisible larger hit target around the grab ring so pinching it is effortless.
-  const grabHit = new Mesh(
-    new SphereGeometry(0.1, 16, 12),
-    new MeshBasicMaterial({ visible: false }),
-  );
-  grabHit.position.copy(grabRing.position);
-  anchor.add(grabHit);
-
   // Cursor dot showing where the active ray lands.
   const cursorDot = new Mesh(
     new SphereGeometry(0.007, 12, 12),
@@ -157,7 +165,6 @@ export function createXrLab(
   function renderPanel() {
     ctx.clearRect(0, 0, PANEL_W, PANEL_H);
 
-    // Translucent dark-glass card
     drawRoundedRect(2, 2, PANEL_W - 4, PANEL_H - 4, 24);
     ctx.fillStyle = 'rgba(10, 16, 28, 0.86)';
     ctx.fill();
@@ -170,21 +177,36 @@ export function createXrLab(
     ctx.font = '600 18px system-ui, -apple-system, sans-serif';
     ctx.fillText('PiEEG ATLAS', 28, 42);
 
-    const badgeText = mode === 'immersive-ar' ? 'MIXED REALITY' : 'VR LAB';
+    const badgeText = placingMode
+      ? 'AIM SURFACE & PINCH'
+      : mode === 'immersive-ar'
+        ? 'MIXED REALITY'
+        : 'VR LAB';
     ctx.font = '600 14px system-ui, -apple-system, sans-serif';
     const badgeW = ctx.measureText(badgeText).width + 24;
     drawRoundedRect(PANEL_W - badgeW - 28, 20, badgeW, 30, 15);
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.fillStyle = placingMode ? 'rgba(56, 189, 248, 0.3)' : 'rgba(56, 189, 248, 0.16)';
     ctx.fill();
     ctx.fillStyle = '#7dd3fc';
     ctx.fillText(badgeText, PANEL_W - badgeW - 16, 40);
 
-    // Divider
     ctx.fillStyle = 'rgba(148, 163, 184, 0.18)';
     ctx.fillRect(28, 64, PANEL_W - 56, 1);
 
-    // Region Info Body
-    if (selected) {
+    if (placingMode) {
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 26px system-ui, -apple-system, sans-serif';
+      ctx.fillText('Place in your room', 28, 134);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '400 19px system-ui, -apple-system, sans-serif';
+      ctx.fillText(
+        surfaceFound
+          ? 'Surface detected — pinch to anchor the brain here.'
+          : 'Look at a table or floor, or pinch to place ahead.',
+        28,
+        178,
+      );
+    } else if (selected) {
       ctx.fillStyle = '#f8fafc';
       ctx.font = '700 30px system-ui, -apple-system, sans-serif';
       const title = selected.label.length > 30 ? `${selected.label.slice(0, 29)}…` : selected.label;
@@ -205,7 +227,7 @@ export function createXrLab(
 
       ctx.fillStyle = '#64748b';
       ctx.font = '400 17px system-ui, -apple-system, sans-serif';
-      ctx.fillText('Pinch another region to inspect · Drag ring below to place', 28, 284);
+      ctx.fillText('Pinch another region to inspect · Move to re-anchor', 28, 284);
     } else {
       ctx.fillStyle = '#e2e8f0';
       ctx.font = '600 26px system-ui, -apple-system, sans-serif';
@@ -215,13 +237,14 @@ export function createXrLab(
       ctx.font = '400 19px system-ui, -apple-system, sans-serif';
       ctx.fillText('Point with your hand or controller and pinch', 28, 174);
       ctx.fillText('to inspect cortical & subcortical anatomy.', 28, 204);
-      ctx.fillText('Drag the cyan ring below the brain to place it.', 28, 256);
+      ctx.fillText('Use Move below to place on a desk or floor.', 28, 256);
     }
 
-    // Bottom action pills
     for (const btn of BUTTONS) {
       const isActive =
-        (btn.id === 'rotate' && autoRotate) || hoveredButton === btn.id;
+        (btn.id === 'rotate' && autoRotate) ||
+        (btn.id === 'place' && placingMode) ||
+        hoveredButton === btn.id;
       const isExit = btn.id === 'exit';
       drawRoundedRect(btn.x, btn.y, btn.w, btn.h, 14);
       ctx.fillStyle = isExit
@@ -256,13 +279,13 @@ export function createXrLab(
   const tempMatrix = new Matrix4();
   const rayOrigin = new Vector3();
   const rayDir = new Vector3();
+  const reticlePos = new Vector3();
+  const camPos = new Vector3();
+  const hitMatrix = new Matrix4();
   const handFactory = new XRHandModelFactory();
 
   const xrInputs: Object3D[] = [];
   const controllers: Group[] = [];
-  let draggingCtrl: Group | null = null;
-  const dragOffset = new Vector3();
-  const dragDistance = { value: 0.6 };
 
   function controllerRay(ctrl: Object3D): Ray {
     tempMatrix.identity().extractRotation(ctrl.matrixWorld);
@@ -284,20 +307,36 @@ export function createXrLab(
     return { btn, point: hit.point };
   }
 
-  function recenter() {
-    const camPos = new Vector3().setFromMatrixPosition(camera.matrixWorld);
-    const camDir = new Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-    camDir.y = 0;
-    if (camDir.lengthSq() < 1e-4) camDir.set(0, 0, -1);
-    camDir.normalize();
-    anchor.position.copy(camPos).addScaledVector(camDir, 0.58);
-    anchor.position.y = Math.max(0.4, camPos.y - 0.08);
-    anchor.lookAt(camPos.x, anchor.position.y, camPos.z);
+  function placeAtReticleOrAhead() {
+    camPos.setFromMatrixPosition(camera.matrixWorld);
+    if (reticleValid) {
+      reticlePos.setFromMatrixPosition(reticle.matrix);
+      anchor.position.set(reticlePos.x, reticlePos.y + 0.18, reticlePos.z);
+    } else {
+      const camDir = new Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+      camDir.y = 0;
+      if (camDir.lengthSq() < 1e-4) camDir.set(0, 0, -1);
+      camDir.normalize();
+      anchor.position.copy(camPos).addScaledVector(camDir, 0.58);
+      anchor.position.y = Math.max(0.4, camPos.y - 0.08);
+    }
+    const yaw = Math.atan2(camPos.x - anchor.position.x, camPos.z - anchor.position.z);
+    anchor.rotation.set(0, yaw, 0);
+    placed = true;
+    placingMode = false;
+    reticle.visible = false;
+    renderPanel();
   }
 
   function handleAction(id: PanelButton['id']) {
-    if (id === 'recenter') {
-      recenter();
+    if (id === 'place') {
+      if (mode === 'immersive-ar' && hitTestSource) {
+        placingMode = !placingMode;
+        if (!placingMode) reticle.visible = false;
+        renderPanel();
+      } else {
+        placeAtReticleOrAhead();
+      }
     } else if (id === 'rotate') {
       autoRotate = !autoRotate;
       renderPanel();
@@ -312,6 +351,26 @@ export function createXrLab(
     }
   }
 
+  function handleSelectRay(ray: Ray) {
+    const { btn } = hitPanelButton(ray);
+    if (btn) {
+      handleAction(btn.id);
+      return;
+    }
+
+    if (placingMode) {
+      placeAtReticleOrAhead();
+      return;
+    }
+
+    const picked = hooks.pickBrain?.(ray);
+    if (picked) {
+      lastPoint = picked.point;
+      selected = hooks.regionInfo?.(picked.id) ?? { id: picked.id, label: picked.id };
+      renderPanel();
+    }
+  }
+
   for (let i = 0; i < 2; i++) {
     const ctrl = renderer.xr.getController(i);
     const lineGeo = new BufferGeometry();
@@ -322,44 +381,8 @@ export function createXrLab(
     );
     ctrl.add(line);
 
-    ctrl.addEventListener('selectstart', () => {
-      const ray = controllerRay(ctrl);
-
-      // 1. Panel buttons
-      const { btn } = hitPanelButton(ray);
-      if (btn) {
-        handleAction(btn.id);
-        return;
-      }
-
-      // 2. Grab ring -> start placing/moving the brain
-      raycaster.ray.copy(ray);
-      const grabHits = raycaster.intersectObject(grabHit, false);
-      if (grabHits.length) {
-        draggingCtrl = ctrl;
-        dragDistance.value = grabHits[0]!.distance;
-        const targetPos = ray.origin.clone().addScaledVector(ray.direction, dragDistance.value);
-        dragOffset.copy(anchor.position).sub(targetPos);
-        (grabRing.material as MeshBasicMaterial).color.setHex(0x7dd3fc);
-        (grabRing.material as MeshBasicMaterial).opacity = 1;
-        return;
-      }
-
-      // 3. Brain region pinch
-      const picked = hooks.pickBrain?.(ray);
-      if (picked) {
-        lastPoint = picked.point;
-        selected = hooks.regionInfo?.(picked.id) ?? { id: picked.id, label: picked.id };
-        renderPanel();
-      }
-    });
-
-    ctrl.addEventListener('selectend', () => {
-      if (draggingCtrl === ctrl) {
-        draggingCtrl = null;
-        (grabRing.material as MeshBasicMaterial).color.setHex(0x38bdf8);
-        (grabRing.material as MeshBasicMaterial).opacity = 0.72;
-      }
+    ctrl.addEventListener('select', () => {
+      handleSelectRay(controllerRay(ctrl));
     });
 
     scene.add(ctrl);
@@ -367,45 +390,73 @@ export function createXrLab(
     xrInputs.push(ctrl);
 
     const hand = renderer.xr.getHand(i);
-    hand.add(handFactory.createHandModel(hand, 'mesh'));
+    hand.add(handFactory.createHandModel(hand, 'spheres'));
     scene.add(hand);
     xrInputs.push(hand);
   }
 
+  const onSessionSelect = (event: XRInputSourceEvent) => {
+    const source = event.inputSource;
+    if (source.targetRayMode === 'screen' && event.frame && localSpace) {
+      const pose = event.frame.getPose(source.targetRaySpace, localSpace);
+      if (pose) {
+        hitMatrix.fromArray(pose.transform.matrix);
+        const origin = new Vector3().setFromMatrixPosition(hitMatrix);
+        const dir = new Vector3(0, 0, -1)
+          .applyMatrix4(new Matrix4().extractRotation(hitMatrix))
+          .normalize();
+        handleSelectRay(new Ray(origin, dir));
+      }
+    }
+  };
+  session.addEventListener('select', onSessionSelect);
+
   let lastTime = performance.now();
 
-  function update() {
+  function update(frame?: XRFrame) {
     const now = performance.now();
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
 
-    if (autoRotate && !draggingCtrl) {
+    if (placingMode && frame && hitTestSource && localSpace) {
+      const results = (
+        frame as XRFrame & {
+          getHitTestResults?: (s: XRHitTestSource) => XRHitTestResult[];
+        }
+      ).getHitTestResults?.(hitTestSource);
+      if (results && results.length > 0) {
+        const pose = results[0]!.getPose(localSpace);
+        if (pose) {
+          hitMatrix.fromArray(pose.transform.matrix);
+          reticle.matrix.copy(hitMatrix);
+          reticle.visible = true;
+          reticleValid = true;
+          if (!surfaceFound) {
+            surfaceFound = true;
+            renderPanel();
+          }
+        }
+      } else {
+        reticleValid = false;
+        reticle.visible = false;
+      }
+    } else if (!placingMode) {
+      reticle.visible = false;
+    }
+
+    if (autoRotate && placed) {
       brainGroup.rotation.y += dt * 0.45;
     }
 
-    if (draggingCtrl) {
-      const ray = controllerRay(draggingCtrl);
-      anchor.position.copy(ray.origin).addScaledVector(ray.direction, dragDistance.value).add(dragOffset);
-    }
-
-    // Hover feedback for panel buttons & cursor dot
     let nextHover: PanelButton['id'] | null = null;
     cursorDot.visible = false;
     for (const ctrl of controllers) {
-      if (!ctrl.visible) continue;
       const ray = controllerRay(ctrl);
       const { btn, point } = hitPanelButton(ray);
       if (point) {
         cursorDot.position.copy(point);
         cursorDot.visible = true;
         if (btn) nextHover = btn.id;
-        break;
-      }
-      raycaster.ray.copy(ray);
-      const gHit = raycaster.intersectObject(grabHit, false);
-      if (gHit.length) {
-        cursorDot.position.copy(gHit[0]!.point);
-        cursorDot.visible = true;
         break;
       }
       const bHit = hooks.pickBrain?.(ray);
@@ -422,21 +473,22 @@ export function createXrLab(
   }
 
   function dispose() {
+    session.removeEventListener('select', onSessionSelect);
+    hitTestSource?.cancel?.();
     for (const child of moved) {
       scene.add(child);
     }
     for (const input of xrInputs) {
       scene.remove(input);
     }
+    scene.remove(reticle);
     scene.remove(cursorDot);
     scene.remove(anchor);
+    reticle.geometry.dispose();
+    (reticle.material as MeshBasicMaterial).dispose();
     panelMesh.geometry.dispose();
     (panelMesh.material as MeshBasicMaterial).dispose();
     texture.dispose();
-    grabRing.geometry.dispose();
-    (grabRing.material as MeshBasicMaterial).dispose();
-    grabHit.geometry.dispose();
-    (grabHit.material as MeshBasicMaterial).dispose();
     cursorDot.geometry.dispose();
     (cursorDot.material as MeshBasicMaterial).dispose();
   }
