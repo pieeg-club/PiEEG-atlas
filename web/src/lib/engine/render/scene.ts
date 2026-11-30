@@ -1,4 +1,4 @@
-import { Color, NeutralToneMapping, NoToneMapping, PerspectiveCamera, Scene } from 'three';
+import { Color, Group, NeutralToneMapping, NoToneMapping, PerspectiveCamera, Scene } from 'three';
 import type { Box3, Object3D, Plane, Vector3 } from 'three';
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { token } from './tokens.ts';
@@ -9,8 +9,6 @@ import type { FitScale } from './camera-views.ts';
 import { createCameraMotion } from './camera-motion.ts';
 import { outline, themeOutlines, warmOutlines } from './outline-passes.ts';
 import { createRenderer } from './renderer.ts';
-import { createXrLab } from './xr-lab.ts';
-import type { XrLabHooks } from './xr-lab.ts';
 import type { SnapshotOptions } from '../../types/index.ts';
 
 // How long a camera moved by a gesture must rest before the full-resolution frame is drawn.
@@ -133,11 +131,7 @@ export interface EngineScene {
   ): { canvas: HTMLCanvasElement; ratio: number };
   setMriAppearance(active: boolean): void;
   setArBackground(transparent: boolean): void;
-  startXrSession(
-    overlayRoot: HTMLElement,
-    onEnd?: () => void,
-    hooks?: Omit<XrLabHooks, 'onExit'>,
-  ): Promise<(() => Promise<void>) | null>;
+  startXrSession(overlayRoot: HTMLElement, onEnd?: () => void): Promise<(() => Promise<void>) | null>;
   dispose(): void;
 }
 
@@ -252,7 +246,6 @@ export function createScene(
   async function startXrSession(
     overlayRoot: HTMLElement,
     onEnd?: () => void,
-    hooks: Omit<XrLabHooks, 'onExit'> = {},
   ): Promise<(() => Promise<void>) | null> {
     if (!xrSystem) return null;
 
@@ -269,7 +262,7 @@ export function createScene(
 
     void overlayRoot;
     const session = await xrSystem.requestSession(mode, {
-      optionalFeatures: ['hit-test', 'local-floor', 'local', 'hand-tracking', 'bounded-floor'],
+      optionalFeatures: ['local-floor', 'local'],
     });
 
     const hasFloorSpace = await session
@@ -277,13 +270,18 @@ export function createScene(
       .then(() => true)
       .catch(() => false);
 
-    let lab: ReturnType<typeof createXrLab> | null = null;
+    const moved = scene.children.filter((child) => child !== camera);
+    const xrAnchor = new Group();
+    xrAnchor.position.set(0, hasFloorSpace ? 1.15 : -0.05, -0.58);
+    for (const child of moved) xrAnchor.add(child);
+    scene.add(xrAnchor);
+
     let cleaned = false;
     const cleanup = () => {
       if (cleaned) return;
       cleaned = true;
-      lab?.dispose();
-      lab = null;
+      for (const child of moved) scene.add(child);
+      scene.remove(xrAnchor);
       renderer.xr.enabled = false;
       xrActive = false;
       controls.enabled = true;
@@ -294,11 +292,6 @@ export function createScene(
       setSize();
       invalidate();
       onEnd?.();
-    };
-
-    const stopSession = async () => {
-      if (!cleaned) await session.end().catch(() => {});
-      cleanup();
     };
 
     session.addEventListener('end', cleanup, { once: true });
@@ -314,17 +307,14 @@ export function createScene(
     renderer.xr.setReferenceSpaceType(hasFloorSpace ? 'local-floor' : 'local');
     await renderer.xr.setSession(session);
 
-    lab = createXrLab(renderer, scene, camera, session, mode, hasFloorSpace, {
-      ...hooks,
-      onExit: () => void stopSession(),
-    });
-
-    renderer.setAnimationLoop((_time, frame) => {
-      lab?.update(frame);
+    renderer.setAnimationLoop(() => {
       renderer.render(scene, camera);
     });
 
-    return stopSession;
+    return async () => {
+      if (!cleaned) await session.end().catch(() => {});
+      cleanup();
+    };
   }
 
   function setMriAppearance(active: boolean) {
