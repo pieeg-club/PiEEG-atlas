@@ -146,7 +146,10 @@
 <header id="masthead" {...{ [OWN_KEYS_ATTRIBUTE]: '' }}>
   <a class="skip-link" href="#viewport" onclick={skip}>{header.skipToModel}</a>
   <div class="identity">
-    <h1 class="brand">Atlas</h1>
+    <a class="brand-link" href="https://pieeg.com"><h1 class="brand">PiEEG Atlas</h1></a>
+    <a class="brand-fork" href={UPSTREAM_PLANUM_HREF} target="_blank" rel="noreferrer">
+      fork from Planum
+    </a>
   </div>
   {@render data?.()}
   <div class="masthead-end">
@@ -337,9 +340,29 @@
       grid-row: 1;
       display: flex;
       flex: none;
-      align-items: center;
-      gap: var(--space-2);
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 0;
       align-self: stretch;
+    }
+    .brand-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-fork {
+      font-size: 0.6875rem;
+      line-height: 1.1;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color var(--ui-transition) var(--ease-ui);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .brand-fork:hover {
+        color: var(--text-secondary);
+        text-decoration: underline;
+      }
     }
     .brand-mark {
       display: flex;
@@ -355,7 +378,7 @@
     .brand {
       font-size: var(--text-brand);
       font-weight: 600;
-      line-height: var(--lh-title);
+      line-height: 1.15;
       letter-spacing: -0.02em;
       white-space: nowrap;
     }

@@ -1,16 +1,16 @@
-# Atlas
+# PiEEG Atlas
 <img width="3826" height="1978" alt="image" src="https://github.com/user-attachments/assets/d82173e5-5f91-4a63-88f2-4ea58a790331" />
 
 
 
-> **Open-Source Attribution**: Atlas is built upon **[Planum](https://github.com/JoshuaDuq/planumatlas)** by **Joshua Duquette** ([DOI: 10.5281/zenodo.24428325](https://doi.org/10.5281/zenodo.24428325), `RRID:SCR_029332`), distributed under the **[GNU AGPL-3.0-or-later](LICENSE)**. All underlying neuroimaging datasets retain their original scientific licenses as documented in [`NOTICE`](NOTICE) and the in-app **Provenance** dialog.
+> PiEEG Atlas is built upon **[Planum](https://github.com/JoshuaDuq/planumatlas)** by **Joshua Duquette** ([DOI: 10.5281/zenodo.24428325](https://doi.org/10.5281/zenodo.24428325), `RRID:SCR_029332`), distributed under the **[GNU AGPL-3.0-or-later](LICENSE)**. All underlying neuroimaging datasets retain their original scientific licenses as documented in [`NOTICE`](NOTICE) and the in-app **Provenance** dialog.
 
 ## About
 
 An interactive 3D human brain atlas for neuroanatomy education, research, and live browser-based EEG brainwave visualization, forked from **[Planum](https://github.com/JoshuaDuq/planumatlas)**. It combines cortical and deep parcellations, white-matter tractography, linked MRI sections, published functional and clinical findings, and real-time scalp-projected EEG heatmaps on the same 3D anatomy.
 
 > [!IMPORTANT]
-> Atlas is for research and education. It is not a medical device and must not inform diagnosis, treatment, or any other clinical decision.
+> PiEEG Atlas is for research and education. It is not a medical device and must not inform diagnosis, treatment, or any other clinical decision.
 
 ## Quick Start (S3 / CDN Backed, Zero Local Blobs)
 
