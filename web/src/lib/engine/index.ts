@@ -667,7 +667,34 @@ export const createEngine: CreateEngine = async (options: EngineOptions): Promis
       },
       invalidate: scene.invalidate,
       setArBackground: scene.setArBackground,
-      startXrSession: scene.startXrSession,
+      startXrSession: (overlayRoot, onEnd) =>
+        scene.startXrSession(overlayRoot, onEnd, {
+          pickBrain: (ray) => {
+            if (reference.active) return null;
+            const hit = sections.intersect(ray);
+            if (!hit) return null;
+            const id = sections.pick(ray);
+            if (!id) return null;
+            const point = worldToRas(anatomicalPoint(hit));
+            events.emit('pick', { id, point });
+            return { id, point, distance: hit.distance };
+          },
+          regionInfo: (id) => {
+            const region = atlas.manifest.regions[id];
+            if (!region) return { id, label: id };
+            const hemi =
+              region.hemisphere === 'L'
+                ? 'Left hemisphere'
+                : region.hemisphere === 'R'
+                  ? 'Right hemisphere'
+                  : 'Midline';
+            return {
+              id,
+              label: region.label,
+              subtitle: `${hemi} · ${region.kind}`,
+            };
+          },
+        }),
       captureSnapshot: (crop, options) => scene.captureSnapshot(crop, options),
       dispose() {
         if (disposed) return;
