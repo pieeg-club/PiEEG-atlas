@@ -39,6 +39,7 @@
   import type { Language, SessionState } from '../../lib/types/index.ts';
   import ChoiceGroup from '../../lib/ui/ChoiceGroup.svelte';
   import { OWN_KEYS_ATTRIBUTE } from '../../lib/core/keyboard.ts';
+  import { iconGraphic } from '../../lib/ui/IconButton.svelte';
   import { bindRoving } from '../../lib/ui/roving.ts';
   import type { DockCommands } from './dock-commands.ts';
   import DisplayPopover from './DisplayPopover.svelte';
@@ -214,6 +215,12 @@
 
   export function openLiveEeg() {
     liveEegOpen = true;
+  }
+
+  export function toggleLiveEeg() {
+    const button = tools?.querySelector<HTMLElement>('.stage-tool[data-tool="live-eeg"]');
+    if (button) button.click();
+    else liveEegOpen = !liveEegOpen;
   }
 
   /** The first tool left, or the model once the tract reference takes them all; runs before they hide. */
@@ -467,8 +474,9 @@
         {rescueFocus}
       >
         {#snippet name()}
+          <span class="dock-eeg-icon" aria-hidden="true">{@render iconGraphic('eeg')}</span>
           <span id={liveEegLabelId}>{copy.liveEegTool}</span>
-          {#if liveEegActive}<span class="changed-mark" aria-hidden="true"></span>{/if}
+          {#if liveEegActive}<span class="changed-mark dock-eeg-live" aria-hidden="true"></span>{/if}
         {/snippet}
         {#snippet body({ close })}{@render liveEegPopover({ close })}{/snippet}
       </StagePopover>
@@ -518,6 +526,22 @@
       background: transparent;
       color: var(--overlay-ink);
       font-size: var(--text-stage);
+    }
+    :global(.stage-tool[data-tool='live-eeg']) {
+      color: var(--overlay-accent);
+      background: color-mix(in srgb, var(--overlay-accent) 12%, transparent);
+    }
+    .dock-eeg-icon {
+      display: inline-flex;
+      align-items: center;
+    }
+    .dock-eeg-icon :global(.control-icon) {
+      width: 14px;
+      height: 14px;
+    }
+    .dock-eeg-live {
+      background: #4ade80;
+    }
       white-space: nowrap;
       cursor: pointer;
       transition:

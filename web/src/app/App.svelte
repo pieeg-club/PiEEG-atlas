@@ -141,6 +141,8 @@
     onFullscreen={() => stage!.toggleFullscreen()}
     isArActive={() => stage?.isArActive() ?? false}
     onArView={() => void stage!.toggleArView()}
+    isLiveEegActive={() => stage?.isLiveEegActive() ?? false}
+    onLiveEeg={() => stage?.toggleLiveEeg()}
     onSnapshot={(scale) => void stage!.saveImage(scale)}
     onCopyImage={() => stage!.imagePng()}
   />

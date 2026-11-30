@@ -38,6 +38,8 @@
     onFullscreen,
     isArActive,
     onArView,
+    isLiveEegActive,
+    onLiveEeg,
     onSnapshot,
     onCopyImage,
   }: {
@@ -49,6 +51,8 @@
     onFullscreen: () => void;
     isArActive?: () => boolean;
     onArView?: () => void;
+    isLiveEegActive?: () => boolean;
+    onLiveEeg?: () => void;
     /** Save image at `scale` image pixels per CSS pixel of the stage. */
     onSnapshot: (scale: number) => void;
     /** The stage as a captioned PNG, for Copy image; without it Copy image is not offered. */
@@ -283,6 +287,7 @@
   ready={modelUsable(status)}
   fullscreen={isFullscreen()}
   arActive={isArActive?.() ?? false}
+  liveEegActive={isLiveEegActive?.() ?? false}
   provenanceReady={world !== null}
   {offlineStore}
   {anatomyLabel}
@@ -297,6 +302,7 @@
   }}
   {onFullscreen}
   {onArView}
+  {onLiveEeg}
   {onSnapshot}
   {onCopyImage}
   {currentLink}

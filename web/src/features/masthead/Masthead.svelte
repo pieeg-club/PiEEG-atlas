@@ -31,6 +31,8 @@
     fullscreen: boolean;
     /** Whether AR view (WebXR or camera passthrough) is active. */
     arActive?: boolean;
+    /** Whether Live EEG is currently streaming. */
+    liveEegActive?: boolean;
     provenanceReady: boolean;
     offlineStore?: OfflineCacheStore;
     anatomyLabel?: string;
@@ -46,6 +48,7 @@
     onSingleKeys: (on: boolean) => void;
     onFullscreen: () => void;
     onArView?: () => void;
+    onLiveEeg?: () => void;
     /** Save image at `scale` image pixels per CSS pixel of the stage. */
     onSnapshot: (scale: number) => void;
     /** The stage as a captioned PNG, for Copy image; without it Copy image is not offered. */
@@ -69,6 +72,7 @@
     ready,
     fullscreen,
     arActive = false,
+    liveEegActive = false,
     provenanceReady,
     offlineStore,
     anatomyLabel = 'CDMD',
@@ -81,6 +85,7 @@
     onSingleKeys,
     onFullscreen,
     onArView,
+    onLiveEeg,
     onSnapshot,
     onCopyImage,
     currentLink,
@@ -153,6 +158,22 @@
   </div>
   {@render data?.()}
   <div class="masthead-end">
+    {#if onLiveEeg}
+      <button
+        type="button"
+        class="live-eeg-cta"
+        class:active={liveEegActive}
+        aria-label={viewport.liveEegTool}
+        data-tooltip={viewport.liveEegTool}
+        disabled={!ready}
+        {...{ [OWN_KEYS_ATTRIBUTE]: '' }}
+        onclick={onLiveEeg}
+      >
+        <span class="live-eeg-dot" aria-hidden="true"></span>
+        {@render iconGraphic('eeg')}
+        <span class="live-eeg-label">{viewport.liveEegTool}</span>
+      </button>
+    {/if}
     <!-- Disabled until the anatomy is on screen: there is nothing to enlarge or save before. -->
     {#if fullscreenAvailable}
       <IconButton
@@ -423,6 +444,73 @@
       margin-left: auto;
       padding-left: var(--space-2);
     }
+    .live-eeg-cta {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      gap: 6px;
+      height: var(--control-height);
+      padding: 0 var(--space-3);
+      margin-right: var(--space-1);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      border-radius: 999px;
+      background: var(--accent-wash);
+      color: var(--accent);
+      font: inherit;
+      font-size: var(--text-ui);
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition:
+        background-color var(--ui-transition) var(--ease-ui),
+        border-color var(--ui-transition) var(--ease-ui),
+        color var(--ui-transition) var(--ease-ui),
+        transform var(--press-transition) var(--ease-ui);
+    }
+    .live-eeg-cta :global(.control-icon) {
+      flex: none;
+      width: 15px;
+      height: 15px;
+    }
+    .live-eeg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+      flex: none;
+    }
+    .live-eeg-cta.active {
+      border-color: var(--accent);
+      background: var(--primary-fill);
+      color: var(--primary-ink);
+    }
+    .live-eeg-cta.active .live-eeg-dot {
+      background: #4ade80;
+      opacity: 1;
+      box-shadow: 0 0 0 2px rgb(74 222 128 / 0.35);
+    }
+    .live-eeg-cta:disabled {
+      border-color: var(--border-subtle);
+      background: transparent;
+      color: color-mix(in srgb, var(--text-tertiary) 55%, transparent);
+      cursor: default;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .live-eeg-cta:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--accent) 18%, var(--surface-base));
+        border-color: var(--accent);
+      }
+      .live-eeg-cta.active:hover:not(:disabled) {
+        background: var(--primary-fill-hover);
+      }
+    }
+    @media (pointer: coarse) {
+      .live-eeg-cta {
+        min-height: 44px;
+      }
+    }
     /* Said under the commands, over the stage's edge, for as long as the copier holds it. */
     .link-said {
       position: absolute;
@@ -541,6 +629,13 @@
       .masthead-end :global(.fullscreen-button),
       .masthead-end :global(.copy-link-button),
       .source-link {
+        display: none;
+      }
+      .live-eeg-cta {
+        padding: 0 var(--space-2);
+        margin-right: var(--space-1);
+      }
+      .live-eeg-label {
         display: none;
       }
     }

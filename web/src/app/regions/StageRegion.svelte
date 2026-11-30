@@ -137,6 +137,15 @@
     return ar?.active ?? false;
   }
 
+  /** Toggle the Live EEG popover in the stage dock. */
+  export function toggleLiveEeg() {
+    dock?.toggleLiveEeg();
+  }
+  /** Whether Live EEG is currently streaming. */
+  export function isLiveEegActive() {
+    return world?.liveEeg.status === 'connected';
+  }
+
   /** Image pixels per CSS pixel of a save that names no size, and of Copy image. */
   const DEFAULT_SCALE = 2;
 

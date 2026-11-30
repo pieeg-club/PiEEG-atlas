@@ -108,6 +108,11 @@ export const ICONS = {
     ],
   },
 
+  // Live EEG waveform pulse.
+  eeg: {
+    shapes: [path('M2 12h3.5l2.5-6.5 3.5 13 3-9.5 2 3H22')],
+  },
+
   // The wordmark's left hemisphere (SNAIL subj_1): solid behind a coronal cut, outlined in front.
   brand: {
     shapes: [
