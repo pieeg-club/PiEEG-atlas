@@ -52,8 +52,8 @@ Open **Live EEG** from the bottom stage dock to stream real-time scalp-projected
 
 Click the **AR view** button beside **Save image** in the top masthead to place the 3D brain in augmented reality:
 
-- **WebXR (`immersive-ar`)**: on supported browsers and headsets, launches a spatial WebXR AR session with the live 3D anatomy positioned in front of the viewer.
-- **Camera passthrough fallback**: on iOS Safari, desktop webcams, and other browsers without WebXR `immersive-ar`, streams the rear/default camera behind a transparent 3D stage while keeping full interactive orbit, zoom, cuts, region inspection, and live EEG overlays.
+- **WebXR (`immersive-ar`)**: on supported browsers and headsets, displays the live anatomy at twice its normal size in front of the viewer.
+- **Camera passthrough fallback**: shows the anatomy at 1.35× magnification over the live camera feed. Orbit, zoom, cuts, region inspection, and live EEG overlays remain available. Exiting AR removes the extra magnification.
 
 ## Citation
 

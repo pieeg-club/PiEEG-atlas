@@ -207,7 +207,7 @@ export function createFraming({
     }
     return {
       edges,
-      scale: scaleBar(camera.fov, scene.distanceToTarget, scene.viewportHeight),
+      scale: scaleBar(camera.getEffectiveFOV(), scene.distanceToTarget, scene.viewportHeight),
       basis,
     };
   }

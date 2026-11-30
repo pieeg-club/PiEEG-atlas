@@ -17,6 +17,8 @@ const SETTLE_MS = 150;
 const QUIET_MS = 100;
 /** Under reduced motion a change of view is a dissolve this long, in milliseconds. */
 const DISSOLVE_MS = 160;
+const AR_WORLD_SCALE = 2;
+const AR_OVERLAY_ZOOM = 1.35;
 
 /** How much of each canvas edge the interface covers, in CSS pixels. */
 export interface ChromeInsets {
@@ -239,6 +241,11 @@ export function createScene(
   }
 
   function setArBackground(transparent: boolean) {
+    if (!xrActive && transparent !== arTransparent) {
+      camera.zoom *= transparent ? AR_OVERLAY_ZOOM : 1 / AR_OVERLAY_ZOOM;
+      camera.updateProjectionMatrix();
+      onResize?.({ canvasChanged: false });
+    }
     arTransparent = transparent;
     applyTheme();
   }
@@ -272,6 +279,7 @@ export function createScene(
 
     const moved = scene.children.filter((child) => child !== camera);
     const xrAnchor = new Group();
+    if (mode === 'immersive-ar') xrAnchor.scale.setScalar(AR_WORLD_SCALE);
     xrAnchor.position.set(0, hasFloorSpace ? 1.15 : -0.05, -0.58);
     for (const child of moved) xrAnchor.add(child);
     scene.add(xrAnchor);
@@ -283,9 +291,9 @@ export function createScene(
       for (const child of moved) scene.add(child);
       scene.remove(xrAnchor);
       renderer.xr.enabled = false;
-      xrActive = false;
       controls.enabled = true;
       setArBackground(false);
+      xrActive = false;
       renderer.setAnimationLoop(null);
       looping = false;
       motion.applyViewOffset();
