@@ -158,27 +158,32 @@ const SCALP_ORDER = [
 // ---------------------------------------------------------------------------
 // 2. PiEEG XR-8 & XR-16 Face + Occipital Montages
 // ---------------------------------------------------------------------------
+// Mask layout (Ch1-Ch8 -> IronBCI-16 E1-E8; Ref & Bias sit at centre forehead):
+//   Ch1, Ch2: Left temple (lower, upper)
+//   Ch3, Ch4: Left forehead (outer, inner)
+//   Ch5, Ch6: Right forehead (inner, outer)
+//   Ch7, Ch8: Right temple (upper, lower)
 
 export const XR_POS_RAS: Readonly<Record<string, Vec3>> = {
-  'XR-FL': sphRas(-20, 34),
-  'XR-FR': sphRas(20, 34),
-  'XR-TL': sphRas(-55, 17),
-  'XR-TR': sphRas(55, 17),
-  'XR-CL': sphRas(-34, 4),
-  'XR-CR': sphRas(34, 4),
-  'XR-JL': sphRas(-48, -8),
-  'XR-JR': sphRas(48, -8),
+  'XR-TL2': sphRas(-56, 8),
+  'XR-TL1': sphRas(-54, 19),
+  'XR-FL2': sphRas(-35, 30),
+  'XR-FL1': sphRas(-18, 32),
+  'XR-FR1': sphRas(18, 32),
+  'XR-FR2': sphRas(35, 30),
+  'XR-TR1': sphRas(54, 19),
+  'XR-TR2': sphRas(56, 8),
 };
 
 export const XR_LABELS: Readonly<Record<string, string>> = {
-  'XR-FL': 'F·L',
-  'XR-FR': 'F·R',
-  'XR-TL': 'T·L',
-  'XR-TR': 'T·R',
-  'XR-CL': 'C·L',
-  'XR-CR': 'C·R',
-  'XR-JL': 'J·L',
-  'XR-JR': 'J·R',
+  'XR-TL2': 'T·L2',
+  'XR-TL1': 'T·L1',
+  'XR-FL2': 'F·L2',
+  'XR-FL1': 'F·L1',
+  'XR-FR1': 'F·R1',
+  'XR-FR2': 'F·R2',
+  'XR-TR1': 'T·R1',
+  'XR-TR2': 'T·R2',
 };
 
 export const XR16_BACK_POS_RAS: Readonly<Record<string, Vec3>> = {
@@ -205,7 +210,14 @@ export const XR16_LABELS: Readonly<Record<string, string>> = {
 };
 
 const XR_ORDER_8 = [
-  'XR-FL', 'XR-FR', 'XR-TL', 'XR-TR', 'XR-CL', 'XR-CR', 'XR-JL', 'XR-JR',
+  'XR-TL2',
+  'XR-TL1',
+  'XR-FL2',
+  'XR-FL1',
+  'XR-FR1',
+  'XR-FR2',
+  'XR-TR1',
+  'XR-TR2',
 ] as const;
 
 const XR16_ORDER = [

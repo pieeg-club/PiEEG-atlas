@@ -62,7 +62,16 @@ describe('EEG Montage & Spatial Interpolation', () => {
     expect(oct[0]!.pad?.adc).toBe(1);
 
     const xr = defaultMontage(8, 'xr');
-    expect(xr[0]!.key).toBe('XR-FL');
+    expect(xr.map((s) => s.key)).toEqual([
+      'XR-TL2',
+      'XR-TL1',
+      'XR-FL2',
+      'XR-FL1',
+      'XR-FR1',
+      'XR-FR2',
+      'XR-TR1',
+      'XR-TR2',
+    ]);
 
     const xr16 = defaultMontage(16, 'xr16');
     expect(xr16[8]!.key).toBe('XR-B1');
