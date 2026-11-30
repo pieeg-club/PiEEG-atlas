@@ -163,6 +163,23 @@ export function createScene(
   let mriAppearance = false;
   let arTransparent = false;
   let xrActive = false;
+  let xrMode: 'immersive-ar' | 'immersive-vr' | null = null;
+
+  const xrSystem = (navigator as Navigator & { xr?: XRSystem }).xr;
+  if (xrSystem?.isSessionSupported) {
+    void xrSystem
+      .isSessionSupported('immersive-ar')
+      .then((arOk) => {
+        if (arOk) {
+          xrMode = 'immersive-ar';
+          return;
+        }
+        return xrSystem.isSessionSupported('immersive-vr').then((vrOk) => {
+          if (vrOk) xrMode = 'immersive-vr';
+        });
+      })
+      .catch(() => {});
+  }
 
   let dirty = true;
   let looping = false;
@@ -230,22 +247,30 @@ export function createScene(
     overlayRoot: HTMLElement,
     onEnd?: () => void,
   ): Promise<(() => Promise<void>) | null> {
-    const xr = (navigator as Navigator & { xr?: XRSystem }).xr;
-    if (!xr) return null;
-    const supported = await xr.isSessionSupported('immersive-ar').catch(() => false);
-    if (!supported) return null;
+    if (!xrSystem) return null;
 
-    let session: XRSession;
-    try {
-      session = await xr.requestSession('immersive-ar', {
-        optionalFeatures: ['local', 'dom-overlay'],
-        domOverlay: { root: overlayRoot },
-      });
-    } catch {
-      session = await xr.requestSession('immersive-ar', {
-        optionalFeatures: ['local'],
-      });
+    let mode = xrMode;
+    if (!mode) {
+      const arOk = await xrSystem.isSessionSupported('immersive-ar').catch(() => false);
+      if (arOk) mode = 'immersive-ar';
+      else if (await xrSystem.isSessionSupported('immersive-vr').catch(() => false)) {
+        mode = 'immersive-vr';
+      }
+      if (mode) xrMode = mode;
     }
+    if (!mode) return null;
+
+    const sessionInit: XRSessionInit =
+      mode === 'immersive-ar'
+        ? {
+            optionalFeatures: ['local-floor', 'local', 'hand-tracking', 'bounded-floor'],
+          }
+        : {
+            optionalFeatures: ['local-floor', 'local', 'hand-tracking', 'bounded-floor'],
+          };
+    void overlayRoot;
+
+    const session = await xrSystem.requestSession(mode, sessionInit);
 
     const shifted = scene.children.filter((child) => child !== camera);
     const savedZ = shifted.map((child) => child.position.z);
@@ -264,6 +289,7 @@ export function createScene(
       setArBackground(false);
       renderer.setAnimationLoop(null);
       looping = false;
+      setSize();
       invalidate();
       onEnd?.();
     };
@@ -271,7 +297,9 @@ export function createScene(
     session.addEventListener('end', cleanup, { once: true });
     xrActive = true;
     controls.enabled = false;
-    setArBackground(true);
+    if (mode === 'immersive-ar') {
+      setArBackground(true);
+    }
     renderer.xr.enabled = true;
     renderer.xr.setReferenceSpaceType('local');
     await renderer.xr.setSession(session);
@@ -293,6 +321,7 @@ export function createScene(
   }
 
   function setSize() {
+    if (xrActive || renderer.xr.isPresenting) return;
     const { width, height } = host.getBoundingClientRect();
     hostSize = { width, height };
     if (!width || !height) return;

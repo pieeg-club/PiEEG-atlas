@@ -125,7 +125,7 @@ export function createRenderer(
   const renderer = new WebGLRenderer({
     alpha: true,
     antialias: false,
-    depth: false,
+    depth: true,
     powerPreference: 'high-performance',
   });
   const gpu = gpuRendererName(renderer.getContext());
